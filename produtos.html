@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Produtos</title>
+<meta name="description" content="Os produtos Vieira: bolachas, chocolates e amêndoas, rebuçados, snacks e Box Natal.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html" aria-current="page">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html" aria-current="page">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<style>
+.prod-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.procura { position: relative; width: min(320px, 100%); }
+.procura input { width: 100%; min-height: 48px; padding: 0 18px 0 46px; border-radius: 999px; border: 1.5px solid var(--massa); background: var(--branco); font: 500 16px var(--sans); color: var(--cacau); }
+.procura input:focus { outline: none; border-color: var(--cacau); }
+.procura svg { position: absolute; left: 16px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; stroke: var(--canela); fill: none; stroke-width: 2; }
+.grelha-prod { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 72px 22px; padding: 64px 0 0; list-style: none; margin: 0; }
+.grelha-prod .cartao-produto { height: 100%; width: 100%; border: 0; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.grelha-prod .cartao-produto__img { height: 190px; }
+.grelha-prod h3 { font-size: 22px; }
+.peso { font-size: 14px; color: var(--canela); }
+.vazio { text-align: center; padding: 64px 0; color: var(--canela); }
+.prod-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--canela); font-size: 14px; margin-top: 8px; }
+</style>
+<section class="palco bloco-creme pagina-hero" aria-labelledby="titulo-pagina">
+  <div>
+    <span class="sobretitulo">Produtos</span>
+    <h1 id="titulo-pagina">Sabores para todos os <span class="script">momentos</span></h1>
+    <p class="lead">Uma seleção dos produtos mais emblemáticos da Vieira: bolachas de todos os dias, amêndoas que são tradição, rebuçados de sempre e snacks para partilhar.</p>
+  </div>
+  <div class="colagem-prod" aria-hidden="true" style="position:relative;aspect-ratio:5/4;max-height:460px">
+    <img src="img/produtos/picks-classic-180g.webp" alt="" style="position:absolute;width:38%;left:4%;top:4%;rotate:-8deg;filter:var(--shadow-produto)">
+    <img src="img/produtos/amendoas-claudias-180g.webp" alt="" style="position:absolute;width:20%;right:30%;top:0;rotate:6deg;filter:var(--shadow-produto)">
+    <img src="img/produtos/rebucados-flocos-de-neve-250g.webp" alt="" style="position:absolute;width:30%;right:2%;top:10%;rotate:9deg;filter:var(--shadow-produto)">
+    <img src="img/produtos/bolachas-maria-200g-1.webp" alt="" style="position:absolute;width:62%;left:18%;bottom:4%;rotate:-4deg;filter:var(--shadow-produto)">
+  </div>
+</section>
+
+<section class="seccao wrap" aria-labelledby="catalogo-titulo" style="margin-top:clamp(64px,7vw,96px)">
+  <h2 id="catalogo-titulo" class="sr-only">Catálogo</h2>
+  <div class="prod-topo">
+    <div class="filtros" role="group" aria-label="Filtrar por categoria"><button class="filtro" type="button" data-cat="todos" aria-pressed="true">Todos<small>30</small></button><button class="filtro" type="button" data-cat="bolachas" aria-pressed="false">Bolachas<small>15</small></button><button class="filtro" type="button" data-cat="chocolates-e-amendoas" aria-pressed="false">Chocolates e Amêndoas<small>6</small></button><button class="filtro" type="button" data-cat="rebucados" aria-pressed="false">Rebuçados<small>2</small></button><button class="filtro" type="button" data-cat="snacks" aria-pressed="false">Snacks<small>3</small></button><button class="filtro" type="button" data-cat="box-natal" aria-pressed="false">Box Natal<small>4</small></button></div>
+    <label class="procura"><span class="sr-only">Procurar produto</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="procura" type="search" placeholder="Procurar produto" autocomplete="off"></label>
+  </div>
+  <p class="prod-info"><span id="contador" aria-live="polite"></span><span>Toque num produto para saber mais.</span></p>
+  <ul class="grelha-prod" id="grelha"></ul>
+  <p class="vazio" id="vazio" hidden>Nenhum produto corresponde à pesquisa. <button class="ligacao" type="button" id="limpar" style="background:none;border:0;border-bottom:2px solid var(--espiga);cursor:pointer">Ver todos</button></p>
+</section>
+
+<dialog class="janela" id="janela" aria-labelledby="janela-titulo">
+  <button class="seta seta--cheia janela__fechar" type="button" id="janela-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="janela__corpo">
+    <div class="janela__visual"><img id="janela-img" src="" alt=""></div>
+    <div class="janela__texto">
+      <span class="sobretitulo" id="janela-cat" style="margin:0"></span>
+      <h2 id="janela-titulo"></h2>
+      <span class="peso" id="janela-peso"></span>
+      <p id="janela-desc"></p>
+      <div id="janela-contem"></div>
+      <p class="nota" id="janela-extra"></p>
+      <a class="btn btn--primario" id="janela-loja" href="https://vieiradecastro.pt" style="align-self:flex-start">Ver na loja Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="nota">Ingredientes, alergénios e informação nutricional na página do produto na loja oficial.</p>
+    </div>
+  </div>
+</dialog>
+
+<section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
+  <div class="contacto-banda bloco-creme revela">
+    <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
+    <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js"></script>
+<script>
+{
+  const CATS = {"bolachas": "Bolachas", "chocolates-e-amendoas": "Chocolates e Amêndoas", "rebucados": "Rebuçados", "snacks": "Snacks", "box-natal": "Box Natal"};
+  const PRODUTOS = [{"id": "bolachas-maria-200g-1", "cat": "bolachas", "nome": "Maria", "peso": "200g", "desc": "A tradicional Bolacha Maria, com o seu sabor autêntico, mantém a essência que a tornou a favorita de todas as idades. Fiel ao seu perfil clássico e irresistível, continua a oferecer momentos de puro prazer — sempre autêntica, sempre deliciosa.", "extra": [], "contem": []}, {"id": "bolachas-maria-sem-acucar-300g-1", "cat": "bolachas", "nome": "Maria Sem Açúcar", "peso": "150g", "desc": "A icónica Bolacha Maria, autêntica como sempre, preserva o sabor que conquistou gerações. Uma opção sem açúcar, apta para alimentação vegana e fonte de fibra, perfeita para integrar a sua rotina diária.", "extra": [], "contem": []}, {"id": "bolacha-agua-e-sal-125g", "cat": "bolachas", "nome": "Água e Sal", "peso": "125g", "desc": "As icónicas bolachas Água e Sal Vieira que todos conhecem ganham agora uma imagem renovada, preservando a crocância leve e irresistível que atravessa gerações.", "extra": [], "contem": []}, {"id": "bolachas-agua-e-sal-integral", "cat": "bolachas", "nome": "Água e Sal Integral", "peso": "102g", "desc": "A sua Água e Sal Integral em Doses. A evolução da nossa clássica receita, enriquecida com cereais integrais e uma maior fonte de fibra, com ingredientes naturais que promovem o bem-estar.", "extra": [], "contem": []}, {"id": "bolachas-torrada-200g", "cat": "bolachas", "nome": "Torrada", "peso": "200g", "desc": "A Bolacha Torrada tradicional, com o sabor autêntico que atravessa gerações.", "extra": [], "contem": []}, {"id": "bolachas-cream-cracker-200g", "cat": "bolachas", "nome": "Cream Cracker", "peso": "200g", "desc": "A Cream Cracker crocante para comer simples ou combinar com outras delícias, agora nova receita com óleo de girassol, menos 80% gordura saturada e menos 37% de sal.", "extra": [], "contem": []}, {"id": "bolachas-cream-cracker-sesamo-preto-225g", "cat": "bolachas", "nome": "Cream Cracker Sésamo Preto", "peso": "225g", "desc": "Crocante e saborosa, agora com sementes de sésamo preto para uma experiência ainda mais irresistível.", "extra": [], "contem": []}, {"id": "bolachas-digestive-thins-tradicional-174g", "cat": "bolachas", "nome": "Digestive Thins Tradicional", "peso": "174g", "desc": "As novas DIGESTIVAS DIGESTIVAS da Vieira. Extra finas, crocantes e estaladiças. Com cereais integrais, uma verdadeira fonte de fibra a que ninguém consegue resistir.", "extra": [], "contem": []}, {"id": "bolachas-digestive-aveia-pepitas-de-chocolate-270g", "cat": "bolachas", "nome": "Digestive Aveia Pepitas de Chocolate", "peso": "270g", "desc": "A combinação perfeita entre o sabor suave da aveia e a indulgência das pepitas de chocolate. Inspirada na nossa bolacha mais vendida a clássica Digestive Aveia esta nova versão junta o melhor dos dois mundos: nutrição equilibrada e prazer.", "extra": [], "contem": []}, {"id": "bolachas-circus-mel-300g", "cat": "bolachas", "nome": "Circus Mel", "peso": "300g", "desc": "Bolachas infantis Circus. Uma festa de sabor e diversão, a pensar nos mais pequenos. Com mel como tanto gostam.", "extra": [], "contem": []}, {"id": "bolachas-sortido-princesa-crocante-de-framboesa-200g", "cat": "bolachas", "nome": "Sortido Princesa Crocante de Framboesa", "peso": "200g", "desc": "O equilíbrio perfeito entre a suavidade do chocolate, as notas frescas e frutadas da framboesa e uma textura deliciosamente crocante. Ideal para partilhar, oferecer ou tornar qualquer momento ainda mais especial.", "extra": ["Por cada embalagem, 0,50 € revertem a favor da Liga Portuguesa Contra o Cancro."], "contem": []}, {"id": "bolachas-goodies-chocolate-leite-150g", "cat": "bolachas", "nome": "Goodies Chocolate Leite", "peso": "150g", "desc": "Bolachas cobertas com chocolate. Crocante por dentro, aveludado por fora. Irresistível, com cobertura de chocolate de leite", "extra": [], "contem": []}, {"id": "wafers-chocolate-125g", "cat": "bolachas", "nome": "Wafers Chocolate", "peso": "125g", "desc": "As deliciosas Wafers da Vieira. Irresistíveis, com sabor a Stracciatella.", "extra": [], "contem": []}, {"id": "bolachas-milenium-nata-163g", "cat": "bolachas", "nome": "Milenium Nata", "peso": "163g", "desc": "Deliciosas bolachas de chocolate com recheio. Um prazer para ir descobrindo, dentada após dentada. Com recheio de nata.", "extra": [], "contem": []}, {"id": "bolachas-principe-chocolate-145g", "cat": "bolachas", "nome": "Príncipe Chocolate", "peso": "145g", "desc": "Bolachas Príncipe. Uma história de sabor divertida para os mais pequenos que os crescidos também são atividades divertidas", "extra": [], "contem": []}, {"id": "amendoas-claudias-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias", "peso": "180g", "desc": "As icónicas amêndoas de chocolate de leite Vieira. Originais e únicas, com verdadeiro sabor a chocolate leite e amêndoa nacional. As tradicionais amêndoas, saborosas como sempre.", "extra": [], "contem": []}, {"id": "amendoas-napolitanas-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Napolitanas", "peso": "180g", "desc": "As verdadeiras e icônicas Napolitanas. Deliciosas amêndoas de chocolate com a tradicional fina cobertura de açúcar com corante natural que confere a sua cor única e caraterística desta amêndoa tão apreciada e cheia de histórias para contar.", "extra": [], "contem": []}, {"id": "tubo-amendoas-claudias", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias Tubo", "peso": "180g", "desc": "As icónicas Amêndoas de chocolate de leite Vieira. Originais e únicas, com verdadeiro sabor a chocolate, num novo formato exclusivo, em formato Tubo. Uma embalagem sofisticada e elegante, pronta para ser aproveitada.", "extra": [], "contem": []}, {"id": "amendoa-premium-chocolate-gold-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Gold", "peso": "160g", "desc": "Amêndoas selecionadas nas melhores origens cobertas com chocolate e caramelo. Uma combinação única, preciosa.", "extra": [], "contem": []}, {"id": "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio", "peso": "160g", "desc": "Amêndoas selecionadas nas melhores origens cobertas com Chocolate Negro ( 72% Cacau ) e Pistácio. Uma combinação de sabores sofisticada que promete despertar todos os sentidos.", "extra": [], "contem": []}, {"id": "amendoa-premium-chocolate-ruby-com-ginja-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Ruby com Ginja", "peso": "160g", "desc": "Nova Edição com Chocolate Ruby e Ginja. As melhores amêndoas cobertas com o único e surpreendente chocolate Ruby, agora com sabor a Ginja.", "extra": [], "contem": []}, {"id": "rebucados-flocos-de-neve-250g", "cat": "rebucados", "nome": "Flocos De Neve", "peso": "250g", "desc": "Os icónicos rebuçados da Vieira. Um mimo de sabor delicado que perdura na memória.", "extra": [], "contem": []}, {"id": "rebucados-mentolis-250g", "cat": "rebucados", "nome": "Mentolis", "peso": "250g", "desc": "Os nossos rebuçados de mentol que acompanham gerações. Frescura incomparável.", "extra": [], "contem": []}, {"id": "picks-classic-180g", "cat": "snacks", "nome": "Picks Classic", "peso": "180g", "desc": "Chegou o teu momento Snackalicious… Imagina aquele snack perfeito, fino, crocante e totalmente viciante… agora junta-lhe o sabor Clássico que nunca falha, um toque de azeite e sementes de chia. O resultado?", "extra": [], "contem": []}, {"id": "picks-country-150g", "cat": "snacks", "nome": "Picks Country", "peso": "150g", "desc": "Chegou o teu momento Snackalicious… Chegou o sabor que te vai conquistar à primeira dentada. Com um toque rústico e inconfundível: tomate, cebola e salsa são o segredo deste novo sabor Picks.", "extra": [], "contem": []}, {"id": "picks-hot-spicy-150g", "cat": "snacks", "nome": "Picks Hot & Spicy", "peso": "150g", "desc": "Chegou o teu momento Snackalicious… Chegou o sabor que elevar o teu break time a outro nível. Cheio de intensidade e energia e com aquele toque inesperado que transforma qualquer pausa num momento épico. Este novo sabor Picks aparece, conquista e…", "extra": [], "contem": []}, {"id": "box-magia", "cat": "box-natal", "nome": "Box Natal Magia", "peso": "", "desc": "Deixa-te envolver pela magia única do Natal com uma seleção especial de produtos Vieira. Sente o sabor único de partilhar o melhor de cada momento, torna esta época de Natal mágica.", "extra": ["Por cada box, 1 € é destinado à Operação Nariz Vermelho."], "contem": ["Sortido Princesa Crocante Framboesa", "Sortido Princesa", "Wafers Caramelo", "Cream Cracker"]}, {"id": "box-familia", "cat": "box-natal", "nome": "Box Natal Família", "peso": "", "desc": "Festeja a alegria do Natal com a tua família, com uma seleção especial de produtos Vieira. Espalha sorrisos e torna esta época ainda mais doce e feliz para ti e para os outros.", "extra": ["Por cada box, 1 € é destinado à Operação Nariz Vermelho."], "contem": ["Sortido Princesa Chocolate Negro Natal", "Wafer Limão", "Picks Classic", "Rebuçados Flocos de Neve"]}, {"id": "box-amizade", "cat": "box-natal", "nome": "Box Natal Amizade", "peso": "", "desc": "Partilha a essência do Natal com uma seleção especial de produtos Vieira. Celebra o sabor único da amizade em cada momento.", "extra": ["Por cada box, 1 € é destinado à Operação Nariz Vermelho."], "contem": ["Flocos de Neve", "Sortido Princesa Chocolate Leite", "Picks Hot & Spicy", "Cream Cracker Sésamo", "Amêndoas Premium Chocolate Gold"]}, {"id": "box-sabor", "cat": "box-natal", "nome": "Box Natal Sabor", "peso": "", "desc": "Desvenda o melhor desta época com uma seleção especial de produtos Vieira. Deixa que as tuas festas sejam uma surpresa irresistível de sabores.", "extra": ["Por cada box, 1 € é destinado à Operação Nariz Vermelho."], "contem": ["Sortido Princesa Original", "Wafer Chocolate", "Picks Country", "Amêndoa Premium Chocolate Negro e Pistácio", "Cream Cracker Tradicional"]}];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rot = (i) => [-5, 4, -3, 5, -4, 3][i % 6];
+  const grelha = document.getElementById('grelha');
+  const vazio = document.getElementById('vazio');
+  const contador = document.getElementById('contador');
+  const procura = document.getElementById('procura');
+  const botoes = [...document.querySelectorAll('.filtro')];
+  let cat = 'todos';
+
+  grelha.innerHTML = PRODUTOS.map((p, i) => `<li data-cat="${esc(p.cat)}" data-nome="${esc((p.nome + ' ' + CATS[p.cat]).toLowerCase())}">
+    <button class="cartao-produto" type="button" data-i="${i}" style="--rot:${rot(i)}deg">
+      <span class="cartao-produto__img"><img src="img/produtos/${esc(p.id)}.webp" alt="" loading="lazy"></span>
+      <span class="sobretitulo">${esc(CATS[p.cat])}</span>
+      <h3>${esc(p.nome)}</h3>
+      <span class="peso">${esc(p.peso)}</span>
+    </button></li>`).join('');
+  const itens = [...grelha.children];
+
+  const sem = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const aplica = () => {
+    const q = sem(procura.value.trim().toLowerCase());
+    let n = 0;
+    for (const li of itens) {
+      const ok = (cat === 'todos' || li.dataset.cat === cat) && (!q || sem(li.dataset.nome).includes(q));
+      li.hidden = !ok; if (ok) n++;
+    }
+    vazio.hidden = n > 0;
+    contador.textContent = n === 1 ? '1 produto' : `${n} produtos`;
+    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+  };
+  const daHash = () => { const h = location.hash.slice(1); cat = CATS[h] ? h : 'todos'; aplica(); };
+  botoes.forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat;
+    try { history.replaceState(null, '', cat === 'todos' ? location.pathname : '#' + cat); } catch (e) {}
+    aplica();
+  }));
+  procura.addEventListener('input', aplica);
+  document.getElementById('limpar').addEventListener('click', () => { procura.value = ''; cat = 'todos'; aplica(); });
+  window.addEventListener('hashchange', daHash);
+  daHash();
+
+  const janela = document.getElementById('janela');
+  grelha.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    const p = PRODUTOS[Number(b.dataset.i)];
+    const img = document.getElementById('janela-img');
+    img.src = `img/produtos/${p.id}.webp`; img.alt = p.nome;
+    document.getElementById('janela-cat').textContent = CATS[p.cat];
+    document.getElementById('janela-titulo').textContent = p.nome;
+    document.getElementById('janela-peso').textContent = p.peso;
+    document.getElementById('janela-desc').textContent = p.desc;
+    document.getElementById('janela-extra').textContent = p.extra.join(' ');
+    const c = document.getElementById('janela-contem');
+    c.innerHTML = p.contem.length ? '<strong style="font-size:14px">Esta box contém</strong><ul class="etiquetas" style="margin-top:10px">' + p.contem.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
+    document.getElementById('janela-loja').href = `https://vieiradecastro.pt/products/${encodeURIComponent(p.id)}`;
+    if (typeof janela.showModal === 'function') janela.showModal();
+  });
+  document.getElementById('janela-fechar').addEventListener('click', () => janela.close());
+  janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
+}
+</script>
+</body>
+</html>

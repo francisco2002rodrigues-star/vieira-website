@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Natal Vieira</title>
+<meta name="description" content="Neste Natal, a Vieira aproxima: Box Natal solidárias, Calendário do Advento e edições especiais.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<style>
+.n-hero { position: relative; margin-top: clamp(10px, 1.4vw, 20px); background: var(--pinheiro); color: var(--branco); text-align: center;
+  padding: 140px clamp(20px, 4vw, 56px) 0; display: flex; flex-direction: column; align-items: center; isolation: isolate; margin-bottom: clamp(40px, 6vw, 90px); }
+.n-hero .sobretitulo { color: #F2DDB0; }
+.n-hero > *:not(canvas) { position: relative; z-index: 2; }
+.n-hero h1 { display: flex; flex-direction: column; align-items: center; }
+.n-hero__l1 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.05; }
+.n-hero__l2 { font-size: clamp(80px, 17vw, 250px); line-height: .9; color: var(--ouro); margin-top: .05em; }
+.n-hero .lead { color: #E3EDE6; margin: 18px auto 28px; text-align: center; }
+.n-hero__cena { position: relative; width: min(1040px, 100%); aspect-ratio: 1040 / 420; margin-top: 8px; }
+.n-hero__cena img { position: absolute; height: auto; filter: drop-shadow(0 30px 30px rgba(0,0,0,.35)); }
+.n-hero__adv { width: 30%; left: 35%; bottom: -22%; rotate: 2deg; z-index: 2; }
+.n-hero__box { width: 36%; left: 2%; bottom: -10%; rotate: -5deg; }
+.n-hero__maria { width: 34%; right: 2%; bottom: -4%; rotate: 6deg; }
+.neve { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.neve i { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); animation: cai linear infinite; }
+@keyframes cai { to { translate: 0 110vh; } }
+.manifesto { max-width: 980px; margin: clamp(96px, 11vw, 150px) auto; padding-inline: var(--gutter); text-align: center; }
+.manifesto p { font: 500 clamp(26px, 3.2vw, 42px)/1.3 var(--serif); text-wrap: balance; }
+.manifesto strong { color: var(--vermelho); font-weight: 500; }
+.advento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(40px, 6vw, 80px); align-items: center; }
+.advento__palco { background: var(--vermelho); border-radius: 40px; aspect-ratio: 1; display: grid; place-items: center; position: relative; }
+.advento__palco img { width: 66%; rotate: -4deg; filter: drop-shadow(0 30px 34px rgba(80,0,8,.45)); margin-top: -18%; }
+.advento__selo { position: absolute; right: 7%; bottom: 7%; background: var(--branco); color: var(--lacre); border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 14px; }
+.portas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.porta { aspect-ratio: 1; border-radius: 14px; border: 1.5px solid var(--massa); background: var(--branco); font: 600 18px/1 var(--serif); color: var(--cacau); cursor: pointer; transition: background .25s var(--ease), transform .25s var(--ease), color .25s var(--ease); }
+.porta:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--vermelho); }
+.porta.is-hoje { background: var(--vermelho); border-color: var(--vermelho); color: var(--branco); }
+.porta.is-aberta { background: var(--creme); color: var(--canela); }
+.porta:disabled { opacity: .45; cursor: not-allowed; }
+.gesto { min-height: 96px; margin-top: 16px; padding: 20px 24px; border-radius: 24px; background: var(--pinheiro); color: var(--branco); display: flex; flex-direction: column; gap: 6px; }
+.gesto small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #F2DDB0; font-weight: 700; }
+.gesto strong { font: 500 22px/1.3 var(--serif); }
+.boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.box { background: var(--branco); border-radius: 28px; padding: 20px 22px 26px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--massa); }
+.box__img { aspect-ratio: 5 / 4; display: grid; place-items: center; margin-bottom: 6px; }
+.box__img img { max-height: 100%; width: 100%; object-fit: contain; transition: translate .5s var(--ease); }
+.box:hover .box__img img { translate: 0 -8px; }
+.box .sobretitulo { margin: 0; }
+.box h3 { font-size: 28px; }
+.box p { color: var(--canela); font-size: 15px; }
+.box .etiquetas li { font-size: 12px; }
+.solidario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 24px 32px; border-radius: 24px; background: var(--creme); }
+.solidario p { font-size: 16px; max-width: 46em; }
+.edicao { background: var(--creme); padding: clamp(56px, 7vw, 96px) 0; }
+.edicao__topo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center; }
+.edicao__topo img { width: 100%; rotate: -5deg; filter: drop-shadow(0 30px 30px rgba(46,33,27,.25)); }
+.esp-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; list-style: none; padding: 0; margin: clamp(48px, 6vw, 72px) 0 0; }
+.esp { background: var(--branco); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-weight: 700; font-size: 15px; }
+.esp img { height: 170px; width: auto; object-fit: contain; filter: var(--shadow-produto); }
+.final { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+@media (max-width: 1020px) { .n-hero { padding-top: 176px; } }
+@media (max-width: 560px) { .portas { gap: 6px; } .porta { font-size: 15px; border-radius: 10px; } .n-hero { padding-top: 172px; } }
+</style>
+
+<section class="palco n-hero" data-neve aria-labelledby="titulo-pagina">
+  <span class="sobretitulo">Natal Vieira 2026</span>
+  <h1 id="titulo-pagina"><span class="n-hero__l1">Neste Natal, a Vieira</span><span class="n-hero__l2 script">aproxima</span></h1>
+  <p class="lead">Há sabores que encurtam distâncias. Este ano, a mesa de Natal começa muito antes da consoada — em cada gesto que nos junta.</p>
+  <a class="btn btn--natal" href="#box-natal">Descobrir as Box Natal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="n-hero__cena" aria-hidden="true">
+    <img class="n-hero__box" src="img/produtos/box-magia.webp" alt="" width="640" height="504">
+    <img class="n-hero__maria" src="img/maria-natal-edicao.webp" alt="" width="900" height="520">
+    <img class="n-hero__adv" src="img/advento.webp" alt="" width="688" height="900">
+  </div>
+</section>
+
+<section class="manifesto revela" aria-label="Manifesto da campanha">
+  <p>Há quem esteja do outro lado da mesa e quem esteja do outro lado do país. Neste Natal, <strong>a Vieira aproxima</strong>: numa box partilhada, numa bolacha oferecida, numa chamada que encurta a distância.</p>
+</section>
+
+<section class="wrap advento" id="advento" aria-labelledby="advento-titulo">
+  <div class="advento__palco revela">
+    <img src="img/advento.webp" alt="Calendário do Advento Vieira com 24 portas e bolachas Maria" width="688" height="900" loading="lazy">
+    <span class="advento__selo">24 mini bolachas + 24 surpresas digitais</span>
+  </div>
+  <div class="revela">
+    <span class="sobretitulo">Calendário do Advento Vieira</span>
+    <h2 id="advento-titulo" class="t-h2">Um gesto por dia, <span class="destaque">até ao Natal</span></h2>
+    <p class="lead" style="margin:16px 0 20px">Cada porta guarda uma mini bolacha Vieira e uma surpresa digital. Aqui, cada porta guarda também um pequeno gesto para aproximar quem gostamos. Abre a de hoje.</p>
+    <div class="portas" id="portas" role="group" aria-label="Portas do calendário do Advento"></div>
+    <div class="gesto" id="gesto" aria-live="polite"><small id="gesto-dia">Dezembro</small><strong id="gesto-texto">Escolhe uma porta para descobrir o gesto do dia.</strong></div>
+  </div>
+</section>
+
+<section class="seccao wrap" id="box-natal" aria-labelledby="box-titulo">
+  <div class="cabeca-seccao revela">
+    <span class="sobretitulo">Box Natal 2026</span>
+    <h2 id="box-titulo" class="t-h2">Quatro boxes para <span class="destaque">espalhar sorrisos</span></h2>
+    <p class="lead">Seleções especiais de bolachas, amêndoas e rebuçados Vieira, pensadas para partilhar e oferecer.</p>
+  </div>
+  <ul class="boxes"><li class="box revela">
+  <div class="box__img"><img src="img/produtos/box-familia.webp" alt="Box Natal Família" loading="lazy" width="640" height="500"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Família</h3>
+  <p>Festeja a alegria do Natal com a tua família.</p>
+  <ul class="etiquetas"><li>Sortido Princesa Chocolate Negro Natal</li><li>Wafer Limão</li><li>Picks Classic</li><li>Rebuçados Flocos de Neve</li></ul>
+</li><li class="box revela">
+  <div class="box__img"><img src="img/produtos/box-amizade.webp" alt="Box Natal Amizade" loading="lazy" width="640" height="500"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Amizade</h3>
+  <p>Celebra o sabor único da amizade em cada momento.</p>
+  <ul class="etiquetas"><li>Flocos de Neve</li><li>Sortido Princesa Chocolate Leite</li><li>Picks Hot & Spicy</li><li>Cream Cracker Sésamo</li><li>Amêndoas Premium Chocolate Gold</li></ul>
+</li><li class="box revela">
+  <div class="box__img"><img src="img/produtos/box-magia.webp" alt="Box Natal Magia" loading="lazy" width="640" height="500"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Magia</h3>
+  <p>Deixa-te envolver pela magia única do Natal.</p>
+  <ul class="etiquetas"><li>Sortido Princesa Crocante Framboesa</li><li>Sortido Princesa</li><li>Wafers Caramelo</li><li>Cream Cracker</li></ul>
+</li><li class="box revela">
+  <div class="box__img"><img src="img/produtos/box-sabor.webp" alt="Box Natal Sabor" loading="lazy" width="640" height="500"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Sabor</h3>
+  <p>Uma surpresa irresistível de sabores para as tuas festas.</p>
+  <ul class="etiquetas"><li>Sortido Princesa Original</li><li>Wafer Chocolate</li><li>Picks Country</li><li>Amêndoa Premium Chocolate Negro e Pistácio</li><li>Cream Cracker Tradicional</li></ul>
+</li></ul>
+  <div class="solidario revela">
+    <p><strong>Boxes solidárias.</strong> Por cada box adquirida, 1 € é destinado à Operação Nariz Vermelho.</p>
+    <a class="btn btn--primario" href="produtos.html#box-natal">Ver as Box Natal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section class="palco edicao" aria-labelledby="edicao-titulo">
+  <div class="wrap">
+    <div class="edicao__topo">
+      <div class="revela">
+        <span class="sobretitulo">Edição especial</span>
+        <h2 id="edicao-titulo" class="t-h2">A Bolacha Maria <span class="destaque">vestida de Natal</span></h2>
+        <p class="lead" style="margin-top:16px">A bolacha de todas as idades numa embalagem de festa, com azulejo, espiga e laço — pronta a chegar a todas as mesas.</p>
+      </div>
+      <img class="revela" src="img/maria-natal-edicao.webp" alt="Embalagem de Bolacha Maria, edição especial de Natal" width="900" height="520" loading="lazy">
+    </div>
+    <ul class="esp-lista revela"><li class="esp"><img src="img/produtos/bolachas-sortido-princesa-natal-200g.webp" alt="Embalagem Sortido Princesa Natal" loading="lazy"><span>Sortido Princesa Natal</span></li><li class="esp"><img src="img/produtos/bolachas-sortido-princesa-400g-lata-natal.webp" alt="Embalagem Sortido Princesa Lata Natal" loading="lazy"><span>Sortido Princesa Lata Natal</span></li><li class="esp"><img src="img/produtos/bolachas-agua-e-sal-168g-natal.webp" alt="Embalagem Água e Sal Natal" loading="lazy"><span>Água e Sal Natal</span></li><li class="esp"><img src="img/produtos/bolachas-maria-300g-natal.webp" alt="Embalagem Maria 300g Natal" loading="lazy"><span>Maria 300g Natal</span></li></ul>
+  </div>
+</section>
+
+<section class="seccao wrap final revela" aria-labelledby="final-titulo">
+  <span class="sobretitulo" style="margin:0">Receitas de Natal</span>
+  <h2 id="final-titulo" class="t-h2" style="max-width:16em">Bolo-rainha, tronco de Natal e outras sobremesas para <span class="destaque">fazer juntos</span></h2>
+  <a class="btn btn--secundario" href="receitas.html">Ver receitas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js"></script>
+<script>
+{
+  const GESTOS = ["Liga a alguém de quem tens saudades.", "Escreve um postal à mão.", "Convida um vizinho para um café.", "Partilha uma bolacha com quem está ao teu lado.", "Envia uma fotografia antiga à família.", "Pergunta aos avós como era o Natal deles.", "Faz uma videochamada com quem está longe.", "Deixa um bilhete simpático a alguém de casa.", "Prepara uma receita Vieira Chef a quatro mãos.", "Agradece a quem te ajudou este ano.", "Junta os amigos para enfeitar a árvore.", "Oferece o teu tempo a uma causa.", "Responde àquela mensagem que ficou por responder.", "Faz um lanche ao serão, com a mesa cheia.", "Ensina a alguém uma tradição da tua família.", "Escolhe uma Box Natal para alguém especial.", "Liga a um professor que te marcou.", "Põe a tocar a música preferida de alguém.", "Escreve as memórias boas deste ano.", "Visita alguém que vive sozinho.", "Partilha uma receita de família.", "Desliga o telemóvel durante o jantar.", "Põe a mesa para quem chega de longe.", "Senta-te à mesa. Estamos mais perto."];
+  /* calendário */
+  const hoje = new Date();
+  const ultimo = hoje.getMonth() === 11 ? Math.min(hoje.getDate(), 24) : (hoje.getMonth() === 0 ? 24 : 0);
+  let abertas = [];
+  try { abertas = JSON.parse(localStorage.getItem('vieira-advento') || '[]'); } catch (e) { abertas = []; }
+  const portas = document.getElementById('portas');
+  const dia = document.getElementById('gesto-dia');
+  const texto = document.getElementById('gesto-texto');
+  const desenha = () => {
+    portas.innerHTML = GESTOS.map((g, i) => {
+      const n = i + 1;
+      const pode = n <= ultimo;
+      const cls = ['porta', n === ultimo && hoje.getMonth() === 11 ? 'is-hoje' : '', abertas.includes(n) ? 'is-aberta' : ''].join(' ');
+      const rotulo = pode ? `Abrir o dia ${n}` : `Dia ${n}, disponível a ${n} de dezembro`;
+      return `<button type="button" class="${cls}" data-n="${n}" ${pode ? '' : 'disabled'} aria-label="${rotulo}">${n}</button>`;
+    }).join('');
+  };
+  desenha();
+  if (!ultimo) texto.textContent = 'As portas abrem a 1 de dezembro.';
+  portas.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-n]'); if (!b || b.disabled) return;
+    const n = Number(b.dataset.n);
+    dia.textContent = `${n} de dezembro`;
+    texto.textContent = GESTOS[n - 1];
+    if (!abertas.includes(n)) { abertas.push(n); try { localStorage.setItem('vieira-advento', JSON.stringify(abertas)); } catch (err) {} }
+    desenha();
+    const nova = portas.querySelector(`[data-n="${n}"]`); if (nova) nova.focus();
+  });
+}
+</script>
+</body>
+</html>

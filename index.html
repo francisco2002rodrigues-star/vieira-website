@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Início</title>
+<meta name="description" content="Vieira: bolachas, amêndoas e rebuçados desde 1943, em Vila Nova de Famalicão.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="cabecalho is-sobre-vermelho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html" aria-current="page">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html" aria-current="page">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<style>
+.hero {
+  position: relative; margin-top: clamp(10px, 1.4vw, 20px); background: var(--vermelho); color: var(--branco);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 128px clamp(20px, 4vw, 56px) 48px; isolation: isolate;
+}
+.hero::before { /* folhas do logótipo em marca-d'água */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: .06; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF'%3E%3Cellipse cx='60' cy='40' rx='9' ry='22'/%3E%3Cellipse cx='42' cy='52' rx='8' ry='18' transform='rotate(-45 42 52)'/%3E%3Cellipse cx='78' cy='52' rx='8' ry='18' transform='rotate(45 78 52)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 85%); mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 85%);
+}
+.hero h1 { display: flex; flex-direction: column; align-items: center; }
+.hero__linha { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.01em; margin-bottom: clamp(18px, 2.4vw, 34px); }
+.hero__palavra { font-size: clamp(132px, 21vw, 300px); line-height: .82; margin-top: -.04em; color: var(--branco); }
+.hero h1, .hero__rodape, .hero__meta { position: relative; z-index: 2; }
+.hero__produtos { position: relative; width: min(600px, 100%); aspect-ratio: 640 / 430; margin-top: clamp(-150px, -11vw, -24px); z-index: 2; }
+.hero__produtos img { position: absolute; height: auto; filter: drop-shadow(0 22px 22px rgba(70, 0, 6, .35)); animation: flutua 7s ease-in-out infinite; }
+.p-flocos { width: 33%; left: 3%; bottom: 22%; rotate: -9deg; animation-delay: -1s !important; }
+.p-claudias { width: 17%; right: 7%; bottom: 25%; rotate: 9deg; animation-delay: -3s !important; }
+.p-agua { width: 63%; left: 18%; bottom: 33%; rotate: -12deg; animation-delay: -5s !important; }
+.p-maria { width: 66%; left: 17%; bottom: 7%; rotate: 7deg; animation-delay: -2s !important; }
+@keyframes flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.hero__rodape { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 18px; max-width: 520px; }
+.hero__rodape p { color: #FFECEA; font-size: 17px; line-height: 1.6; }
+.hero__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero__meta { display: none; }
+@media (min-width: 1180px) {
+  .hero { min-height: 740px; padding-bottom: 0; overflow: visible; margin-bottom: 70px; }
+  .hero__produtos { position: absolute; left: 50%; bottom: -70px; translate: -50% 0; width: min(640px, 46vw); margin: 0; }
+  .hero__rodape { position: absolute; left: 56px; bottom: 52px; align-items: flex-start; text-align: left; max-width: 320px; margin: 0; }
+  .hero__botoes { justify-content: flex-start; }
+  .hero__meta { display: flex; flex-direction: column; gap: 8px; position: absolute; right: 56px; bottom: 56px; text-align: right; max-width: 260px; }
+  .hero__meta strong { font: 500 30px/1.1 var(--serif); }
+  .hero__meta span { font-size: 14px; color: #FFECEA; }
+}
+@media (max-width: 1020px) { .hero { padding-top: 172px; } }
+@media (max-width: 560px) {
+  .hero { padding-top: 168px; }
+  .intro__ano { right: 8px; bottom: -40px; }
+  .hero__botoes .btn { width: 100%; }
+  .hero__botoes { width: 100%; }
+}
+</style>
+<section class="hero palco" data-hero-vermelho data-neve aria-labelledby="hero-titulo">
+  <h1 id="hero-titulo" aria-label="A história do nosso sabor"><span class="hero__linha" aria-hidden="true"><span class="palavra-revela" style="animation-delay:.5s">A</span> <span class="palavra-revela" style="animation-delay:.75s">história</span> <span class="palavra-revela" style="animation-delay:1s">do</span> <span class="palavra-revela" style="animation-delay:1.25s">nosso</span></span><span class="hero__palavra script" aria-hidden="true"><span class="palavra-revela" style="animation-delay:1.7s;animation-duration:2s">sabor</span></span></h1>
+  <div class="hero__produtos" aria-hidden="true">
+    <img class="p-flocos" src="img/flocos-de-neve.webp" alt="" width="298" height="403">
+    <img class="p-claudias" src="img/claudias.webp" alt="" width="178" height="382">
+    <img class="p-agua" src="img/agua-e-sal.webp" alt="" width="413" height="98">
+    <img class="p-maria" src="img/maria.webp" alt="" width="418" height="137">
+  </div>
+  <div class="hero__rodape">
+    <p>Bolachas, amêndoas e rebuçados que atravessam gerações de mesas portuguesas.</p>
+    <div class="hero__botoes">
+      <a class="btn btn--branco" href="a-vieira.html">Conhecer a Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--contorno-branco" href="produtos.html">Ver produtos</a>
+    </div>
+  </div>
+  <div class="hero__meta">
+    <strong>Desde 1943</strong>
+    <span>Vila Nova de Famalicão, Portugal</span>
+  </div>
+</section>
+
+<!-- ============ A VIEIRA ============ -->
+<style>
+.intro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(56px, 7vw, 96px); align-items: center; }
+.intro .arquivo { max-width: 560px; }
+.intro__ano { position: absolute; right: -24px; bottom: -48px; font: 600 clamp(72px, 9vw, 124px)/1 var(--serif); color: var(--vermelho); }
+.intro__texto { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.numeros { display: flex; flex-wrap: wrap; gap: 20px clamp(28px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--massa); width: 100%; }
+.numeros div { display: flex; flex-direction: column; gap: 2px; }
+.numeros strong { font: 500 clamp(32px, 3vw, 40px)/1.1 var(--serif); }
+.numeros span { font-size: 14px; color: var(--canela); }
+</style>
+<section class="seccao wrap intro" aria-labelledby="vieira-titulo">
+  <figure class="arquivo revela" style="margin:0">
+    <img src="img/fabrica.webp" alt="Fotografia de arquivo: padeiros junto a um forno, com tabuleiros de pão acabado de cozer" width="1468" height="1175" loading="lazy">
+    <figcaption>Arquivo Vieira</figcaption>
+    <span class="intro__ano" aria-hidden="true">1943</span>
+  </figure>
+  <div class="intro__texto revela">
+    <div>
+      <span class="sobretitulo">A Vieira</span>
+      <h2 id="vieira-titulo" class="t-h2">Da confeitaria de Famalicão para <span class="destaque">mais de 50 mercados</span></h2>
+    </div>
+    <p class="lead">Começou em 1943, numa confeitaria da Rua de Santo António, em Vila Nova de Famalicão. Hoje, a Vieira é o maior fabricante português de bolachas, amêndoas e rebuçados — e continua a ser uma empresa de família.</p>
+    <div class="numeros">
+      <div><strong>80+</strong><span>anos de história</span></div>
+      <div><strong>50+</strong><span>mercados no mundo</span></div>
+      <div><strong>4</strong><span>valores: Amar, Cuidar, Conhecer, Criar</span></div>
+    </div>
+    <a class="btn btn--primario" href="a-vieira.html">A nossa história <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ CATEGORIAS ============ -->
+<style>
+.categorias { padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 48px); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 44px; }
+.categorias .lead { margin-top: 14px; margin-inline: auto; }
+.categorias__lista { width: 100%; max-width: 1040px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+.categorias__lista a {
+  display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 28px 12px; border-radius: 24px; font-weight: 700; font-size: 15px;
+  transition: background .3s var(--ease), box-shadow .3s var(--ease), transform .3s var(--ease);
+}
+.categorias__lista svg { width: 46px; height: 46px; fill: none; stroke: var(--cacau); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transition: stroke .3s var(--ease); }
+.categorias__lista a:hover, .categorias__lista a:focus-visible { background: var(--branco); box-shadow: 0 14px 30px rgba(46, 33, 27, .08); transform: translateY(-3px); }
+.categorias__lista a:hover svg { stroke: var(--vermelho); }
+@media (max-width: 560px) { .categorias__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .categorias__lista li:last-child { grid-column: span 2; } }
+</style>
+<section class="palco bloco-creme categorias revela" aria-labelledby="cat-titulo">
+  <div>
+    <h2 id="cat-titulo" class="t-h2">Escolhe o teu <span class="destaque">sabor</span></h2>
+    <p class="lead">Cinco famílias de produtos, do pequeno-almoço à mesa de festa.</p>
+  </div>
+  <ul class="categorias__lista">
+    <li><a href="produtos.html#bolachas"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="12" stroke-dasharray="2 4"/><circle cx="19" cy="20" r=".8"/><circle cx="28" cy="22" r=".8"/><circle cx="23" cy="29" r=".8"/></svg>Bolachas</a></li>
+    <li><a href="produtos.html#chocolates-e-amendoas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c9 6 12 17 7 26-3 5-11 5-14 0-5-9-2-20 7-26z"/><path d="M24 13c-3 7-3 14 0 21"/></svg>Chocolates e Amêndoas</a></li>
+    <li><a href="produtos.html#rebucados"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="24" rx="10" ry="8"/><path d="M14 24l-8-7v14zM34 24l8-7v14z"/></svg>Rebuçados</a></li>
+    <li><a href="produtos.html#snacks"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="11" width="30" height="26" rx="3"/><circle cx="17" cy="19" r=".8"/><circle cx="24" cy="19" r=".8"/><circle cx="31" cy="19" r=".8"/><circle cx="17" cy="29" r=".8"/><circle cx="24" cy="29" r=".8"/><circle cx="31" cy="29" r=".8"/></svg>Snacks</a></li>
+    <li><a href="produtos.html#box-natal"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="18" width="32" height="22" rx="2"/><path d="M6 12h36v6H6zM24 12v28M24 12c-4-6-10-6-10-2s6 2 10 2c4 0 10 2 10-2s-6-4-10 2"/></svg>Box Natal</a></li>
+  </ul>
+</section>
+
+<!-- ============ MARCAS ============ -->
+<style>
+.marcas__topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.marcas__setas { display: flex; gap: 12px; align-items: center; }
+.marcas__setas .seta:disabled { opacity: .35; cursor: default; background: transparent; color: var(--cacau); border-color: var(--cacau); }
+
+</style>
+<section class="seccao" data-carrossel aria-labelledby="marcas-titulo">
+  <div class="wrap marcas__topo revela">
+    <div>
+      <span class="sobretitulo">Marcas</span>
+      <h2 id="marcas-titulo" class="t-h2">Marcas que fazem parte da <span class="destaque">família</span></h2>
+    </div>
+    <div class="marcas__setas">
+      <a class="ligacao" href="marcas.html" style="margin-right:12px">Todas as marcas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <button class="seta" type="button" data-anterior aria-label="Marcas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="seta seta--cheia" type="button" data-seguinte aria-label="Marcas seguintes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="pista" data-pista tabindex="0" aria-label="Marcas Vieira, deslize para ver mais">
+    <a class="cartao-produto" href="marcas.html#maria" style="--rot:-6deg"><div class="cartao-produto__img"><img src="img/maria.webp" alt="Embalagem de Bolachas Maria" loading="lazy" width="418" height="137"></div><span class="sobretitulo">Bolachas</span><h3>Maria</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#agua-e-sal" style="--rot:5deg"><div class="cartao-produto__img"><img src="img/agua-e-sal.webp" alt="Embalagem de Bolachas Água e Sal" loading="lazy" width="413" height="98"></div><span class="sobretitulo">Bolachas</span><h3>Água e Sal</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#princesa" style="--rot:-4deg"><div class="cartao-produto__img"><img src="img/princesa.webp" alt="Embalagem de Sortido Princesa Crocante de Framboesa" loading="lazy" width="340" height="461"></div><span class="sobretitulo">Bolachas</span><h3>Princesa</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#flocos-de-neve" style="--rot:5deg"><div class="cartao-produto__img"><img src="img/flocos-de-neve.webp" alt="Embalagem de Rebuçados Flocos de Neve" loading="lazy" width="298" height="403"></div><span class="sobretitulo">Rebuçados</span><h3>Flocos de Neve</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#claudias" style="--rot:-5deg"><div class="cartao-produto__img"><img src="img/claudias.webp" alt="Embalagem de Amêndoas Cláudias" loading="lazy" width="178" height="382"></div><span class="sobretitulo">Amêndoas</span><h3>Cláudias</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#cream-cracker" style="--rot:4deg"><div class="cartao-produto__img"><img src="img/cream-cracker.webp" alt="Embalagem de Bolachas Cream Cracker" loading="lazy" width="446" height="187"></div><span class="sobretitulo">Bolachas</span><h3>Cream Cracker</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#picks" style="--rot:-5deg"><div class="cartao-produto__img"><img src="img/picks.webp" alt="Embalagem de Picks Classic" loading="lazy" width="345" height="450"></div><span class="sobretitulo">Snacks</span><h3>Picks</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="cartao-produto" href="marcas.html#circus" style="--rot:5deg"><div class="cartao-produto__img"><img src="img/circus.webp" alt="Embalagem de Bolachas Circus Mel" loading="lazy" width="237" height="415"></div><span class="sobretitulo">Bolachas</span><h3>Circus</h3><span class="cartao-produto__mais">Conhecer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============ NATAL ============ -->
+<style>
+.natal {
+  position: relative; background: var(--pinheiro); color: var(--branco); margin-top: clamp(150px, 14vw, 210px);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 40px; align-items: center;
+  padding: clamp(56px, 7vw, 96px) clamp(28px, 7vw, 104px);
+}
+.natal .sobretitulo { color: #F2DDB0; }
+.natal h2 { font-size: clamp(38px, 4.8vw, 64px); line-height: 1; }
+.natal h2 .script { display: block; font-size: 1.62em; line-height: 1.1; color: var(--ouro); }
+.natal .lead { color: #E3EDE6; margin: 22px 0 30px; }
+.natal__visual { position: relative; min-height: 460px; }
+.natal__visual img { position: absolute; height: auto; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .35)); }
+.natal__advento { width: min(330px, 62%); left: 10%; top: -190px; rotate: 5deg; animation: flutua 8s ease-in-out infinite; }
+.natal__box { width: min(340px, 60%); right: -10px; bottom: -36px; }
+@media (max-width: 900px) {
+  .natal { margin-top: 220px; }
+  .natal__visual { order: -1; min-height: 0; height: 300px; margin-top: -240px; }
+  .natal__advento { left: 4%; top: 0; width: 46%; }
+  .natal__box { right: 0; bottom: -10px; width: 52%; }
+}
+</style>
+<section class="palco natal revela" aria-labelledby="natal-titulo">
+  <div>
+    <span class="sobretitulo">Natal Vieira 2026</span>
+    <h2 id="natal-titulo">Neste Natal, a Vieira <span class="script">aproxima</span></h2>
+    <p class="lead">Há sabores que encurtam distâncias. Descobre as Box Natal e o Calendário do Advento Vieira.</p>
+    <a class="btn btn--natal" href="natal.html">Descobrir o Natal Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="natal__visual" aria-hidden="true">
+    <img class="natal__advento" src="img/advento.webp" alt="" width="688" height="900" loading="lazy">
+    <img class="natal__box" src="img/box-magia.webp" alt="" width="800" height="640" loading="lazy">
+  </div>
+</section>
+
+<!-- ============ RECEITAS ============ -->
+<style>
+.receitas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(48px, 7vw, 96px); align-items: center; }
+.receitas img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 32px; }
+.receitas__texto { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+</style>
+<section class="seccao wrap receitas" aria-labelledby="receitas-titulo">
+  <img class="revela" src="img/princesa-mesa.webp" alt="Bolachas do Sortido Princesa servidas numa mesa" width="800" height="600" loading="lazy">
+  <div class="receitas__texto revela">
+    <div>
+      <span class="sobretitulo">Receitas · Vieira Chef</span>
+      <h2 id="receitas-titulo" class="t-h2">Receitas com o nosso <span class="destaque">sabor</span></h2>
+    </div>
+    <p class="lead">Sobremesas e ideias para fazer em casa com as bolachas de sempre.</p>
+    <a class="btn btn--secundario" href="receitas.html">Ver receitas</a>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="wrap seccao" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px)">
+  <div class="contacto-banda bloco-creme revela">
+    <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
+    <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#cookies">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js"></script>
+</body>
+</html>

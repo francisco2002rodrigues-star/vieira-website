@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · A Vieira</title>
+<meta name="description" content="A história da Vieira desde 1943: da confeitaria de Vila Nova de Famalicão ao maior fabricante português de bolachas, amêndoas e rebuçados.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- ============ CABEÇALHO ============ -->
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html" aria-current="page">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html" aria-current="page">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<!-- ============ CABEÇA DA PÁGINA ============ -->
+<style>
+.colagem { position: relative; min-height: 520px; }
+.colagem .arquivo { position: absolute; width: min(360px, 66%); left: 4%; top: 0; }
+.colagem .arquivo img { aspect-ratio: 1; }
+.colagem__cartaz {
+  position: absolute; width: min(270px, 50%); right: 2%; bottom: -24px; rotate: 5deg;
+  border-radius: 18px; box-shadow: 0 30px 50px rgba(46, 33, 27, .22);
+}
+.colagem__selo {
+  position: absolute; left: 50%; bottom: 8px; translate: -60% 0; width: 132px; height: 132px; border-radius: 50%;
+  background: var(--vermelho); color: var(--branco); display: grid; place-items: center; text-align: center;
+  font: 500 15px/1.15 var(--serif); rotate: -10deg; box-shadow: 0 16px 30px rgba(163, 18, 26, .3);
+}
+.colagem__selo strong { display: block; font-size: 34px; font-weight: 600; }
+@media (max-width: 560px) { .colagem { min-height: 400px; } .colagem__selo { width: 108px; height: 108px; font-size: 13px; } .colagem__selo strong { font-size: 28px; } }
+</style>
+<section class="palco bloco-creme pagina-hero" aria-labelledby="titulo-pagina">
+  <div>
+    <span class="sobretitulo">A Vieira · desde 1943</span>
+    <h1 id="titulo-pagina">O sabor da nossa <span class="script">história</span></h1>
+    <p class="lead">Da confeitaria e salão de chá aberto em Vila Nova de Famalicão ao maior fabricante português de bolachas, amêndoas e rebuçados. Uma marca inovadora, com tradição.</p>
+    <nav class="ancoras" aria-label="Nesta página">
+      <a href="#historia">A nossa história</a>
+      <a href="#valores">Valores</a>
+      <a href="#sustentabilidade">Sustentabilidade</a>
+      <a href="#memorias">Galeria de Memórias</a>
+    </nav>
+  </div>
+  <div class="colagem" aria-hidden="true">
+    <figure class="arquivo" style="margin:0"><img src="img/arquivo/01-fundador.webp" alt="" width="600" height="600"><figcaption>O fundador</figcaption></figure>
+    <img class="colagem__cartaz" src="img/arquivo/03-caixa-anos-40.webp" alt="" width="600" height="669">
+    <span class="colagem__selo"><span><strong>80+</strong>anos de<br>história</span></span>
+  </div>
+</section>
+
+<!-- ============ O INÍCIO ============ -->
+<style>
+.inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(48px, 7vw, 96px); align-items: center; }
+.inicio img { width: 100%; border-radius: 32px; aspect-ratio: 3 / 2; object-fit: cover; }
+.inicio__texto { display: flex; flex-direction: column; gap: 20px; }
+.inicio__texto p { color: var(--canela); font-size: 17px; line-height: 1.75; max-width: 36em; }
+.inicio__texto p strong { color: var(--cacau); font-weight: 700; }
+</style>
+<section class="seccao wrap inicio" id="historia" aria-labelledby="inicio-titulo">
+  <img class="revela" src="img/arquivo/rotulo-fabrica.webp" alt="Rótulo antigo da Fábrica de Bolachas e Biscoitos A. Vieira de Castro, Rua de Santo António, Vila Nova de Famalicão" width="1200" height="800" loading="lazy">
+  <div class="inicio__texto revela">
+    <div>
+      <span class="sobretitulo">O início</span>
+      <h2 id="inicio-titulo" class="t-h2">De uma confeitaria a uma fábrica, <span class="destaque">de local a nacional</span></h2>
+    </div>
+    <p>A história do nosso sabor começou em 1943, em Vila Nova de Famalicão, com a abertura da confeitaria e salão de chá <strong>«A Vieira de Castro»</strong>, numa das ruas mais movimentadas da cidade. Dedicada à pastelaria tradicional e à confeitaria, ficou famosa na região pelo bolo-rei e pelo pão-de-ló.</p>
+    <p>A procura crescente e a visão audaz do fundador, <strong>António Vieira de Castro</strong>, transformaram o negócio. Nasceu a Vieira de Castro &amp; Filhos, Lda., referência nacional em bolachas, amêndoas e rebuçados, com criações icónicas como a Bolacha de Água e Sal, as Amêndoas Cláudias e os Rebuçados Flocos de Neve.</p>
+  </div>
+</section>
+
+<!-- ============ LINHA DO TEMPO ============ -->
+<style>
+.tempo { padding: clamp(64px, 8vw, 104px) 0 clamp(48px, 6vw, 72px); }
+.tempo__topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.tempo .seta { border-color: var(--creme); color: var(--creme); }
+.tempo .seta:hover, .tempo .seta--cheia { background: var(--vermelho); border-color: var(--vermelho); color: var(--branco); }
+.tempo .seta:disabled { opacity: .35; cursor: default; background: transparent; border-color: var(--creme); color: var(--creme); }
+.tempo .pista { grid-auto-columns: clamp(260px, 26%, 320px); gap: 28px; padding-top: 48px; padding-bottom: 8px; scrollbar-color: #5A483D transparent; }
+.marco { position: relative; display: flex; flex-direction: column; gap: 14px; padding-top: 28px; border-top: 1px solid #5A483D; }
+.marco::before { content: ""; position: absolute; top: -7px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--espiga); }
+.marco__ano { font: 500 clamp(34px, 3.4vw, 44px)/1 var(--serif); color: var(--espiga); }
+.marco img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; filter: sepia(.15); }
+.marco h3 { font-size: 22px; line-height: 1.25; color: var(--branco); }
+.marco p { font-size: 15px; line-height: 1.6; color: #D9CBB8; }
+</style>
+<section class="palco faixa-escura tempo" data-carrossel aria-labelledby="tempo-titulo">
+  <div class="wrap tempo__topo">
+    <div>
+      <span class="sobretitulo">Linha do tempo</span>
+      <h2 id="tempo-titulo" class="t-h2" style="color:var(--branco)">Mais de oito décadas a inovar</h2>
+    </div>
+    <div style="display:flex;gap:12px">
+      <button class="seta" type="button" data-anterior aria-label="Momento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="seta seta--cheia" type="button" data-seguinte aria-label="Momento seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <ol class="pista" data-pista tabindex="0" aria-label="Linha do tempo da Vieira, deslize para avançar" style="list-style:none;margin:0">
+    <li class="marco"><span class="marco__ano">Anos 30</span><img src="img/arquivo/01-fundador.webp" alt="Retrato de António Vieira de Castro, jovem, de fato" loading="lazy" width="600" height="600"><h3>O fundador</h3><p>António Vieira de Castro, um homem visionário, grande responsável pelo que a marca Vieira é hoje.</p></li>
+    <li class="marco"><span class="marco__ano">1943</span><img src="img/arquivo/02-casa-cardoso.webp" alt="Banca da Confeitaria A. Vieira de Castro numa feira" loading="lazy" width="600" height="390"><h3>Abre a confeitaria</h3><p>A confeitaria e salão de chá «A Vieira de Castro» abre em Vila Nova de Famalicão. A antiga Casa Cardoso está na sua origem.</p></li>
+    <li class="marco"><span class="marco__ano">Anos 40</span><img src="img/arquivo/03-caixa-anos-40.webp" alt="Ilustração de uma caixa de bolachas da Confeitaria A. Vieira de Castro" loading="lazy" width="600" height="669"><h3>Bolachas a granel</h3><p>As caixas de venda a granel trazem um dos primeiros exemplos de publicidade artística da marca, muito em voga na época.</p></li>
+    <li class="marco"><span class="marco__ano">Anos 60</span><img src="img/arquivo/07-fundador-fabrica.webp" alt="O fundador fotografado na fábrica da Rua de Santo António" loading="lazy" width="600" height="427"><h3>Da confeitaria à fábrica</h3><p>A fábrica na Rua de Santo António cresce e a Vieira de Castro &amp; Filhos torna-se uma referência nacional.</p></li>
+    <li class="marco"><span class="marco__ano">Anos 70</span><img src="img/arquivo/08-maria-anos-70.webp" alt="Ilustração de uma caixa de bolachas Maria dos anos 70, com flores" loading="lazy" width="600" height="649"><h3>Maria, ao estilo da época</h3><p>Uma das últimas caixas de venda a granel: o sabor da cultura Flower Power, numa interpretação muito original.</p></li>
+    <li class="marco"><span class="marco__ano">2018</span><img src="img/arquivo/12-familia-75-anos.webp" alt="Grande fotografia de grupo da família Vieira na Madeira" loading="lazy" width="600" height="349"><h3>75 anos</h3><p>A celebração passa pela Casa da Música, no Porto, e pela Madeira. Nasce o livro «A História do nosso Sabor».</p></li>
+    <li class="marco"><span class="marco__ano">2020</span><img src="img/arquivo/10-cunhos.webp" alt="Cunhos modernos de bolachas Vieira" loading="lazy" width="600" height="398"><h3>A terceira geração</h3><p>Raquel Vieira de Castro, neta do fundador, assume o cargo de CEO da empresa.</p></li>
+    <li class="marco"><span class="marco__ano">Hoje</span><img src="img/arquivo/09-bacias-dragear.webp" alt="Bacias de dragear amêndoa" loading="lazy" width="600" height="416"><h3>Nos quatro cantos do mundo</h3><p>O maior fabricante português de bolachas, amêndoas e rebuçados, presente em mais de 50 mercados — e as bacias de dragear continuam ao serviço.</p></li>
+  </ol>
+</section>
+
+<!-- ============ A MARCA HOJE ============ -->
+<section class="seccao wrap inicio" aria-labelledby="hoje-titulo">
+  <div class="inicio__texto revela">
+    <div>
+      <span class="sobretitulo">A marca hoje</span>
+      <h2 id="hoje-titulo" class="t-h2">Para cada momento, <span class="destaque">há um produto Vieira</span></h2>
+    </div>
+    <p>Fazemos parte do quotidiano das famílias, nos diferentes momentos do dia-a-dia. Em cada produto levamos os melhores ingredientes, textura e sabor — e também a experiência, a dedicação e o conhecimento de muitas pessoas, gerações e equipas.</p>
+    <p>Procuramos contribuir para o desenvolvimento de todos os que connosco trabalham, de forma consciente e responsável, desde a origem dos ingredientes até quem escolhe a nossa marca.</p>
+  </div>
+  <img class="revela" src="img/marca-hoje.webp" alt="Produtos Vieira sobre uma mesa clara" width="1200" height="800" loading="lazy" style="order:2">
+</section>
+
+<!-- ============ VALORES ============ -->
+<style>
+.valores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.valor { background: var(--branco); border-radius: var(--r-l); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.valor:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(46, 33, 27, .08); }
+.valor__icone { width: 60px; height: 60px; border-radius: 50%; background: var(--vermelho); display: grid; place-items: center; }
+.valor__icone svg { width: 28px; height: 28px; fill: none; stroke: var(--branco); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.valor h3 { font-size: 30px; }
+.valor p { color: var(--canela); font-size: 16px; line-height: 1.6; }
+.valores-nota { margin-top: 28px; text-align: center; color: var(--canela); font-size: 16px; }
+.valores-nota strong { color: var(--cacau); }
+</style>
+<section class="palco bloco-creme" id="valores" style="padding: clamp(64px, 8vw, 104px) 0" aria-labelledby="valores-titulo">
+  <div class="wrap">
+    <div class="cabeca-seccao cabeca-seccao--centro revela">
+      <span class="sobretitulo">Feito por nós</span>
+      <h2 id="valores-titulo" class="t-h2">Quatro verbos que nos <span class="destaque">definem</span></h2>
+    </div>
+    <ul class="valores revela">
+      <li class="valor"><span class="valor__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3>Amar</h3><p>A Vieira é uma paixão renovada todos os dias, em cada um de nós. Adoramos o que fazemos. Em todos os momentos.</p></li>
+      <li class="valor"><span class="valor__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 8-6 8 8 0 0 1 8 6c0 4-3 8-8 11z"/><path d="M12 21V9M12 13l-3-3M12 15l3-3"/></svg></span><h3>Cuidar</h3><p>Fazemos parte de algo maior do que nós, que queremos preservar e melhorar. É esse o nosso compromisso.</p></li>
+      <li class="valor"><span class="valor__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><h3>Conhecer</h3><p>Investimos o melhor de nós na pesquisa das melhores soluções adaptadas a cada necessidade.</p></li>
+      <li class="valor"><span class="valor__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><h3>Criar</h3><p>Inovar é uma tradição de sempre na Vieira. Todos os dias, desde 1943.</p></li>
+    </ul>
+    <p class="valores-nota revela">E três valores fundamentais em tudo o que fazemos: <strong>respeito, responsabilidade e integridade</strong>.</p>
+  </div>
+</section>
+
+<!-- ============ SUSTENTABILIDADE ============ -->
+<style>
+.compromissos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
+.compromisso { background: var(--branco); border-radius: var(--r-l); padding: 24px 28px 30px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 var(--massa); }
+.compromisso img { width: 130px; height: 112px; object-fit: contain; margin-bottom: 6px; }
+.compromisso h3 { font-size: 23px; line-height: 1.25; }
+.compromisso p { color: var(--canela); font-size: 15px; line-height: 1.65; }
+.futuro { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); border-radius: 32px; overflow: hidden; background: var(--pinheiro); color: var(--branco); }
+.futuro img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
+.futuro__texto { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.futuro__texto h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+.futuro__texto p { color: #E3EDE6; font-size: 16px; line-height: 1.7; }
+.futuro__lista { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
+.futuro__lista li { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 600; }
+</style>
+<section class="seccao wrap" id="sustentabilidade" aria-labelledby="sust-titulo">
+  <div class="cabeca-seccao revela">
+    <span class="sobretitulo">Um futuro mais sustentável</span>
+    <h2 id="sust-titulo" class="t-h2">A nossa história é <span class="destaque">feita de futuro</span></h2>
+    <p class="lead">Acreditamos que a inovação e a sustentabilidade devem andar de mãos dadas — desde a seleção criteriosa das matérias-primas até ao desenvolvimento de embalagens reutilizáveis.</p>
+  </div>
+  <ul class="compromissos revela">
+    <li class="compromisso"><img src="img/sust/amendoa-nacional.webp" alt="" loading="lazy" width="664" height="509"><h3>Amêndoa 100% portuguesa</h3><p>Trabalhamos com empresas 100% nacionais, especializadas na produção e comercialização sustentável de miolo de amêndoa.</p></li>
+    <li class="compromisso"><img src="img/sust/corantes.webp" alt="" loading="lazy" width="582" height="560"><h3>Corantes de extratos naturais</h3><p>Corantes extraídos exclusivamente de ingredientes naturais: cor, sabor e qualidade sem aditivos artificiais.</p></li>
+    <li class="compromisso"><img src="img/sust/menos-plastico.webp" alt="" loading="lazy" width="545" height="545"><h3>Menos plástico</h3><p>Diminuímos a utilização de plástico com soluções que garantem a mesma qualidade e frescura, com menor pegada ecológica.</p></li>
+    <li class="compromisso"><img src="img/sust/reutilizavel.webp" alt="" loading="lazy" width="544" height="507"><h3>Embalagens reutilizáveis</h3><p>Pequenas mudanças fazem uma grande diferença. Investimos em embalagens pensadas para continuar a ser usadas.</p></li>
+    <li class="compromisso"><img src="img/sust/reciclavel.webp" alt="" loading="lazy" width="507" height="507"><h3>Reciclar</h3><p>Práticas que transformam resíduos em novos recursos, para uma economia mais circular.</p></li>
+  </ul>
+  <div class="futuro revela">
+    <img src="img/futuro.webp" alt="Saco de pano Vieira com a frase «Eu penso no futuro»" width="1200" height="800" loading="lazy">
+    <div class="futuro__texto">
+      <span class="sobretitulo" style="color:#F2DDB0;margin:0">Upcycling</span>
+      <h3>Embalagens com uma segunda vida</h3>
+      <p>O upcycling reutiliza e transforma materiais em novos objetos de maior valor. Algumas das nossas embalagens foram pensadas para isso mesmo.</p>
+      <ul class="futuro__lista"><li>Latas Premium</li><li>Acetatos</li><li>Tubos de cartão</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA DE MEMÓRIAS ============ -->
+<style>
+.galeria { columns: 3 280px; column-gap: 20px; }
+.memoria { break-inside: avoid; margin: 0 0 20px; }
+.memoria button {
+  display: block; width: 100%; padding: 12px 12px 14px; border: 0; border-radius: 24px; background: var(--creme); cursor: zoom-in; text-align: left;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.memoria button:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(46, 33, 27, .1); }
+.memoria img { width: 100%; border-radius: 14px; }
+.memoria figcaption { padding: 12px 6px 0; font-size: 14px; line-height: 1.55; color: var(--canela); }
+.memoria figcaption strong { display: block; font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lacre); margin-bottom: 4px; }
+.visor { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; color: var(--creme); }
+.visor::backdrop { background: rgba(30, 21, 17, .88); backdrop-filter: blur(4px); }
+.visor__corpo { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.visor img { max-height: 72vh; width: auto; max-width: 100%; border-radius: 18px; }
+.visor p { text-align: center; max-width: 40em; font-size: 16px; line-height: 1.6; }
+.visor__barra { display: flex; gap: 12px; align-items: center; }
+.visor .seta { border-color: var(--creme); color: var(--creme); }
+</style>
+<section class="seccao wrap" id="memorias" aria-labelledby="memorias-titulo">
+  <div class="cabeca-seccao revela">
+    <span class="sobretitulo">Galeria de Memórias</span>
+    <h2 id="memorias-titulo" class="t-h2">Momentos que fazem parte <span class="destaque">do nosso sabor</span></h2>
+    <p class="lead">Fotografias e desenhos guardados ao longo de mais de 80 anos. Toque numa imagem para a ver maior.</p>
+  </div>
+  <div class="galeria" id="galeria"></div>
+</section>
+
+<dialog class="visor" id="visor" aria-label="Galeria de Memórias">
+  <div class="visor__corpo">
+    <img id="visor-img" src="" alt="">
+    <p id="visor-legenda"></p>
+    <div class="visor__barra">
+      <button class="seta" type="button" id="visor-ant" aria-label="Memória anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="seta seta--cheia" type="button" id="visor-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="seta" type="button" id="visor-seg" aria-label="Memória seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ LIVRO ============ -->
+<section class="wrap seccao" aria-labelledby="livro-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px)">
+  <div class="contacto-banda faixa-escura revela">
+    <div>
+      <span class="sobretitulo">1943–2018</span>
+      <h2 id="livro-titulo" style="color:var(--branco)">O livro <span style="color:var(--espiga)">«A História do nosso Sabor»</span></h2>
+      <p class="lead" style="margin-top:14px">Lançado nos 75 anos da marca, reúne memórias felizes e com muito sabor. Está disponível em eBook no site da Vieira.</p>
+    </div>
+    <a class="btn btn--branco" href="https://vieiradecastro.pt/pages/a-historia-do-nosso-sabor">Ver o livro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-bottom:clamp(96px,11vw,160px)">
+  <div class="contacto-banda bloco-creme revela">
+    <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
+    <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#cookies">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js"></script>
+<script>
+{
+  const memorias = [
+    ['01-fundador', 600, 600, 'Anos 30', 'António Vieira de Castro, fundador da empresa, nos anos 30. Um homem visionário, grande responsável pelo que a marca Vieira é hoje.'],
+    ['02-casa-cardoso', 600, 390, 'As origens', 'O Sr. Cardoso, que viria a casar com a Sr.ª Ana (à direita dele). A Casa Cardoso acabará por dar origem à Confeitaria A. Vieira de Castro.'],
+    ['03-caixa-anos-40', 600, 669, 'Anos 40', 'Caixa de venda de bolachas a granel. Um dos primeiros exemplos de publicidade artística da marca, muito em voga na época.'],
+    ['04-caixa-1950', 600, 541, '1950', 'Exemplar de uma caixa de venda de bolachas a granel. A marca continua a sua promoção.'],
+    ['05-amendoas-pascoa', 600, 798, 'Uma tradição', 'O início de uma tradição que faz parte da vida de todos os portugueses: as amêndoas da Páscoa, preparadas pela mão de um dos membros da família.'],
+    ['06-confeitaria-anos-60', 600, 444, 'Anos 60', 'António Álvaro Vieira de Castro, filho do fundador, na icónica confeitaria.'],
+    ['07-fundador-fabrica', 600, 427, 'Anos 60', 'António Vieira de Castro fotografado na fábrica da Rua de Santo António, tal como era na época.'],
+    ['08-maria-anos-70', 600, 649, 'Anos 70', 'Uma das últimas caixas de venda de bolachas a granel da marca. O sabor da cultura Flower Power numa interpretação muito original.'],
+    ['09-bacias-dragear', 600, 416, 'Ainda hoje', 'Bacias de dragear amêndoa. Uma tradição da Vieira que se mantém até aos dias de hoje.'],
+    ['10-cunhos', 600, 398, 'Hoje', 'Modernos cunhos de bolachas, para levar a marca única da Vieira a todos os cantos do mundo.'],
+    ['11-carrinha-fordson', 600, 400, '2018', 'A primeira carrinha de distribuição da empresa, modelo Fordson, na Casa da Música, no Porto, no evento dos 75 anos da Vieira de Castro.'],
+    ['12-familia-75-anos', 600, 349, '2018', 'A grande família Vieira nos 75 anos da marca. Um momento inesquecível na Madeira, para marcar uma data única.']
+  ];
+  const galeria = document.getElementById('galeria');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  galeria.innerHTML = memorias.map(([f, w, h, quando, texto], i) =>
+    `<figure class="memoria revela"><button type="button" data-i="${i}" aria-label="Ampliar: ${esc(texto)}"><img src="img/arquivo/${f}.webp" alt="" width="${w}" height="${h}" loading="lazy"><figcaption><strong>${esc(quando)}</strong>${esc(texto)}</figcaption></button></figure>`
+  ).join('');
+  const reveladas = galeria.querySelectorAll('.revela');
+  if ('IntersectionObserver' in window) {
+    const obsGaleria = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-visivel'); obsGaleria.unobserve(e.target); } }, { threshold: 0.05 });
+    reveladas.forEach((el) => obsGaleria.observe(el));
+  } else reveladas.forEach((el) => el.classList.add('is-visivel'));
+
+  const visor = document.getElementById('visor');
+  const vImg = document.getElementById('visor-img');
+  const vLeg = document.getElementById('visor-legenda');
+  let atual = 0;
+  const mostra = (i) => {
+    atual = (i + memorias.length) % memorias.length;
+    const [f, w, h, quando, texto] = memorias[atual];
+    vImg.src = `img/arquivo/${f}.webp`; vImg.width = w; vImg.height = h; vImg.alt = texto;
+    vLeg.textContent = `${quando} — ${texto}`;
+  };
+  galeria.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]');
+    if (!b) return;
+    mostra(Number(b.dataset.i));
+    if (typeof visor.showModal === 'function') visor.showModal();
+  });
+  document.getElementById('visor-ant').addEventListener('click', () => mostra(atual - 1));
+  document.getElementById('visor-seg').addEventListener('click', () => mostra(atual + 1));
+  document.getElementById('visor-fechar').addEventListener('click', () => visor.close());
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') mostra(atual + 1);
+    if (e.key === 'ArrowLeft') mostra(atual - 1);
+  });
+}
+</script>
+</body>
+</html>
