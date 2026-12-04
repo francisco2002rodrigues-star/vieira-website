@@ -58,7 +58,9 @@
 @media (max-width: 900px) { .palco-bolacha { position: relative; top: 0; } }
 .bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .35)); }
 .bolacha canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
-#tela-desenho { touch-action: none; cursor: crosshair; }
+#tela-desenho { touch-action: none; cursor: crosshair; opacity: 0; }
+#grupo-cor.is-inativo .cores { opacity: .35; pointer-events: none; }
+.nota-acab { font-size: 13.5px; color: var(--canela); line-height: 1.5; }
 #tela-desenho.is-borracha { cursor: cell; }
 .palco-bolacha__dica { font-size: 14px; color: #FFE3E0; text-align: center; }
 .passos-cria { display: flex; flex-direction: column; gap: 14px; }
@@ -123,10 +125,10 @@
   <div class="cria" id="vista-editor">
     <div class="palco-bolacha">
       <div class="bolacha">
-        <canvas id="tela-base" width="1000" height="1000" aria-hidden="true"></canvas>
-        <canvas id="tela-desenho" width="1000" height="1000" role="img" aria-label="Área de desenho da bolacha. Desenha com o rato ou com o dedo."></canvas>
+        <canvas id="tela-base" width="720" height="720" aria-hidden="true"></canvas>
+        <canvas id="tela-desenho" width="720" height="720" role="img" aria-label="Área de desenho da bolacha. Desenha com o rato ou com o dedo."></canvas>
       </div>
-      <p class="palco-bolacha__dica">Desenha com o rato ou com o dedo, diretamente na bolacha.</p>
+      <p class="palco-bolacha__dica">Desenha com o rato ou com o dedo: o desenho fica gravado na massa.</p>
     </div>
 
     <div class="passos-cria">
@@ -142,11 +144,18 @@
               <button class="ferr" type="button" id="f-limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Limpar</button>
             </div>
           </div>
-          <div class="grupo"><span>Cor</span>
-            <div class="cores" role="group" aria-label="Cor do traço" id="cores"></div>
+          <div class="grupo"><span>Acabamento</span>
+            <div class="ferramentas" role="group" aria-label="Acabamento do desenho">
+              <button class="ferr" type="button" id="a-gravado" aria-pressed="true">Gravado na massa</button>
+              <button class="ferr" type="button" id="a-cobertura" aria-pressed="false">Cobertura de açúcar</button>
+            </div>
+            <p class="nota-acab" id="nota-acab"></p>
+          </div>
+          <div class="grupo" id="grupo-cor"><span>Cor da cobertura</span>
+            <div class="cores" role="group" aria-label="Cor da cobertura" id="cores"></div>
           </div>
           <div class="grupo"><span>Espessura</span>
-            <label class="tamanho"><span class="sr-only">Espessura do traço</span><input type="range" id="espessura" min="4" max="60" value="16"><output id="espessura-v" for="espessura">16</output></label>
+            <label class="tamanho"><span class="sr-only">Espessura do traço</span><input type="range" id="espessura" min="4" max="40" value="12"><output id="espessura-v" for="espessura">12</output></label>
           </div>
           <div class="grupo"><span>Ideias de desenhos</span>
             <div class="carimbos" id="carimbos" role="group" aria-label="Carimbos para colocar na bolacha"></div>
@@ -155,7 +164,6 @@
             <div class="ferramentas">
               <label class="ferr" for="foto" style="cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Carregar foto</label>
               <input type="file" id="foto" accept="image/*" class="sr-only">
-              <button class="ferr" type="button" id="f-tostado" aria-pressed="true">Efeito tostado</button>
             </div>
           </div>
         </div>
@@ -232,216 +240,6 @@
 </footer>
 
 <script src="js/vieira.js"></script>
-<script>
-{
-  const base = document.getElementById('tela-base');
-  const tela = document.getElementById('tela-desenho');
-  const bx = base.getContext('2d');
-  const cx = tela.getContext('2d');
-  const N = 1000, C = N / 2, R_INT = 366;          /* raio da zona onde se desenha */
-  const titulo = document.getElementById('titulo');
-
-  /* ---------- A bolacha (desenhada como a Maria verdadeira) ---------- */
-  const R_GREGA_IN = 372, R_GREGA_OUT = 446, R_BORDA = 478;
-  const desenhaBase = () => {
-    bx.clearRect(0, 0, N, N);
-    /* corpo liso, com a borda mais tostada */
-    const g = bx.createRadialGradient(C - 60, C - 80, 40, C, C, R_BORDA);
-    g.addColorStop(0, '#F3E4B4'); g.addColorStop(.7, '#E9D49A'); g.addColorStop(.93, '#DCC183'); g.addColorStop(1, '#CDAE6A');
-    bx.fillStyle = g; bx.beginPath(); bx.arc(C, C, R_BORDA, 0, Math.PI * 2); bx.fill();
-    /* grão da massa */
-    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(11);
-    for (let i = 0; i < 1400; i++) {
-      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * R_BORDA;
-      bx.fillStyle = rnd() > .5 ? 'rgba(170, 125, 50, .10)' : 'rgba(255, 248, 220, .18)';
-      bx.beginPath(); bx.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, .8 + rnd() * 2.2, 0, Math.PI * 2); bx.fill();
-    }
-    /* grega gravada em toda a volta */
-    const unidades = 34, passo = (Math.PI * 2) / unidades;
-    const KEY = [[0, .08], [0, .92], [.78, .92], [.78, .3], [.36, .3], [.36, .62]];
-    const P = (a0, u, v) => { const a = a0 + u * passo, r = R_GREGA_IN + v * (R_GREGA_OUT - R_GREGA_IN); return [C + Math.cos(a) * r, C + Math.sin(a) * r]; };
-    const grega = (cor, dx, dy, larg) => {
-      bx.save(); bx.translate(dx, dy); bx.strokeStyle = cor; bx.lineWidth = larg; bx.lineCap = 'round'; bx.lineJoin = 'round';
-      for (let k = 0; k < unidades; k++) {
-        const a0 = -Math.PI / 2 + k * passo;
-        bx.beginPath();
-        KEY.forEach(([u, v], i) => {
-          if (i === 0) { const [x, y] = P(a0, u, v); bx.moveTo(x, y); return; }
-          const [u0, v0] = KEY[i - 1];
-          for (let t = 1; t <= 8; t++) { const [x, y] = P(a0, u0 + (u - u0) * t / 8, v0 + (v - v0) * t / 8); bx.lineTo(x, y); }
-        });
-        bx.stroke();
-      }
-      bx.restore();
-    };
-    grega('rgba(255, 246, 215, .75)', 3, 4, 14);   /* luz */
-    grega('rgba(176, 132, 58, .55)', 0, 0, 12);    /* sombra do relevo */
-    grega('rgba(214, 180, 108, .9)', -1, -1, 6);
-    /* furinhos em grelha, como na bolacha */
-    const linhas = [3, 5, 7, 7, 7, 5, 3], esp = 74;
-    linhas.forEach((n, li) => {
-      const y = C + (li - 3) * esp;
-      for (let j = 0; j < n; j++) {
-        const x = C + (j - (n - 1) / 2) * esp;
-        bx.fillStyle = 'rgba(255, 245, 215, .7)'; bx.beginPath(); bx.arc(x + 2, y + 3, 7, 0, Math.PI * 2); bx.fill();
-        bx.fillStyle = 'rgba(120, 82, 30, .75)'; bx.beginPath(); bx.arc(x, y, 6, 0, Math.PI * 2); bx.fill();
-      }
-    });
-    /* título gravado a direito, no centro, como na bolacha verdadeira */
-    const t = (titulo.value || '').toUpperCase().slice(0, 13);
-    if (t) {
-      bx.save();
-      let tam = 92;
-      bx.font = `700 ${tam}px Fraunces, Georgia, serif`;
-      while (bx.measureText(t).width > 560 && tam > 40) { tam -= 4; bx.font = `700 ${tam}px Fraunces, Georgia, serif`; }
-      bx.textAlign = 'center'; bx.textBaseline = 'middle';
-      const y = C + esp * 1.5;
-      bx.fillStyle = 'rgba(255, 246, 215, .8)'; bx.fillText(t, C + 3, y + 4);
-      bx.fillStyle = 'rgba(160, 118, 48, .75)'; bx.fillText(t, C, y);
-      bx.fillStyle = 'rgba(222, 192, 125, .9)'; bx.fillText(t, C - 1, y - 1);
-      bx.restore();
-    }
-  };
-
-  /* ---------- Desenho ---------- */
-  const CORES = [['Chocolate', '#3B2316'], ['Vermelho', '#E11D24'], ['Glacé branco', '#FFFFFF'], ['Dourado', '#E2B13C'], ['Verde pinheiro', '#1D5A3D'], ['Rosa framboesa', '#D9497A'], ['Azul', '#1A6FB5']];
-  let cor = CORES[0][1], espessura = 16, modo = 'lapis', tostado = true;
-  const coresEl = document.getElementById('cores');
-  coresEl.innerHTML = CORES.map(([n, c], i) => `<button class="cor" type="button" data-c="${c}" aria-pressed="${i === 0}" aria-label="${n}" style="background:${c}"></button>`).join('');
-  coresEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-c]'); if (!b) return;
-    cor = b.dataset.c; coresEl.querySelectorAll('.cor').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    setModo('lapis');
-  });
-  const esp = document.getElementById('espessura'), espV = document.getElementById('espessura-v');
-  esp.addEventListener('input', () => { espessura = Number(esp.value); espV.textContent = esp.value; });
-
-  const bLapis = document.getElementById('f-lapis'), bBorr = document.getElementById('f-borracha');
-  const setModo = (m) => { modo = m; bLapis.setAttribute('aria-pressed', String(m === 'lapis')); bBorr.setAttribute('aria-pressed', String(m === 'borracha')); tela.classList.toggle('is-borracha', m === 'borracha'); };
-  bLapis.addEventListener('click', () => setModo('lapis'));
-  bBorr.addEventListener('click', () => setModo('borracha'));
-
-  /* histórico para desfazer / refazer */
-  const hist = [], futuro = [];
-  const bDes = document.getElementById('f-desfazer'), bRef = document.getElementById('f-refazer');
-  const estadoHist = () => { bDes.disabled = hist.length === 0; bRef.disabled = futuro.length === 0; };
-  const guarda = () => { hist.push(cx.getImageData(0, 0, N, N)); if (hist.length > 25) hist.shift(); futuro.length = 0; estadoHist(); };
-  bDes.addEventListener('click', () => { if (!hist.length) return; futuro.push(cx.getImageData(0, 0, N, N)); cx.putImageData(hist.pop(), 0, 0); estadoHist(); });
-  bRef.addEventListener('click', () => { if (!futuro.length) return; hist.push(cx.getImageData(0, 0, N, N)); cx.putImageData(futuro.pop(), 0, 0); estadoHist(); });
-  document.getElementById('f-limpar').addEventListener('click', () => { guarda(); cx.clearRect(0, 0, N, N); });
-
-  const recorta = () => { cx.beginPath(); cx.arc(C, C, R_INT, 0, Math.PI * 2); cx.clip(); };
-  const ponto = (e) => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height]; };
-  let aDesenhar = false, ult = null;
-  tela.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); tela.setPointerCapture(e.pointerId);
-    guarda(); aDesenhar = true; ult = ponto(e); traco(ult, ult);
-  });
-  tela.addEventListener('pointermove', (e) => { if (!aDesenhar) return; const p = ponto(e); traco(ult, p); ult = p; });
-  const fim = () => { aDesenhar = false; ult = null; };
-  tela.addEventListener('pointerup', fim); tela.addEventListener('pointercancel', fim);
-  const traco = (a, b) => {
-    cx.save(); recorta();
-    cx.globalCompositeOperation = modo === 'borracha' ? 'destination-out' : 'source-over';
-    cx.strokeStyle = cor; cx.lineWidth = espessura * (N / 500); cx.lineCap = 'round'; cx.lineJoin = 'round';
-    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0] + .01, b[1]); cx.stroke();
-    cx.restore();
-  };
-
-  /* ---------- Carimbos de Natal (ideias de desenhos) ---------- */
-  const CARIMBOS = {
-    'Estrela': 'M50 6l12 30 32 2-25 20 9 31-28-18-28 18 9-31L6 38l32-2z',
-    'Coração': 'M50 88S8 62 8 34a20 20 0 0 1 42-10 20 20 0 0 1 42 10c0 28-42 54-42 54z',
-    'Árvore': 'M50 6L22 40h12L16 62h16L12 84h76L68 62h16L66 40h12zM43 84h14v12H43z',
-    'Floco de neve': 'M47 4h6v92h-6zM4 47h92v6H4zM16 20l4-4 64 64-4 4zM80 16l4 4-64 64-4-4zM50 18l-9-9 4-4 5 5 5-5 4 4zM50 82l-9 9 4 4 5-5 5 5 4-4z',
-    'Presente': 'M12 38h76v16H12zM18 54h64v38H18zM44 38h12v54H44zM50 38c-6-16-26-18-22-6 2 6 14 6 22 6 8 0 20 0 22-6 4-12-16-10-22 6z',
-    'Sino': 'M50 8a6 6 0 0 1 6 6v4c16 4 24 18 24 36v14l8 10H12l8-10V54c0-18 8-32 24-36v-4a6 6 0 0 1 6-6zM40 84a10 10 0 0 0 20 0z',
-  };
-  const carEl = document.getElementById('carimbos');
-  carEl.innerHTML = Object.entries(CARIMBOS).map(([n, d]) => `<button class="carimbo" type="button" data-n="${n}" aria-label="Carimbo: ${n}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="#2E211B" fill-rule="evenodd"/></svg></button>`).join('');
-  let nCarimbo = 0;
-  carEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-n]'); if (!b) return;
-    guarda();
-    const pos = [[C, C], [C - 170, C - 60], [C + 170, C - 60], [C - 120, C + 160], [C + 120, C + 160], [C, C - 200]][nCarimbo++ % 6];
-    const tam = 140 + espessura * 4;
-    cx.save(); recorta();
-    cx.translate(pos[0] - tam / 2, pos[1] - tam / 2); cx.scale(tam / 100, tam / 100);
-    cx.fillStyle = cor; cx.fill(new Path2D(CARIMBOS[b.dataset.n]), 'evenodd');
-    cx.restore();
-  });
-
-  /* ---------- Fotografia ---------- */
-  const bTost = document.getElementById('f-tostado');
-  bTost.addEventListener('click', () => { tostado = !tostado; bTost.setAttribute('aria-pressed', String(tostado)); });
-  document.getElementById('foto').addEventListener('change', (e) => {
-    const f = e.target.files && e.target.files[0]; if (!f) return;
-    const url = URL.createObjectURL(f);
-    const img = new Image();
-    img.onload = () => {
-      guarda();
-      const s = Math.max((R_INT * 2) / img.width, (R_INT * 2) / img.height);
-      const w = img.width * s, h = img.height * s;
-      cx.save(); recorta();
-      cx.filter = tostado ? 'sepia(.75) saturate(1.3) contrast(1.15) brightness(.92)' : 'none';
-      cx.globalAlpha = tostado ? .85 : 1;
-      cx.drawImage(img, C - w / 2, C - h / 2, w, h);
-      cx.restore(); URL.revokeObjectURL(url);
-    };
-    img.src = url; e.target.value = '';
-  });
-
-  /* ---------- Título e dedicatória ---------- */
-  const tN = document.getElementById('titulo-n');
-  titulo.addEventListener('input', () => { tN.textContent = `${titulo.value.length} / 13`; desenhaBase(); });
-  const ded = document.getElementById('dedicatoria'), dN = document.getElementById('dedicatoria-n');
-  ded.addEventListener('input', () => { dN.textContent = `${ded.value.length} / 200`; });
-
-  /* ---------- Embalagens (conceito) ---------- */
-  const EMB = [
-    ['Pacote clássico', '6 bolachas, em papel como o da Maria de sempre', '<rect x="6" y="12" width="88" height="56" rx="8" fill="#E11D24"/><rect x="6" y="12" width="14" height="56" fill="#A3121A"/><rect x="80" y="12" width="14" height="56" fill="#A3121A"/><circle cx="50" cy="40" r="16" fill="#EBB766"/>'],
-    ['Caixa de oferta', '12 bolachas e o postal, com laço', '<rect x="10" y="24" width="80" height="50" rx="4" fill="#F6EFE4" stroke="#C98B3C" stroke-width="3"/><rect x="45" y="24" width="10" height="50" fill="#E11D24"/><path d="M50 24c-10-14-24-10-18-2 3 4 12 2 18 2 6 0 15 2 18-2 6-8-8-12-18 2z" fill="#E11D24"/>'],
-    ['Lata de Natal', '24 bolachas numa lata para guardar', '<rect x="20" y="10" width="60" height="64" rx="6" fill="#1D5A3D"/><rect x="18" y="8" width="64" height="12" rx="4" fill="#D9B36A"/><circle cx="50" cy="46" r="15" fill="#EBB766" stroke="#D9B36A" stroke-width="3"/>'],
-  ];
-  let emb = 0;
-  const embEl = document.getElementById('embalagens');
-  embEl.innerHTML = EMB.map(([n, d, svg], i) => `<button class="emb" type="button" data-i="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 100 80" aria-hidden="true">${svg}</svg><strong>${n}</strong><span>${d}</span></button>`).join('');
-  embEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-i]'); if (!b) return;
-    emb = Number(b.dataset.i); embEl.querySelectorAll('.emb').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  });
-
-  /* ---------- Resultado final ---------- */
-  const vEd = document.getElementById('vista-editor'), vFi = document.getElementById('vista-final');
-  const compoe = () => {
-    const o = document.createElement('canvas'); o.width = N; o.height = N;
-    const ox = o.getContext('2d');
-    ox.drawImage(base, 0, 0);
-    /* o desenho fica «impresso» na massa: ligeiro desfoque e mistura */
-    ox.save(); ox.filter = 'blur(.6px)'; ox.globalAlpha = .93; ox.drawImage(tela, 0, 0); ox.restore();
-    ox.save(); ox.globalCompositeOperation = 'multiply'; ox.globalAlpha = .18; ox.drawImage(base, 0, 0); ox.restore();
-    return o;
-  };
-  document.getElementById('ver-final').addEventListener('click', () => {
-    const url = compoe().toDataURL('image/png');
-    document.getElementById('final-img').src = url;
-    const dl = document.getElementById('descarregar'); dl.href = url;
-    document.getElementById('final-titulo').textContent = titulo.value.trim() ? titulo.value.toUpperCase() : '(sem título)';
-    document.getElementById('final-emb').textContent = EMB[emb][0];
-    const d = ded.value.trim();
-    document.getElementById('postal').hidden = !d;
-    document.getElementById('final-dedicatoria').textContent = d;
-    document.getElementById('aviso-pedido').hidden = true;
-    vEd.hidden = true; vFi.hidden = false;
-    document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
-  });
-  document.getElementById('voltar').addEventListener('click', () => { vFi.hidden = true; vEd.hidden = false; document.getElementById('editor').scrollIntoView({ behavior: 'smooth' }); });
-  document.getElementById('completar').addEventListener('click', () => { document.getElementById('aviso-pedido').hidden = false; });
-
-  /* espera pela letra Fraunces para gravar o título com ela */
-  desenhaBase();
-  if (document.fonts && document.fonts.load) document.fonts.load('700 64px Fraunces').then(desenhaBase).catch(() => {});
-}
-</script>
+<script src="js/bolacha.js"></script>
 </body>
 </html>
