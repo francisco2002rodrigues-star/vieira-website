@@ -43,6 +43,7 @@
   const perto = (a, b) => {
     if (a === b) return true;
     if (Math.abs(a.length - b.length) > 1 || a.length < 4) return false;
+    if (a.length === b.length && a.length < 6) return false; /* evita «maria» = «magia» */
     let i = 0, j = 0, erros = 0;
     while (i < a.length && j < b.length) {
       if (a[i] === b[j]) { i++; j++; continue; }
@@ -84,6 +85,7 @@
       '<strong>Sede:</strong> Rua do Paço, 514 – Gavião, Apartado 45, 4761-921 V. N. Famalicão · +351 252 309 680 · geral@vieiradecastro.pt',
       '<strong>Loja:</strong> Rua do Paço, 389 – Gavião, 4760-212 V. N. Famalicão · +351 252 309 696 · loja@vieiradecastro.pt'])}Também há um formulário em ${lig('contactos.html', 'Contactos')}.`,
     comprar: () => `Este site é institucional, por isso não vende diretamente. Podes comprar na <a href="https://vieiradecastro.pt">loja online oficial da Vieira</a> (entregas em Portugal Continental e Ilhas) ou na Loja Vieira, na Rua do Paço, 389, em Vila Nova de Famalicão. Os preços estão na loja oficial.`,
+    personalizar: () => `Podes criar a tua própria <strong>Bolacha Maria</strong> em ${lig('personalizar.html', 'Personalizar')}: desenhas à mão (ou carregas uma fotografia, ou usas carimbos de Natal), gravas um título até 13 letras, escreves uma dedicatória e escolhes a embalagem. No fim, descarregas a imagem da tua bolacha. É um conceito deste projeto, por isso as encomendas não estão ativas.`,
     emprego: () => `Para trabalhar na Vieira, vê a secção ${lig('contactos.html#trabalhe-connosco', 'Trabalhe connosco')} — tem a ligação para enviares a tua candidatura.`,
     gluten: () => 'Toda a gama de <strong>Chocolates e Amêndoas</strong> é isenta de glúten. Para as bolachas, consulta a lista de ingredientes na página de cada produto, na loja oficial.',
     alergenios: () => 'Os produtos Vieira podem conter alergénios. A lista completa de ingredientes e alergénios está na página de cada produto, na loja oficial. Se tiveres uma alergia, confirma sempre no rótulo.',
@@ -117,6 +119,7 @@
     ['receitas', ['receita', 'receitas', 'sobremesa', 'sobremesas', 'cozinhar', 'doce', 'doces', 'bolo', 'tarte', 'vieira chef', 'chef', 'fazer em casa']],
     ['contactos', ['contacto', 'contactos', 'contato', 'telefone', 'telemovel', 'email', 'mail', 'morada', 'endereco', 'onde ficam', 'localizacao', 'sede', 'ligar', 'falar com', 'fabrica', 'onde fica', 'visitar']],
     ['comprar', ['comprar', 'compra', 'encomendar', 'encomenda', 'preco', 'precos', 'custa', 'custam', 'loja online', 'loja', 'vender', 'vende', 'onde encontro', 'supermercado', 'entregas', 'envio']],
+    ['personalizar', ['personalizar', 'personalizada', 'personalizadas', 'personalizacao', 'criar bolacha', 'criar a minha', 'minha bolacha', 'desenhar', 'desenho', 'foto na bolacha', 'nome na bolacha', 'gravar', 'dedicatoria', 'customizar']],
     ['emprego', ['emprego', 'trabalhar', 'trabalho', 'candidatura', 'candidatar', 'vaga', 'vagas', 'recrutamento', 'estagio', 'carreira']],
     ['gluten', ['gluten', 'celiaco', 'celiacos']],
     ['alergenios', ['alergenios', 'alergia', 'alergias', 'alergico', 'ingredientes']],
@@ -183,13 +186,13 @@
       for (const c of chaves) if (contem(txt, palavras, c)) s += c.includes(' ') ? 2.2 : 1;
       if (s > pi) { pi = s; melhorI = nome; }
     }
-    const fortes = ['sentimento', 'adeus', 'quem', 'contactos', 'comprar', 'emprego', 'gluten', 'alergenios', 'vegan', 'conservar', 'ogm', 'box', 'advento', 'piada', 'fundador', 'sust', 'valores'];
+    const fortes = ['personalizar', 'sentimento', 'adeus', 'quem', 'contactos', 'comprar', 'emprego', 'gluten', 'alergenios', 'vegan', 'conservar', 'ogm', 'box', 'advento', 'piada', 'fundador', 'sust', 'valores'];
 
     /* 4. Marca */
     let marcaId = null;
     for (const [a, id] of Object.entries(ALIAS_MARCA)) if (contem(txt, palavras, a)) { marcaId = id; break; }
     if (!marcaId && /\bmaria\b/.test(txt) && !/quem|chamas|nome|es tu|ola maria|obrigad|como estas|tudo bem|adeus|bom dia|boa tarde|boa noite/.test(txt)) marcaId = 'maria';
-    if (marcaId && !(melhorI && fortes.includes(melhorI) && pi >= 2)) {
+    if (marcaId && !(melhorI && fortes.includes(melhorI) && pi >= (melhorI === 'personalizar' ? 1 : 2))) {
       const m = D.marcas.find((x) => x.id === marcaId);
       if (m) return { html: marcaResposta(m), chips: ['Receitas com ' + (marcaId === 'maria' ? 'Maria' : 'Milenium'), 'Onde comprar', 'Outras marcas'] };
     }
@@ -200,7 +203,7 @@
       const s = pontuaTexto(txt, palavras, p.nome);
       if (s > pp) { pp = s; melhorP = p; }
     }
-    if (melhorP && pp >= .99 && !(melhorI && fortes.includes(melhorI) && pi >= 2)) return { html: produtoResposta(melhorP), chips: ['Onde comprar', 'Ver Box Natal'] };
+    if (melhorP && pp >= .99 && !(melhorI && fortes.includes(melhorI) && pi >= (melhorI === 'personalizar' ? 1 : 2))) return { html: produtoResposta(melhorP), chips: ['Onde comprar', 'Ver Box Natal'] };
 
     if (melhorI && pi >= 1) {
       const chipsPor = {
@@ -318,7 +321,7 @@
     if (aberta && !iniciada) {
       iniciada = true;
       msgMaria('Olá! Sou a <strong>Maria</strong>, a Mãe Natal da Vieira — tenho a forma da bolacha mais querida de Portugal. Pergunta-me o que quiseres sobre a Vieira, os produtos, as receitas ou o Natal.');
-      mostraChips(['A história da Vieira', 'Box Natal', 'Uma receita', 'Onde comprar']);
+      mostraChips(['Criar a minha bolacha', 'A história da Vieira', 'Box Natal', 'Uma receita']);
     }
     if (aberta) setTimeout(() => input.focus(), 50); else abrir.focus();
   };

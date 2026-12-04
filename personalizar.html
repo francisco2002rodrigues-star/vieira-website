@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Cria a tua Bolacha Maria</title>
+<meta name="description" content="Personaliza a tua Bolacha Maria: desenho, fotografia, título gravado, dedicatória e embalagem.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html" aria-current="page">Personalizar</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html" aria-current="page">Personalizar</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<style>
+.cria-hero { text-align: center; }
+.cria { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+@media (max-width: 900px) { .cria { grid-template-columns: minmax(0, 1fr); } }
+.palco-bolacha { position: sticky; top: 110px; background: var(--vermelho); border-radius: 40px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--branco); }
+@media (max-width: 900px) { .palco-bolacha { position: relative; top: 0; } }
+.bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .4)); }
+.bolacha canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+#tela-desenho { touch-action: none; cursor: crosshair; }
+#tela-desenho.is-borracha { cursor: cell; }
+.palco-bolacha__dica { font-size: 14px; color: #FFE3E0; text-align: center; }
+.passos-cria { display: flex; flex-direction: column; gap: 14px; }
+.passo { background: var(--branco); border-radius: 28px; box-shadow: 0 1px 0 var(--massa); overflow: hidden; }
+.passo > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 20px 24px; font: 500 22px/1.2 var(--serif); }
+.passo > summary::-webkit-details-marker { display: none; }
+.passo__n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--creme); display: grid; place-items: center; font: 700 15px/1 var(--sans); color: var(--lacre); }
+.passo[open] .passo__n { background: var(--vermelho); color: var(--branco); }
+.passo__corpo { padding: 0 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+.grupo { display: flex; flex-direction: column; gap: 10px; }
+.grupo > span { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--canela); }
+.ferramentas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ferr { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--massa); background: var(--farinha); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px/1 var(--sans); color: var(--cacau); cursor: pointer; }
+.ferr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ferr:hover { border-color: var(--cacau); }
+.ferr[aria-pressed="true"] { background: var(--cacau); border-color: var(--cacau); color: var(--farinha); }
+.ferr:disabled { opacity: .4; cursor: default; }
+.cores { display: flex; flex-wrap: wrap; gap: 10px; }
+.cor { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--branco); box-shadow: 0 0 0 1.5px var(--massa); cursor: pointer; }
+.cor[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--cacau); }
+.tamanho { display: flex; align-items: center; gap: 12px; }
+.tamanho input { flex: 1; accent-color: var(--vermelho); height: 32px; }
+.tamanho output { min-width: 44px; font-weight: 700; font-size: 14px; }
+.carimbos { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
+.carimbo { aspect-ratio: 1; border-radius: 16px; border: 1.5px solid var(--massa); background: var(--farinha); cursor: pointer; display: grid; place-items: center; }
+.carimbo:hover { border-color: var(--vermelho); }
+.carimbo svg { width: 34px; height: 34px; }
+.campo-cria input, .campo-cria textarea { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--massa); background: var(--farinha); font: 500 16px/1.4 var(--sans); color: var(--cacau); }
+.campo-cria textarea { min-height: 120px; resize: vertical; }
+.campo-cria input:focus, .campo-cria textarea:focus { outline: none; border-color: var(--cacau); background: var(--branco); }
+.contador { font-size: 13px; color: var(--canela); text-align: right; }
+.embalagens { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.emb { position: relative; border-radius: 20px; border: 1.5px solid var(--massa); background: var(--farinha); padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; }
+.emb strong { font: 500 19px/1.2 var(--serif); }
+.emb span { font-size: 13px; color: var(--canela); }
+.emb svg { width: 54px; height: 44px; margin-bottom: 4px; }
+.emb[aria-pressed="true"] { border-color: var(--vermelho); box-shadow: 0 0 0 2px var(--vermelho); background: var(--branco); }
+.final { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.final__cena { position: relative; background: var(--creme); border-radius: 40px; padding: 32px; display: grid; place-items: center; }
+.final__cena img { width: min(440px, 100%); filter: drop-shadow(0 24px 26px rgba(46, 33, 27, .28)); }
+.postal { background: var(--branco); border-radius: 18px; padding: 22px 24px; box-shadow: 0 14px 30px rgba(46, 33, 27, .1); rotate: -1.5deg; position: relative; }
+.postal::before { content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; translate: -50% 0; background: rgba(225, 29, 36, .85); border-radius: 4px; rotate: 3deg; }
+.postal p { font: italic 400 20px/1.5 var(--serif); white-space: pre-line; }
+.postal small { display: block; margin-top: 10px; font-size: 13px; color: var(--canela); }
+.resumo { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.resumo li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--massa); }
+.resumo li span { color: var(--canela); }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.aviso-cria { padding: 14px 18px; border-radius: 16px; background: var(--creme); font-size: 14px; }
+</style>
+
+<section class="palco bloco-creme pagina-hero cria-hero" aria-labelledby="titulo-pagina" style="grid-template-columns:1fr;justify-items:center">
+  <div style="max-width:820px">
+    <span class="sobretitulo">Personalizar</span>
+    <h1 id="titulo-pagina">Cria a tua Bolacha <span class="script">Maria</span></h1>
+    <p class="lead" style="margin-inline:auto">Desenha, carrega uma fotografia ou escolhe um carimbo de Natal. Dá-lhe um nome, escreve uma dedicatória e escolhe a embalagem. A bolacha de todas as idades, feita por ti.</p>
+    <p class="nota" style="margin-top:14px">Conceito do projeto académico: a Vieira não vende bolachas personalizadas.</p>
+  </div>
+</section>
+
+<section class="seccao wrap" id="editor" aria-label="Editor da bolacha" style="margin-top:clamp(56px,6vw,88px)">
+  <div class="cria" id="vista-editor">
+    <div class="palco-bolacha">
+      <div class="bolacha">
+        <canvas id="tela-base" width="1000" height="1000" aria-hidden="true"></canvas>
+        <canvas id="tela-desenho" width="1000" height="1000" role="img" aria-label="Área de desenho da bolacha. Desenha com o rato ou com o dedo."></canvas>
+      </div>
+      <p class="palco-bolacha__dica">Desenha com o rato ou com o dedo, diretamente na bolacha.</p>
+    </div>
+
+    <div class="passos-cria">
+      <details class="passo" open>
+        <summary><span class="passo__n">1</span>Cria o desenho</summary>
+        <div class="passo__corpo">
+          <div class="grupo"><span>Ferramentas</span>
+            <div class="ferramentas" role="group" aria-label="Ferramentas de desenho">
+              <button class="ferr" type="button" id="f-lapis" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Lápis</button>
+              <button class="ferr" type="button" id="f-borracha" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h12M5 15l8-8 6 6-6 6H9z"/></svg>Borracha</button>
+              <button class="ferr" type="button" id="f-desfazer" aria-label="Desfazer" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+              <button class="ferr" type="button" id="f-refazer" aria-label="Refazer" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+              <button class="ferr" type="button" id="f-limpar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Limpar</button>
+            </div>
+          </div>
+          <div class="grupo"><span>Cor</span>
+            <div class="cores" role="group" aria-label="Cor do traço" id="cores"></div>
+          </div>
+          <div class="grupo"><span>Espessura</span>
+            <label class="tamanho"><span class="sr-only">Espessura do traço</span><input type="range" id="espessura" min="4" max="60" value="16"><output id="espessura-v" for="espessura">16</output></label>
+          </div>
+          <div class="grupo"><span>Ideias de desenhos</span>
+            <div class="carimbos" id="carimbos" role="group" aria-label="Carimbos para colocar na bolacha"></div>
+          </div>
+          <div class="grupo"><span>Fotografia</span>
+            <div class="ferramentas">
+              <label class="ferr" for="foto" style="cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Carregar foto</label>
+              <input type="file" id="foto" accept="image/*" class="sr-only">
+              <button class="ferr" type="button" id="f-tostado" aria-pressed="true">Efeito tostado</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="passo">
+        <summary><span class="passo__n">2</span>Dá-lhe um título</summary>
+        <div class="passo__corpo">
+          <label class="campo-cria grupo"><span>Título gravado na bolacha (até 13 caracteres)</span><input id="titulo" maxlength="13" value="MARIA" autocomplete="off"></label>
+          <span class="contador" id="titulo-n">5 / 13</span>
+        </div>
+      </details>
+
+      <details class="passo">
+        <summary><span class="passo__n">3</span>Escreve uma dedicatória</summary>
+        <div class="passo__corpo">
+          <label class="campo-cria grupo"><span>O que queres dizer a quem a recebe?</span><textarea id="dedicatoria" maxlength="200" placeholder="Para a avó, que me ensinou a molhar a Maria no leite."></textarea></label>
+          <span class="contador" id="dedicatoria-n">0 / 200</span>
+          <p class="nota">A dedicatória segue num postal, junto da embalagem.</p>
+        </div>
+      </details>
+
+      <details class="passo">
+        <summary><span class="passo__n">4</span>Escolhe a embalagem</summary>
+        <div class="passo__corpo">
+          <div class="embalagens" role="group" aria-label="Embalagem" id="embalagens"></div>
+        </div>
+      </details>
+
+      <button class="btn btn--primario" type="button" id="ver-final" style="align-self:flex-start">Ver a minha bolacha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <div class="final" id="vista-final" hidden>
+    <div class="final__cena"><img id="final-img" alt="A tua Bolacha Maria personalizada"></div>
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div>
+        <span class="sobretitulo">A tua criação</span>
+        <h2 class="t-h2">Assim fica a tua <span class="destaque">Bolacha Maria</span></h2>
+      </div>
+      <div class="postal" id="postal"><p id="final-dedicatoria"></p><small>Postal que acompanha a embalagem</small></div>
+      <ul class="resumo">
+        <li><span>Título</span><strong id="final-titulo"></strong></li>
+        <li><span>Embalagem</span><strong id="final-emb"></strong></li>
+      </ul>
+      <div class="acoes">
+        <a class="btn btn--primario" id="descarregar" href="#" download="a-minha-bolacha-maria.png">Descarregar imagem</a>
+        <button class="btn btn--secundario" type="button" id="voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar ao desenho</button>
+        <button class="btn btn--secundario" type="button" id="completar">Completar pedido</button>
+      </div>
+      <p class="aviso-cria" id="aviso-pedido" hidden role="status">Este é um conceito do projeto académico: as encomendas de bolachas personalizadas não estão ativas. Podes descarregar a imagem e partilhá-la.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js"></script>
+<script>
+{
+  const base = document.getElementById('tela-base');
+  const tela = document.getElementById('tela-desenho');
+  const bx = base.getContext('2d');
+  const cx = tela.getContext('2d');
+  const N = 1000, C = N / 2, R_INT = 392;          /* raio da zona onde se desenha */
+  const titulo = document.getElementById('titulo');
+
+  /* ---------- A bolacha (desenhada, não é fotografia) ---------- */
+  const desenhaBase = () => {
+    bx.clearRect(0, 0, N, N);
+    /* rebordo serrilhado */
+    bx.beginPath();
+    const dentes = 72;
+    for (let i = 0; i <= dentes * 2; i++) {
+      const a = (i / (dentes * 2)) * Math.PI * 2;
+      const r = i % 2 ? 478 : 494;
+      bx.lineTo(C + Math.cos(a) * r, C + Math.sin(a) * r);
+    }
+    const gb = bx.createRadialGradient(C - 80, C - 100, 60, C, C, 500);
+    gb.addColorStop(0, '#E2A45A'); gb.addColorStop(1, '#B9772F');
+    bx.fillStyle = gb; bx.fill();
+    /* face */
+    const g = bx.createRadialGradient(C - 90, C - 110, 40, C, C, 470);
+    g.addColorStop(0, '#F8D493'); g.addColorStop(.55, '#EBB766'); g.addColorStop(1, '#D59A4A');
+    bx.fillStyle = g; bx.beginPath(); bx.arc(C, C, 452, 0, Math.PI * 2); bx.fill();
+    /* friso gravado */
+    bx.lineWidth = 6; bx.strokeStyle = 'rgba(160, 98, 36, .55)';
+    bx.beginPath(); bx.arc(C, C, 432, 0, Math.PI * 2); bx.stroke();
+    bx.lineWidth = 3; bx.strokeStyle = 'rgba(255, 235, 190, .5)';
+    bx.beginPath(); bx.arc(C, C, 437, 0, Math.PI * 2); bx.stroke();
+    /* furinhos em anel */
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2;
+      const x = C + Math.cos(a) * 412, y = C + Math.sin(a) * 412;
+      bx.fillStyle = 'rgba(150, 88, 30, .55)'; bx.beginPath(); bx.arc(x, y, 5, 0, Math.PI * 2); bx.fill();
+    }
+    /* grão da massa */
+    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+    for (let i = 0; i < 900; i++) {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 440;
+      bx.fillStyle = rnd() > .5 ? 'rgba(160, 95, 30, .12)' : 'rgba(255, 240, 200, .16)';
+      bx.beginPath(); bx.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, 1 + rnd() * 2.5, 0, Math.PI * 2); bx.fill();
+    }
+    /* título gravado em arco, como o «MARIA» */
+    const t = (titulo.value || '').toUpperCase().slice(0, 13);
+    if (t) {
+      bx.save();
+      bx.font = '700 64px Fraunces, Georgia, serif';
+      bx.textAlign = 'center'; bx.textBaseline = 'middle';
+      const raio = 352;
+      const larg = [...t].map((ch) => bx.measureText(ch).width + 6);
+      const total = larg.reduce((a, b) => a + b, 0);
+      let ang = -Math.PI / 2 - (total / raio) / 2;
+      [...t].forEach((ch, i) => {
+        const meio = ang + (larg[i] / raio) / 2;
+        const x = C + Math.cos(meio) * raio, y = C + Math.sin(meio) * raio;
+        bx.save(); bx.translate(x, y); bx.rotate(meio + Math.PI / 2);
+        bx.fillStyle = 'rgba(255, 238, 200, .55)'; bx.fillText(ch, 2, 3);
+        bx.fillStyle = 'rgba(150, 88, 30, .8)'; bx.fillText(ch, 0, 0);
+        bx.restore();
+        ang += larg[i] / raio;
+      });
+      bx.restore();
+    }
+  };
+
+  /* ---------- Desenho ---------- */
+  const CORES = [['Chocolate', '#3B2316'], ['Vermelho', '#E11D24'], ['Glacé branco', '#FFFFFF'], ['Dourado', '#E2B13C'], ['Verde pinheiro', '#1D5A3D'], ['Rosa framboesa', '#D9497A'], ['Azul', '#1A6FB5']];
+  let cor = CORES[0][1], espessura = 16, modo = 'lapis', tostado = true;
+  const coresEl = document.getElementById('cores');
+  coresEl.innerHTML = CORES.map(([n, c], i) => `<button class="cor" type="button" data-c="${c}" aria-pressed="${i === 0}" aria-label="${n}" style="background:${c}"></button>`).join('');
+  coresEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    cor = b.dataset.c; coresEl.querySelectorAll('.cor').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    setModo('lapis');
+  });
+  const esp = document.getElementById('espessura'), espV = document.getElementById('espessura-v');
+  esp.addEventListener('input', () => { espessura = Number(esp.value); espV.textContent = esp.value; });
+
+  const bLapis = document.getElementById('f-lapis'), bBorr = document.getElementById('f-borracha');
+  const setModo = (m) => { modo = m; bLapis.setAttribute('aria-pressed', String(m === 'lapis')); bBorr.setAttribute('aria-pressed', String(m === 'borracha')); tela.classList.toggle('is-borracha', m === 'borracha'); };
+  bLapis.addEventListener('click', () => setModo('lapis'));
+  bBorr.addEventListener('click', () => setModo('borracha'));
+
+  /* histórico para desfazer / refazer */
+  const hist = [], futuro = [];
+  const bDes = document.getElementById('f-desfazer'), bRef = document.getElementById('f-refazer');
+  const estadoHist = () => { bDes.disabled = hist.length === 0; bRef.disabled = futuro.length === 0; };
+  const guarda = () => { hist.push(cx.getImageData(0, 0, N, N)); if (hist.length > 25) hist.shift(); futuro.length = 0; estadoHist(); };
+  bDes.addEventListener('click', () => { if (!hist.length) return; futuro.push(cx.getImageData(0, 0, N, N)); cx.putImageData(hist.pop(), 0, 0); estadoHist(); });
+  bRef.addEventListener('click', () => { if (!futuro.length) return; hist.push(cx.getImageData(0, 0, N, N)); cx.putImageData(futuro.pop(), 0, 0); estadoHist(); });
+  document.getElementById('f-limpar').addEventListener('click', () => { guarda(); cx.clearRect(0, 0, N, N); });
+
+  const recorta = () => { cx.beginPath(); cx.arc(C, C, R_INT, 0, Math.PI * 2); cx.clip(); };
+  const ponto = (e) => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height]; };
+  let aDesenhar = false, ult = null;
+  tela.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); tela.setPointerCapture(e.pointerId);
+    guarda(); aDesenhar = true; ult = ponto(e); traco(ult, ult);
+  });
+  tela.addEventListener('pointermove', (e) => { if (!aDesenhar) return; const p = ponto(e); traco(ult, p); ult = p; });
+  const fim = () => { aDesenhar = false; ult = null; };
+  tela.addEventListener('pointerup', fim); tela.addEventListener('pointercancel', fim);
+  const traco = (a, b) => {
+    cx.save(); recorta();
+    cx.globalCompositeOperation = modo === 'borracha' ? 'destination-out' : 'source-over';
+    cx.strokeStyle = cor; cx.lineWidth = espessura * (N / 500); cx.lineCap = 'round'; cx.lineJoin = 'round';
+    cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0] + .01, b[1]); cx.stroke();
+    cx.restore();
+  };
+
+  /* ---------- Carimbos de Natal (ideias de desenhos) ---------- */
+  const CARIMBOS = {
+    'Estrela': 'M50 6l12 30 32 2-25 20 9 31-28-18-28 18 9-31L6 38l32-2z',
+    'Coração': 'M50 88S8 62 8 34a20 20 0 0 1 42-10 20 20 0 0 1 42 10c0 28-42 54-42 54z',
+    'Árvore': 'M50 6L22 40h12L16 62h16L12 84h76L68 62h16L66 40h12zM43 84h14v12H43z',
+    'Floco de neve': 'M47 4h6v92h-6zM4 47h92v6H4zM16 20l4-4 64 64-4 4zM80 16l4 4-64 64-4-4zM50 18l-9-9 4-4 5 5 5-5 4 4zM50 82l-9 9 4 4 5-5 5 5 4-4z',
+    'Presente': 'M12 38h76v16H12zM18 54h64v38H18zM44 38h12v54H44zM50 38c-6-16-26-18-22-6 2 6 14 6 22 6 8 0 20 0 22-6 4-12-16-10-22 6z',
+    'Sino': 'M50 8a6 6 0 0 1 6 6v4c16 4 24 18 24 36v14l8 10H12l8-10V54c0-18 8-32 24-36v-4a6 6 0 0 1 6-6zM40 84a10 10 0 0 0 20 0z',
+  };
+  const carEl = document.getElementById('carimbos');
+  carEl.innerHTML = Object.entries(CARIMBOS).map(([n, d]) => `<button class="carimbo" type="button" data-n="${n}" aria-label="Carimbo: ${n}"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="#2E211B" fill-rule="evenodd"/></svg></button>`).join('');
+  let nCarimbo = 0;
+  carEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-n]'); if (!b) return;
+    guarda();
+    const pos = [[C, C], [C - 170, C - 60], [C + 170, C - 60], [C - 120, C + 160], [C + 120, C + 160], [C, C - 200]][nCarimbo++ % 6];
+    const tam = 140 + espessura * 4;
+    cx.save(); recorta();
+    cx.translate(pos[0] - tam / 2, pos[1] - tam / 2); cx.scale(tam / 100, tam / 100);
+    cx.fillStyle = cor; cx.fill(new Path2D(CARIMBOS[b.dataset.n]), 'evenodd');
+    cx.restore();
+  });
+
+  /* ---------- Fotografia ---------- */
+  const bTost = document.getElementById('f-tostado');
+  bTost.addEventListener('click', () => { tostado = !tostado; bTost.setAttribute('aria-pressed', String(tostado)); });
+  document.getElementById('foto').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    img.onload = () => {
+      guarda();
+      const s = Math.max((R_INT * 2) / img.width, (R_INT * 2) / img.height);
+      const w = img.width * s, h = img.height * s;
+      cx.save(); recorta();
+      cx.filter = tostado ? 'sepia(.75) saturate(1.3) contrast(1.15) brightness(.92)' : 'none';
+      cx.globalAlpha = tostado ? .85 : 1;
+      cx.drawImage(img, C - w / 2, C - h / 2, w, h);
+      cx.restore(); URL.revokeObjectURL(url);
+    };
+    img.src = url; e.target.value = '';
+  });
+
+  /* ---------- Título e dedicatória ---------- */
+  const tN = document.getElementById('titulo-n');
+  titulo.addEventListener('input', () => { tN.textContent = `${titulo.value.length} / 13`; desenhaBase(); });
+  const ded = document.getElementById('dedicatoria'), dN = document.getElementById('dedicatoria-n');
+  ded.addEventListener('input', () => { dN.textContent = `${ded.value.length} / 200`; });
+
+  /* ---------- Embalagens (conceito) ---------- */
+  const EMB = [
+    ['Pacote clássico', '6 bolachas, em papel como o da Maria de sempre', '<rect x="6" y="12" width="88" height="56" rx="8" fill="#E11D24"/><rect x="6" y="12" width="14" height="56" fill="#A3121A"/><rect x="80" y="12" width="14" height="56" fill="#A3121A"/><circle cx="50" cy="40" r="16" fill="#EBB766"/>'],
+    ['Caixa de oferta', '12 bolachas e o postal, com laço', '<rect x="10" y="24" width="80" height="50" rx="4" fill="#F6EFE4" stroke="#C98B3C" stroke-width="3"/><rect x="45" y="24" width="10" height="50" fill="#E11D24"/><path d="M50 24c-10-14-24-10-18-2 3 4 12 2 18 2 6 0 15 2 18-2 6-8-8-12-18 2z" fill="#E11D24"/>'],
+    ['Lata de Natal', '24 bolachas numa lata para guardar', '<rect x="20" y="10" width="60" height="64" rx="6" fill="#1D5A3D"/><rect x="18" y="8" width="64" height="12" rx="4" fill="#D9B36A"/><circle cx="50" cy="46" r="15" fill="#EBB766" stroke="#D9B36A" stroke-width="3"/>'],
+  ];
+  let emb = 0;
+  const embEl = document.getElementById('embalagens');
+  embEl.innerHTML = EMB.map(([n, d, svg], i) => `<button class="emb" type="button" data-i="${i}" aria-pressed="${i === 0}"><svg viewBox="0 0 100 80" aria-hidden="true">${svg}</svg><strong>${n}</strong><span>${d}</span></button>`).join('');
+  embEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    emb = Number(b.dataset.i); embEl.querySelectorAll('.emb').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  });
+
+  /* ---------- Resultado final ---------- */
+  const vEd = document.getElementById('vista-editor'), vFi = document.getElementById('vista-final');
+  const compoe = () => {
+    const o = document.createElement('canvas'); o.width = N; o.height = N;
+    const ox = o.getContext('2d');
+    ox.drawImage(base, 0, 0);
+    /* o desenho fica «impresso» na massa: ligeiro desfoque e mistura */
+    ox.save(); ox.filter = 'blur(.6px)'; ox.globalAlpha = .93; ox.drawImage(tela, 0, 0); ox.restore();
+    ox.save(); ox.globalCompositeOperation = 'multiply'; ox.globalAlpha = .18; ox.drawImage(base, 0, 0); ox.restore();
+    return o;
+  };
+  document.getElementById('ver-final').addEventListener('click', () => {
+    const url = compoe().toDataURL('image/png');
+    document.getElementById('final-img').src = url;
+    const dl = document.getElementById('descarregar'); dl.href = url;
+    document.getElementById('final-titulo').textContent = titulo.value.trim() ? titulo.value.toUpperCase() : '(sem título)';
+    document.getElementById('final-emb').textContent = EMB[emb][0];
+    const d = ded.value.trim();
+    document.getElementById('postal').hidden = !d;
+    document.getElementById('final-dedicatoria').textContent = d;
+    document.getElementById('aviso-pedido').hidden = true;
+    vEd.hidden = true; vFi.hidden = false;
+    document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('voltar').addEventListener('click', () => { vFi.hidden = true; vEd.hidden = false; document.getElementById('editor').scrollIntoView({ behavior: 'smooth' }); });
+  document.getElementById('completar').addEventListener('click', () => { document.getElementById('aviso-pedido').hidden = false; });
+
+  /* espera pela letra Fraunces para gravar o título com ela */
+  desenhaBase();
+  if (document.fonts && document.fonts.load) document.fonts.load('700 64px Fraunces').then(desenhaBase).catch(() => {});
+}
+</script>
+</body>
+</html>
