@@ -9,12 +9,13 @@
   const avatar = (id) => `
 <svg class="maria-avatar" viewBox="0 0 120 120" aria-hidden="true">
   <defs>
-    <radialGradient id="mb${id}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#F7CF86"/><stop offset=".7" stop-color="#E7AE5C"/><stop offset="1" stop-color="#C98B3C"/></radialGradient>
+    <radialGradient id="mb${id}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#F3E4B4"/><stop offset=".75" stop-color="#E7D198"/><stop offset="1" stop-color="#D3B675"/></radialGradient>
   </defs>
-  <circle cx="60" cy="66" r="44" fill="#B8772F"/>
-  <circle cx="60" cy="66" r="44" fill="none" stroke="#9C6224" stroke-width="5" stroke-dasharray="3.2 3.6"/>
-  <circle cx="60" cy="66" r="38" fill="url(#mb${id})"/>
-  <circle cx="60" cy="66" r="33" fill="none" stroke="#C98B3C" stroke-width="1.4" stroke-dasharray="1 4.5" opacity=".8"/>
+  <circle cx="60" cy="66" r="45" fill="url(#mb${id})" stroke="#CDAE6A" stroke-width="1.5"/>
+  <circle cx="60" cy="66" r="39.5" fill="none" stroke="#C3A25E" stroke-width="7" stroke-dasharray="2.2 1.6 4.4 1.6" opacity=".75"/>
+  <circle cx="60" cy="66" r="39.5" fill="none" stroke="#F6EAC4" stroke-width="2" stroke-dasharray="2.2 6" opacity=".9"/>
+  <circle cx="60" cy="66" r="35" fill="none" stroke="#C9AB6A" stroke-width="1" opacity=".7"/>
+  <circle cx="60" cy="52" r="1.3" fill="#9C7A3A"/><circle cx="51" cy="56" r="1.3" fill="#9C7A3A"/><circle cx="69" cy="56" r="1.3" fill="#9C7A3A"/>
   <path d="M22 70c-6-2-8 10-1 13 4 2 7-1 7-4M98 70c6-2 8 10 1 13-4 2-7-1-7-4" fill="#FFFFFF" stroke="#E6E0D8" stroke-width="1"/>
   <circle cx="45" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
   <circle cx="75" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
@@ -25,7 +26,7 @@
   <ellipse cx="37" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
   <ellipse cx="83" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
   <path d="M50 80q10 9 20 0" fill="none" stroke="#2E211B" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="60" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#B8772F">MARIA</text>
+  <text x="60" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#B18A45">MARIA</text>
   <path d="M24 40c8-26 52-36 74-14 4 4 9 3 12 9-10-1-14 2-15 6" fill="#E11D24"/>
   <path d="M24 40c8-26 52-36 74-14" fill="none" stroke="#A3121A" stroke-width="2" opacity=".5"/>
   <circle cx="108" cy="40" r="7" fill="#FFFFFF"/>

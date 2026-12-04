@@ -56,7 +56,7 @@
 @media (max-width: 900px) { .cria { grid-template-columns: minmax(0, 1fr); } }
 .palco-bolacha { position: sticky; top: 110px; background: var(--vermelho); border-radius: 40px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--branco); }
 @media (max-width: 900px) { .palco-bolacha { position: relative; top: 0; } }
-.bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .4)); }
+.bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .35)); }
 .bolacha canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
 #tela-desenho { touch-action: none; cursor: crosshair; }
 #tela-desenho.is-borracha { cursor: cell; }
@@ -164,7 +164,7 @@
       <details class="passo">
         <summary><span class="passo__n">2</span>Dá-lhe um título</summary>
         <div class="passo__corpo">
-          <label class="campo-cria grupo"><span>Título gravado na bolacha (até 13 caracteres)</span><input id="titulo" maxlength="13" value="MARIA" autocomplete="off"></label>
+          <label class="campo-cria grupo"><span>Título gravado no centro da bolacha (até 13 caracteres)</span><input id="titulo" maxlength="13" value="MARIA" autocomplete="off"></label>
           <span class="contador" id="titulo-n">5 / 13</span>
         </div>
       </details>
@@ -238,64 +238,67 @@
   const tela = document.getElementById('tela-desenho');
   const bx = base.getContext('2d');
   const cx = tela.getContext('2d');
-  const N = 1000, C = N / 2, R_INT = 392;          /* raio da zona onde se desenha */
+  const N = 1000, C = N / 2, R_INT = 366;          /* raio da zona onde se desenha */
   const titulo = document.getElementById('titulo');
 
-  /* ---------- A bolacha (desenhada, não é fotografia) ---------- */
+  /* ---------- A bolacha (desenhada como a Maria verdadeira) ---------- */
+  const R_GREGA_IN = 372, R_GREGA_OUT = 446, R_BORDA = 478;
   const desenhaBase = () => {
     bx.clearRect(0, 0, N, N);
-    /* rebordo serrilhado */
-    bx.beginPath();
-    const dentes = 72;
-    for (let i = 0; i <= dentes * 2; i++) {
-      const a = (i / (dentes * 2)) * Math.PI * 2;
-      const r = i % 2 ? 478 : 494;
-      bx.lineTo(C + Math.cos(a) * r, C + Math.sin(a) * r);
-    }
-    const gb = bx.createRadialGradient(C - 80, C - 100, 60, C, C, 500);
-    gb.addColorStop(0, '#E2A45A'); gb.addColorStop(1, '#B9772F');
-    bx.fillStyle = gb; bx.fill();
-    /* face */
-    const g = bx.createRadialGradient(C - 90, C - 110, 40, C, C, 470);
-    g.addColorStop(0, '#F8D493'); g.addColorStop(.55, '#EBB766'); g.addColorStop(1, '#D59A4A');
-    bx.fillStyle = g; bx.beginPath(); bx.arc(C, C, 452, 0, Math.PI * 2); bx.fill();
-    /* friso gravado */
-    bx.lineWidth = 6; bx.strokeStyle = 'rgba(160, 98, 36, .55)';
-    bx.beginPath(); bx.arc(C, C, 432, 0, Math.PI * 2); bx.stroke();
-    bx.lineWidth = 3; bx.strokeStyle = 'rgba(255, 235, 190, .5)';
-    bx.beginPath(); bx.arc(C, C, 437, 0, Math.PI * 2); bx.stroke();
-    /* furinhos em anel */
-    for (let i = 0; i < 40; i++) {
-      const a = (i / 40) * Math.PI * 2;
-      const x = C + Math.cos(a) * 412, y = C + Math.sin(a) * 412;
-      bx.fillStyle = 'rgba(150, 88, 30, .55)'; bx.beginPath(); bx.arc(x, y, 5, 0, Math.PI * 2); bx.fill();
-    }
+    /* corpo liso, com a borda mais tostada */
+    const g = bx.createRadialGradient(C - 60, C - 80, 40, C, C, R_BORDA);
+    g.addColorStop(0, '#F3E4B4'); g.addColorStop(.7, '#E9D49A'); g.addColorStop(.93, '#DCC183'); g.addColorStop(1, '#CDAE6A');
+    bx.fillStyle = g; bx.beginPath(); bx.arc(C, C, R_BORDA, 0, Math.PI * 2); bx.fill();
     /* grão da massa */
-    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
-    for (let i = 0; i < 900; i++) {
-      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * 440;
-      bx.fillStyle = rnd() > .5 ? 'rgba(160, 95, 30, .12)' : 'rgba(255, 240, 200, .16)';
-      bx.beginPath(); bx.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, 1 + rnd() * 2.5, 0, Math.PI * 2); bx.fill();
+    const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(11);
+    for (let i = 0; i < 1400; i++) {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * R_BORDA;
+      bx.fillStyle = rnd() > .5 ? 'rgba(170, 125, 50, .10)' : 'rgba(255, 248, 220, .18)';
+      bx.beginPath(); bx.arc(C + Math.cos(a) * d, C + Math.sin(a) * d, .8 + rnd() * 2.2, 0, Math.PI * 2); bx.fill();
     }
-    /* título gravado em arco, como o «MARIA» */
+    /* grega gravada em toda a volta */
+    const unidades = 34, passo = (Math.PI * 2) / unidades;
+    const KEY = [[0, .08], [0, .92], [.78, .92], [.78, .3], [.36, .3], [.36, .62]];
+    const P = (a0, u, v) => { const a = a0 + u * passo, r = R_GREGA_IN + v * (R_GREGA_OUT - R_GREGA_IN); return [C + Math.cos(a) * r, C + Math.sin(a) * r]; };
+    const grega = (cor, dx, dy, larg) => {
+      bx.save(); bx.translate(dx, dy); bx.strokeStyle = cor; bx.lineWidth = larg; bx.lineCap = 'round'; bx.lineJoin = 'round';
+      for (let k = 0; k < unidades; k++) {
+        const a0 = -Math.PI / 2 + k * passo;
+        bx.beginPath();
+        KEY.forEach(([u, v], i) => {
+          if (i === 0) { const [x, y] = P(a0, u, v); bx.moveTo(x, y); return; }
+          const [u0, v0] = KEY[i - 1];
+          for (let t = 1; t <= 8; t++) { const [x, y] = P(a0, u0 + (u - u0) * t / 8, v0 + (v - v0) * t / 8); bx.lineTo(x, y); }
+        });
+        bx.stroke();
+      }
+      bx.restore();
+    };
+    grega('rgba(255, 246, 215, .75)', 3, 4, 14);   /* luz */
+    grega('rgba(176, 132, 58, .55)', 0, 0, 12);    /* sombra do relevo */
+    grega('rgba(214, 180, 108, .9)', -1, -1, 6);
+    /* furinhos em grelha, como na bolacha */
+    const linhas = [3, 5, 7, 7, 7, 5, 3], esp = 74;
+    linhas.forEach((n, li) => {
+      const y = C + (li - 3) * esp;
+      for (let j = 0; j < n; j++) {
+        const x = C + (j - (n - 1) / 2) * esp;
+        bx.fillStyle = 'rgba(255, 245, 215, .7)'; bx.beginPath(); bx.arc(x + 2, y + 3, 7, 0, Math.PI * 2); bx.fill();
+        bx.fillStyle = 'rgba(120, 82, 30, .75)'; bx.beginPath(); bx.arc(x, y, 6, 0, Math.PI * 2); bx.fill();
+      }
+    });
+    /* título gravado a direito, no centro, como na bolacha verdadeira */
     const t = (titulo.value || '').toUpperCase().slice(0, 13);
     if (t) {
       bx.save();
-      bx.font = '700 64px Fraunces, Georgia, serif';
+      let tam = 92;
+      bx.font = `700 ${tam}px Fraunces, Georgia, serif`;
+      while (bx.measureText(t).width > 560 && tam > 40) { tam -= 4; bx.font = `700 ${tam}px Fraunces, Georgia, serif`; }
       bx.textAlign = 'center'; bx.textBaseline = 'middle';
-      const raio = 352;
-      const larg = [...t].map((ch) => bx.measureText(ch).width + 6);
-      const total = larg.reduce((a, b) => a + b, 0);
-      let ang = -Math.PI / 2 - (total / raio) / 2;
-      [...t].forEach((ch, i) => {
-        const meio = ang + (larg[i] / raio) / 2;
-        const x = C + Math.cos(meio) * raio, y = C + Math.sin(meio) * raio;
-        bx.save(); bx.translate(x, y); bx.rotate(meio + Math.PI / 2);
-        bx.fillStyle = 'rgba(255, 238, 200, .55)'; bx.fillText(ch, 2, 3);
-        bx.fillStyle = 'rgba(150, 88, 30, .8)'; bx.fillText(ch, 0, 0);
-        bx.restore();
-        ang += larg[i] / raio;
-      });
+      const y = C + esp * 1.5;
+      bx.fillStyle = 'rgba(255, 246, 215, .8)'; bx.fillText(t, C + 3, y + 4);
+      bx.fillStyle = 'rgba(160, 118, 48, .75)'; bx.fillText(t, C, y);
+      bx.fillStyle = 'rgba(222, 192, 125, .9)'; bx.fillText(t, C - 1, y - 1);
       bx.restore();
     }
   };
