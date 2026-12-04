@@ -316,13 +316,7 @@ p { margin: 0; text-wrap: pretty; }
 @keyframes palavra { to { opacity: 1; filter: blur(0); translate: none; } }
 @media (prefers-reduced-motion: reduce) { .palavra-revela { opacity: 1; filter: none; translate: none; } }
 
-/* ---------- Aviso de projeto académico ---------- */
-.selo-academico {
-  position: fixed; z-index: 40; left: 12px; bottom: 12px; margin: 0; padding: 8px 14px; border-radius: 999px;
-  background: rgba(46, 33, 27, .88); color: var(--creme); font: 600 12px/1.2 var(--sans); letter-spacing: .02em;
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none;
-}
-.rodape__aviso { margin: 0; padding: 18px 20px; border-radius: 16px; background: rgba(255, 255, 255, .06); color: #D9CBB8; font-size: 13px; line-height: 1.6; }
+.rodape__aviso { margin: 0; font-size: 12.5px; line-height: 1.5; color: #B8A794; }
 
 /* ---------- Telemóvel: ajustes gerais ---------- */
 @media (max-width: 560px) {
@@ -346,31 +340,20 @@ p { margin: 0; text-wrap: pretty; }
   .janela__visual img { max-height: 200px; }
   .janela__texto { padding: 22px 20px 32px; }
   /* etiqueta académica mais discreta */
-  .selo-academico { font-size: 10.5px; padding: 6px 10px; left: 8px; bottom: 8px; }
 }
 @keyframes sobe { from { translate: 0 40px; opacity: 0; } to { translate: none; opacity: 1; } }
 
-/* ---------- Mini Bolacha Maria do menu ---------- */
-.menu-bolacha { display: none; }
+/* ---------- Seta do menu (telemóvel) ---------- */
+.menu-seta { display: none; }
 @media (max-width: 1020px) {
-  .menu-bolacha {
-    position: relative; flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -6px; padding: 0; border: 0; border-radius: 50%;
-    background: transparent; cursor: pointer;
+  .menu-seta {
+    flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -4px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--vermelho); color: var(--branco); cursor: pointer; box-shadow: 0 4px 10px rgba(163, 18, 26, .25);
   }
-  .menu-bolacha[hidden] { display: none; }
-  .menu-bolacha__rola { display: block; width: 32px; height: 32px; filter: drop-shadow(0 3px 4px rgba(46, 33, 27, .25)); transition: rotate .15s linear; }
-  .menu-bolacha__rola svg { display: block; width: 100%; height: 100%; }
-  .menu-bolacha__seta {
-    position: absolute; right: -1px; bottom: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--vermelho); color: var(--branco);
-    font: 700 13px/15px var(--sans); text-align: center; transition: rotate .3s var(--ease);
-  }
-  .menu-bolacha.is-fim .menu-bolacha__seta { rotate: 180deg; }
-  .cabecalho.is-sobre-vermelho .menu-bolacha__seta { background: var(--branco); color: var(--lacre); }
+  .menu-seta[hidden] { display: none; }
+  .menu-seta svg { width: 18px; height: 18px; transition: rotate .3s var(--ease); }
+  .menu-seta.is-fim svg { rotate: 180deg; }
+  .menu-seta.is-chama svg { animation: chama 1.6s ease-in-out infinite; }
+  .cabecalho.is-sobre-vermelho .menu-seta { background: var(--branco); color: var(--lacre); }
 }
-/* ---------- A bolacha que rebola com a leitura ---------- */
-.progresso-bolacha { position: absolute; left: 22px; right: 22px; bottom: -9px; height: 18px; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
-.progresso-bolacha.is-visivel { opacity: 1; }
-.progresso-bolacha__linha { position: absolute; left: 8px; top: 8px; height: 2px; width: 0; max-width: calc(100% - 16px); border-radius: 2px; background: linear-gradient(90deg, rgba(225, 29, 36, .2), var(--vermelho)); }
-.progresso-bolacha__mini { position: absolute; left: 0; top: 0; width: 18px; height: 18px; filter: drop-shadow(0 2px 3px rgba(46, 33, 27, .3)); }
-.progresso-bolacha__mini svg { display: block; width: 100%; height: 100%; }
-@media (prefers-reduced-motion: reduce) { .progresso-bolacha__mini { rotate: none !important; } }
+@keyframes chama { 0%, 100% { translate: 0 0; } 40% { translate: 4px 0; } 60% { translate: -1px 0; } }
