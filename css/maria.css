@@ -72,8 +72,8 @@
 .maria-nota { margin: 0; padding: 0 12px 10px; background: var(--branco); font-size: 11.5px; color: var(--canela); text-align: center; }
 
 @media (max-width: 560px) {
-  .maria-botao { width: 64px; height: 64px; right: 12px; bottom: 12px; }
-  .maria-convite { right: 12px; bottom: 86px; max-width: 230px; }
+  .maria-botao { width: 58px; height: 58px; right: 10px; bottom: 10px; }
+  .maria-convite { right: 10px; bottom: 76px; max-width: 220px; font-size: 13px; }
   .maria-janela { right: 0; left: 0; bottom: 0; width: 100%; height: 88vh; height: 88dvh; border-radius: 26px 26px 0 0; }
   .maria.is-aberta .maria-botao { display: none; }
 }

@@ -62,6 +62,18 @@
 .grelha-prod h3 { font-size: 22px; }
 .peso { font-size: 14px; color: var(--canela); }
 .vazio { text-align: center; padding: 64px 0; color: var(--canela); }
+@media (max-width: 560px) {
+  .grelha-prod { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 12px; padding-top: 48px; }
+  .grelha-prod .cartao-produto { padding: 0 14px 18px; border-radius: 22px; }
+  .grelha-prod .cartao-produto__img { height: 118px; margin-top: -34px; margin-bottom: 8px; }
+  .grelha-prod h3 { font-size: 17px; line-height: 1.2; }
+  .grelha-prod .sobretitulo { font-size: 10px; letter-spacing: .12em; }
+  .peso { font-size: 13px; }
+  .prod-topo { gap: 14px; }
+  .procura { width: 100%; }
+  .prod-info span:last-child { display: none; }
+  .colagem-prod { max-height: 300px; }
+}
 .prod-info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--canela); font-size: 14px; margin-top: 8px; }
 </style>
 <section class="palco bloco-creme pagina-hero" aria-labelledby="titulo-pagina">

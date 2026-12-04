@@ -115,11 +115,14 @@
   }
 
   /* ---------- estado ---------- */
+  let aDesenhar = false;
   let acabamento = 'gravado';   /* 'gravado' (relevo na massa) ou 'cobertura' (glacé colorido) */
   let pendente = false;
 
-  /* título: letras em relevo */
+  /* título: letras em relevo (o desfoque fica em cache até o título mudar) */
+  let titDesfocado = null;
   const desenhaTitulo = () => {
+    titDesfocado = null;
     tx.clearRect(0, 0, N, N);
     const t = (titulo.value || '').toUpperCase().slice(0, 13);
     if (!t) return;
@@ -138,7 +141,7 @@
 
   const render = () => {
     pendente = false;
-    const tit = desfoca(alfa(tx), 1, 2);
+    const tit = titDesfocado || (titDesfocado = desfoca(alfa(tx), 1, 2));
     const desenhoRGBA = cx.getImageData(0, 0, N, N).data;
     const fotoRGBA = fx.getImageData(0, 0, N, N).data;
     const da = new Float32Array(N * N), fa = new Float32Array(N * N);
@@ -150,7 +153,7 @@
         fa[i] = acabamento === 'gravado' ? a * (1 - lum) : 0;   /* na massa: o escuro da foto fica em relevo */
       }
     }
-    const des = desfoca(da, acabamento === 'gravado' ? 2 : 1, 2);
+    const des = desfoca(da, acabamento === 'gravado' ? 2 : 1, aDesenhar ? 1 : 2);  /* mais leve enquanto se desenha */
     const fot = acabamento === 'gravado' ? desfoca(fa, 1, 1) : fa;
 
     const H = new Float32Array(N * N), REL = new Float32Array(N * N);
@@ -246,7 +249,7 @@
 
   const recorta = (ctx) => { ctx.beginPath(); ctx.arc(C, C, R_DESENHO, 0, Math.PI * 2); ctx.clip(); };
   const ponto = (e) => { const r = tela.getBoundingClientRect(); return [(e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height]; };
-  let aDesenhar = false, ult = null;
+  let ult = null;
   const traco = (a, b) => {
     cx.save(); recorta(cx);
     cx.globalCompositeOperation = modo === 'borracha' ? 'destination-out' : 'source-over';
@@ -258,7 +261,7 @@
   };
   tela.addEventListener('pointerdown', (e) => { e.preventDefault(); tela.setPointerCapture(e.pointerId); guarda(); aDesenhar = true; ult = ponto(e); traco(ult, ult); });
   tela.addEventListener('pointermove', (e) => { if (!aDesenhar) return; const p = ponto(e); traco(ult, p); ult = p; });
-  const fim = () => { aDesenhar = false; ult = null; };
+  const fim = () => { if (aDesenhar) { aDesenhar = false; agenda(); } ult = null; };
   tela.addEventListener('pointerup', fim); tela.addEventListener('pointercancel', fim);
 
   /* carimbos */

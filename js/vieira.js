@@ -15,6 +15,69 @@
   window.addEventListener('scroll', atualizaCab, { passive: true });
   window.addEventListener('resize', atualizaCab);
 
+
+  /* Mini Bolacha Maria: ajuda a deslizar o menu e rebola com a leitura da página */
+  if (cab) {
+    const bolachaSVG = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#EAD39A" stroke="#C9AB6A" stroke-width="1.5"/><circle cx="20" cy="20" r="14.2" fill="none" stroke="#C3A25E" stroke-width="3.6" stroke-dasharray="2.2 1.3 3.8 1.3"/><circle cx="20" cy="20" r="9.6" fill="none" stroke="#CDB173" stroke-width=".9"/><g fill="#9C7A3A"><circle cx="20" cy="14.5" r="1.1"/><circle cx="15" cy="18" r="1.1"/><circle cx="25" cy="18" r="1.1"/><circle cx="15" cy="23" r="1.1"/><circle cx="25" cy="23" r="1.1"/><circle cx="20" cy="26" r="1.1"/></g><path d="M16.5 21.5v-4l3.5 3 3.5-3v4" fill="none" stroke="#A9843F" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const nav = cab.querySelector('.cabecalho__nav');
+
+    /* 1. ajudante de deslizar o menu (telemóvel) */
+    if (nav) {
+      const ajuda = document.createElement('button');
+      ajuda.type = 'button'; ajuda.className = 'menu-bolacha';
+      ajuda.setAttribute('aria-label', 'Deslizar o menu para ver mais páginas');
+      ajuda.innerHTML = `<span class="menu-bolacha__rola">${bolachaSVG}</span><span class="menu-bolacha__seta" aria-hidden="true">›</span>`;
+      nav.after(ajuda);
+      const rola = ajuda.querySelector('.menu-bolacha__rola');
+      const estadoMenu = () => {
+        const max = nav.scrollWidth - nav.clientWidth;
+        ajuda.hidden = max < 4;
+        const fim = nav.scrollLeft >= max - 4;
+        ajuda.classList.toggle('is-fim', fim);
+        ajuda.setAttribute('aria-label', fim ? 'Voltar ao início do menu' : 'Deslizar o menu para ver mais páginas');
+        rola.style.rotate = (nav.scrollLeft * 2.2) + 'deg';
+      };
+      nav.addEventListener('scroll', estadoMenu, { passive: true });
+      window.addEventListener('resize', estadoMenu);
+      ajuda.addEventListener('click', () => {
+        const max = nav.scrollWidth - nav.clientWidth;
+        nav.scrollTo({ left: nav.scrollLeft >= max - 4 ? 0 : Math.min(max, nav.scrollLeft + nav.clientWidth * .7), behavior: 'smooth' });
+      });
+      /* a página atual fica visível no menu */
+      const atual = nav.querySelector('[aria-current="page"]');
+      if (atual && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, atual.offsetLeft - nav.offsetLeft - 8);
+      estadoMenu();
+      /* um empurrãozinho na primeira visita, para mostrar que o menu desliza */
+      let mostrado = false;
+      try { mostrado = sessionStorage.getItem('menu-empurrao') === '1'; sessionStorage.setItem('menu-empurrao', '1'); } catch (e) {}
+      const calmo2 = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!mostrado && !calmo2 && nav.scrollWidth > nav.clientWidth && nav.scrollLeft === 0) {
+        setTimeout(() => { nav.scrollTo({ left: 70, behavior: 'smooth' }); setTimeout(() => nav.scrollTo({ left: 0, behavior: 'smooth' }), 700); }, 1200);
+      }
+    }
+
+    /* 2. a bolacha rebola ao longo do cabeçalho à medida que se lê a página */
+    const trilho = document.createElement('div');
+    trilho.className = 'progresso-bolacha'; trilho.setAttribute('aria-hidden', 'true');
+    trilho.innerHTML = `<span class="progresso-bolacha__linha"></span><span class="progresso-bolacha__mini">${bolachaSVG}</span>`;
+    cab.appendChild(trilho);
+    const mini = trilho.querySelector('.progresso-bolacha__mini'), linha = trilho.querySelector('.progresso-bolacha__linha');
+    let pedido = false;
+    const progresso = () => {
+      pedido = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      const larg = trilho.clientWidth - 16;
+      mini.style.translate = (p * larg) + 'px 0';
+      mini.style.rotate = (p * larg / (Math.PI * 16) * 360) + 'deg';  /* rebola sem escorregar */
+      linha.style.width = (p * 100) + '%';
+      trilho.classList.toggle('is-visivel', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(progresso); } }, { passive: true });
+    window.addEventListener('resize', progresso);
+    progresso();
+  }
+
   /* Menu em ecrã inteiro */
   const menu = document.querySelector('.menu-movel');
   const abrir = document.querySelector('[data-abrir-menu]');

@@ -74,6 +74,14 @@
 .passos li { counter-increment: p; display: grid; grid-template-columns: 36px 1fr; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--cacau); }
 .passos li::before { content: counter(p); width: 32px; height: 32px; border-radius: 50%; background: var(--vermelho); color: var(--branco); display: grid; place-items: center; font: 600 14px/1 var(--sans); }
 .janela h3 { font-size: 20px; margin-top: 8px; }
+@media (max-width: 560px) {
+  .receitas-grelha, .natal-receitas .receitas-grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .receita__foto { border-radius: 20px; margin-bottom: 6px; }
+  .receita h3 { font-size: 17px; }
+  .receita .sobretitulo { font-size: 10px; }
+  .receita__meta { font-size: 12.5px; }
+  .receita-janela .janela__visual { min-height: 0; height: 220px; }
+}
 </style>
 <section class="palco bloco-creme pagina-hero" aria-labelledby="titulo-pagina">
   <div>

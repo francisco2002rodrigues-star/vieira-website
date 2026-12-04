@@ -55,7 +55,16 @@
 .cria { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
 @media (max-width: 900px) { .cria { grid-template-columns: minmax(0, 1fr); } }
 .palco-bolacha { position: sticky; top: 110px; background: var(--vermelho); border-radius: 40px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--branco); }
-@media (max-width: 900px) { .palco-bolacha { position: relative; top: 0; } }
+@media (max-width: 900px) {
+  .cria { display: flex; flex-direction: column; gap: 16px; }
+  .palco-bolacha { position: sticky; top: 66px; z-index: 5; padding: 12px; gap: 4px; border-radius: 26px; box-shadow: 0 16px 30px rgba(46, 33, 27, .18); }
+  .bolacha { width: min(280px, 72vw); }
+  .palco-bolacha__dica { font-size: 12px; }
+  .passo > summary { padding: 16px 18px; font-size: 20px; }
+  .passo__corpo { padding: 0 18px 20px; }
+  .final__cena { padding: 18px; border-radius: 28px; }
+}
+@media (max-width: 560px) { .cria-hero .lead { font-size: 15.5px; } }
 .bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .35)); }
 .bolacha canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
 #tela-desenho { touch-action: none; cursor: crosshair; opacity: 0; }
