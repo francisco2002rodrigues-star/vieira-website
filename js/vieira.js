@@ -1,5 +1,6 @@
 /* Vieira — comportamento partilhado por todas as páginas */
 {
+  const VERSAO = (document.currentScript && new URL(document.currentScript.src).searchParams.get('v')) || '1';
   const doc = document.documentElement;
   doc.classList.remove('no-js');
 
@@ -16,37 +17,51 @@
   window.addEventListener('resize', atualizaCab);
 
 
-  /* Seta que ajuda a deslizar o menu (telemóvel) */
+  /* Setas e aviso «Desliza» no menu (telemóvel) */
   if (cab) {
     const nav = cab.querySelector('.cabecalho__nav');
     if (nav) {
-      const ajuda = document.createElement('button');
-      ajuda.type = 'button'; ajuda.className = 'menu-seta';
-      ajuda.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-      nav.after(ajuda);
-      const estadoMenu = () => {
+      const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+      const esq = document.createElement('button');
+      esq.type = 'button'; esq.className = 'menu-seta menu-seta--esq'; esq.setAttribute('aria-label', 'Páginas anteriores do menu'); esq.innerHTML = svg('M15 6l-6 6 6 6');
+      const dir = document.createElement('button');
+      dir.type = 'button'; dir.className = 'menu-seta menu-seta--dir'; dir.setAttribute('aria-label', 'Mais páginas do menu'); dir.innerHTML = svg('M9 6l6 6-6 6');
+      nav.before(esq); nav.after(dir);
+      const dica = document.createElement('span');
+      dica.className = 'menu-dica'; dica.setAttribute('aria-hidden', 'true');
+      dica.innerHTML = 'Desliza para ver mais páginas ' + svg('M5 12h14M13 6l6 6-6 6');
+      cab.appendChild(dica);
+
+      const estado = () => {
         const max = nav.scrollWidth - nav.clientWidth;
-        ajuda.hidden = max < 4;
-        const fim = nav.scrollLeft >= max - 4;
-        ajuda.classList.toggle('is-fim', fim);
-        ajuda.setAttribute('aria-label', fim ? 'Voltar ao início do menu' : 'Ver mais páginas do menu');
-        if (nav.scrollLeft > 10) ajuda.classList.remove('is-chama');
+        esq.classList.toggle('is-ativa', nav.scrollLeft > 4);
+        dir.classList.toggle('is-ativa', max > 4 && nav.scrollLeft < max - 4);
+        cab.classList.toggle('tem-mais-esq', nav.scrollLeft > 4);
+        cab.classList.toggle('tem-mais-dir', max > 4 && nav.scrollLeft < max - 4);
       };
-      nav.addEventListener('scroll', estadoMenu, { passive: true });
-      window.addEventListener('resize', estadoMenu);
-      ajuda.addEventListener('click', () => {
-        const max = nav.scrollWidth - nav.clientWidth;
-        nav.scrollTo({ left: nav.scrollLeft >= max - 4 ? 0 : Math.min(max, nav.scrollLeft + nav.clientWidth * .7), behavior: 'smooth' });
-      });
+      const passo = (s) => nav.scrollBy({ left: s * nav.clientWidth * .7, behavior: 'smooth' });
+      esq.addEventListener('click', () => passo(-1));
+      dir.addEventListener('click', () => passo(1));
+      nav.addEventListener('scroll', estado, { passive: true });
+      window.addEventListener('resize', estado);
       const atual = nav.querySelector('[aria-current="page"]');
       if (atual && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, atual.offsetLeft - nav.offsetLeft - 8);
-      estadoMenu();
-      /* a seta dá um toquezinho até o menu ser deslizado pela primeira vez */
+      estado();
+
+      /* aviso «Desliza» até a pessoa usar o menu pela primeira vez */
       let ja = false;
       try { ja = localStorage.getItem('menu-deslizado') === '1'; } catch (e) {}
-      if (!ja) {
-        ajuda.classList.add('is-chama');
-        nav.addEventListener('scroll', () => { try { localStorage.setItem('menu-deslizado', '1'); } catch (e) {} }, { once: true, passive: true });
+      let usado = false;
+      const esconde = () => { usado = true; dica.classList.remove('is-visivel'); dir.classList.remove('is-chama'); try { localStorage.setItem('menu-deslizado', '1'); } catch (e) {} };
+      if (!ja && nav.scrollWidth > nav.clientWidth + 4) {
+        dir.classList.add('is-chama');
+        setTimeout(() => { if (!usado) dica.classList.add('is-visivel'); }, 900);
+        setTimeout(() => dica.classList.remove('is-visivel'), 6500);
+        /* só conta como «usado» depois de a página acabar de posicionar o menu */
+        setTimeout(() => {
+          nav.addEventListener('scroll', esconde, { once: true, passive: true });
+          [esq, dir].forEach((b) => b.addEventListener('click', esconde, { once: true }));
+        }, 400);
       }
     }
   }
@@ -215,11 +230,11 @@
   /* Assistente Maria: carrega-se em todas as páginas */
   {
     const css = document.createElement('link');
-    css.rel = 'stylesheet'; css.href = 'css/maria.css';
+    css.rel = 'stylesheet'; css.href = 'css/maria.css?v=' + VERSAO;
     document.head.appendChild(css);
     const dados = document.createElement('script');
-    dados.src = 'js/maria-dados.js';
-    dados.onload = () => { const s = document.createElement('script'); s.src = 'js/maria.js'; document.body.appendChild(s); };
+    dados.src = 'js/maria-dados.js?v=' + VERSAO;
+    dados.onload = () => { const s = document.createElement('script'); s.src = 'js/maria.js?v=' + VERSAO; document.body.appendChild(s); };
     document.body.appendChild(dados);
   }
 

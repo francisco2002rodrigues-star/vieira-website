@@ -343,17 +343,29 @@ p { margin: 0; text-wrap: pretty; }
 }
 @keyframes sobe { from { translate: 0 40px; opacity: 0; } to { translate: none; opacity: 1; } }
 
-/* ---------- Seta do menu (telemóvel) ---------- */
-.menu-seta { display: none; }
+/* ---------- Setas e aviso do menu (telemóvel) ---------- */
+.menu-seta, .menu-dica { display: none; }
 @media (max-width: 1020px) {
   .menu-seta {
-    flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -4px; padding: 0; border: 0; border-radius: 50%;
+    flex: none; display: grid; place-items: center; width: 0; height: 34px; padding: 0; border: 0; border-radius: 50%; overflow: hidden;
     background: var(--vermelho); color: var(--branco); cursor: pointer; box-shadow: 0 4px 10px rgba(163, 18, 26, .25);
+    opacity: 0; transform: scale(.6); transition: width .25s var(--ease), opacity .25s var(--ease), transform .25s var(--ease);
   }
-  .menu-seta[hidden] { display: none; }
-  .menu-seta svg { width: 18px; height: 18px; transition: rotate .3s var(--ease); }
-  .menu-seta.is-fim svg { rotate: 180deg; }
+  .menu-seta.is-ativa { width: 34px; opacity: 1; transform: none; }
+  .menu-seta svg { width: 18px; height: 18px; flex: none; }
   .menu-seta.is-chama svg { animation: chama 1.6s ease-in-out infinite; }
   .cabecalho.is-sobre-vermelho .menu-seta { background: var(--branco); color: var(--lacre); }
+  .cabecalho__nav { -webkit-mask-image: none; mask-image: none; }
+  .cabecalho.tem-mais-dir .cabecalho__nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 26px), transparent); }
+  .cabecalho.tem-mais-esq .cabecalho__nav { -webkit-mask-image: linear-gradient(to right, transparent, #000 26px); mask-image: linear-gradient(to right, transparent, #000 26px); }
+  .cabecalho.tem-mais-esq.tem-mais-dir .cabecalho__nav { -webkit-mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(to right, transparent, #000 26px, #000 calc(100% - 26px), transparent); }
+  .menu-dica {
+    display: inline-flex; align-items: center; gap: 6px; position: absolute; top: calc(100% + 8px); right: 56px; padding: 8px 12px; border-radius: 12px;
+    background: var(--cacau); color: var(--farinha); font: 600 12.5px/1 var(--sans); white-space: nowrap; pointer-events: none;
+    opacity: 0; translate: 0 -6px; transition: opacity .35s var(--ease), translate .35s var(--ease);
+  }
+  .menu-dica::before { content: ""; position: absolute; top: -5px; right: 22px; width: 10px; height: 10px; background: inherit; rotate: 45deg; border-radius: 2px; }
+  .menu-dica svg { width: 14px; height: 14px; animation: chama 1.6s ease-in-out infinite; }
+  .menu-dica.is-visivel { opacity: 1; translate: none; }
 }
 @keyframes chama { 0%, 100% { translate: 0 0; } 40% { translate: 4px 0; } 60% { translate: -1px 0; } }
