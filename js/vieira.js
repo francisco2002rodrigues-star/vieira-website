@@ -180,6 +180,18 @@
     }
   }
 
+
+  /* Assistente Maria: carrega-se em todas as páginas */
+  {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'css/maria.css';
+    document.head.appendChild(css);
+    const dados = document.createElement('script');
+    dados.src = 'js/maria-dados.js';
+    dados.onload = () => { const s = document.createElement('script'); s.src = 'js/maria.js'; document.body.appendChild(s); };
+    document.body.appendChild(dados);
+  }
+
   /* Ano no rodapé */
   for (const el of document.querySelectorAll('[data-ano]')) el.textContent = String(new Date().getFullYear());
 }
