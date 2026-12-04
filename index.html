@@ -51,70 +51,66 @@
 
 <main id="conteudo">
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (Natal) ============ -->
 <style>
 .hero {
-  position: relative; margin-top: clamp(10px, 1.4vw, 20px); background: var(--vermelho); color: var(--branco);
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 128px clamp(20px, 4vw, 56px) 48px; isolation: isolate;
+  position: relative; margin-top: clamp(10px, 1.4vw, 20px); color: var(--branco); isolation: isolate; background: #12352A;
+  min-height: 760px; padding: 150px clamp(24px, 5vw, 72px) 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); align-items: center;
+  margin-bottom: 70px;
 }
-.hero::before { /* folhas do logótipo em marca-d'água */
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: .06; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23FFFFFF'%3E%3Cellipse cx='60' cy='40' rx='9' ry='22'/%3E%3Cellipse cx='42' cy='52' rx='8' ry='18' transform='rotate(-45 42 52)'/%3E%3Cellipse cx='78' cy='52' rx='8' ry='18' transform='rotate(45 78 52)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 120px 120px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 85%); mask-image: radial-gradient(ellipse at 50% 40%, transparent 30%, #000 85%);
-}
-.hero h1 { display: flex; flex-direction: column; align-items: center; }
-.hero__linha { font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.01em; margin-bottom: clamp(18px, 2.4vw, 34px); }
-.hero__palavra { font-size: clamp(132px, 21vw, 300px); line-height: .82; margin-top: -.04em; color: var(--branco); }
-.hero h1, .hero__rodape, .hero__meta { position: relative; z-index: 2; }
-.hero__produtos { position: relative; width: min(600px, 100%); aspect-ratio: 640 / 430; margin-top: clamp(-150px, -11vw, -24px); z-index: 2; }
-.hero__produtos img { position: absolute; height: auto; filter: drop-shadow(0 22px 22px rgba(70, 0, 6, .35)); animation: flutua 7s ease-in-out infinite; }
-.p-flocos { width: 33%; left: 3%; bottom: 22%; rotate: -9deg; animation-delay: -1s !important; }
-.p-claudias { width: 17%; right: 7%; bottom: 25%; rotate: 9deg; animation-delay: -3s !important; }
-.p-agua { width: 63%; left: 18%; bottom: 33%; rotate: -12deg; animation-delay: -5s !important; }
-.p-maria { width: 66%; left: 17%; bottom: 7%; rotate: 7deg; animation-delay: -2s !important; }
+.hero__fundo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; z-index: 0; }
+.hero__fundo video, .hero__fundo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__fundo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(12, 38, 28, .9) 0%, rgba(12, 38, 28, .62) 42%, rgba(12, 38, 28, .2) 100%), linear-gradient(0deg, rgba(12, 38, 28, .55), transparent 40%); }
+.hero__texto, .hero__cena { position: relative; z-index: 2; }
+.hero__texto { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; max-width: 560px; }
+.hero__texto .sobretitulo { color: #F2DDB0; margin: 0; }
+.hero h1 { display: flex; flex-direction: column; margin: 0; }
+.hero__linha { font-size: clamp(38px, 4.6vw, 64px); line-height: 1.04; letter-spacing: -.015em; }
+.hero__palavra { font-size: clamp(96px, 11vw, 168px); line-height: .95; color: var(--ouro); margin-top: .02em; }
+.hero__texto p { color: #E3EDE6; font-size: 18px; line-height: 1.65; max-width: 30em; }
+.hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__cena { position: relative; aspect-ratio: 1 / .86; }
+.hero__adv { position: absolute; width: 92%; right: 0; top: 2%; border-radius: 18px; rotate: 3deg; box-shadow: 0 40px 70px rgba(0, 0, 0, .45); animation: flutua 9s ease-in-out infinite; }
+.hero__maria { position: absolute; width: 68%; left: -6%; bottom: -16%; rotate: -8deg; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .45)); animation: flutua 7s ease-in-out infinite; animation-delay: -3s; }
+.hero__selo { position: absolute; left: 30%; bottom: -21%; z-index: 3; rotate: -8deg; padding: 9px 16px; border-radius: 999px; background: var(--ouro); color: var(--cacau); font: 700 13px/1 var(--sans); box-shadow: 0 10px 20px rgba(0,0,0,.3); }
 @keyframes flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
-.hero__rodape { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 18px; max-width: 520px; }
-.hero__rodape p { color: #FFECEA; font-size: 17px; line-height: 1.6; }
-.hero__botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.hero__meta { display: none; }
-@media (min-width: 1180px) {
-  .hero { min-height: 740px; padding-bottom: 0; overflow: visible; margin-bottom: 70px; }
-  .hero__produtos { position: absolute; left: 50%; bottom: -70px; translate: -50% 0; width: min(640px, 46vw); margin: 0; }
-  .hero__rodape { position: absolute; left: 56px; bottom: 52px; align-items: flex-start; text-align: left; max-width: 320px; margin: 0; }
-  .hero__botoes { justify-content: flex-start; }
-  .hero__meta { display: flex; flex-direction: column; gap: 8px; position: absolute; right: 56px; bottom: 56px; text-align: right; max-width: 260px; }
-  .hero__meta strong { font: 500 30px/1.1 var(--serif); }
-  .hero__meta span { font-size: 14px; color: #FFECEA; }
+@media (max-width: 1020px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 176px; min-height: 0; text-align: left; }
+  .hero__fundo::after { background: linear-gradient(180deg, rgba(12, 38, 28, .82) 0%, rgba(12, 38, 28, .55) 55%, rgba(12, 38, 28, .3) 100%); }
+  .hero__cena { width: min(560px, 100%); justify-self: center; margin-top: 10px; }
 }
-@media (max-width: 1020px) { .hero { padding-top: 172px; } }
 @media (max-width: 560px) {
-  .hero { padding-top: 168px; }
-  .intro__ano { right: 8px; bottom: -40px; }
-  .hero__botoes .btn { width: 100%; }
-  .hero__botoes { width: 100%; }
+  .hero { padding-top: 168px; padding-bottom: 40px; margin-bottom: 60px; }
+  .hero__botoes, .hero__botoes .btn { width: 100%; }
+  .hero__selo { font-size: 12px; left: 36%; }
+  .hero__maria { left: 0; width: 62%; }
 }
 </style>
 <section class="hero palco" data-hero-vermelho data-neve aria-labelledby="hero-titulo">
-  <h1 id="hero-titulo" aria-label="A história do nosso sabor"><span class="hero__linha" aria-hidden="true"><span class="palavra-revela" style="animation-delay:.5s">A</span> <span class="palavra-revela" style="animation-delay:.75s">história</span> <span class="palavra-revela" style="animation-delay:1s">do</span> <span class="palavra-revela" style="animation-delay:1.25s">nosso</span></span><span class="hero__palavra script" aria-hidden="true"><span class="palavra-revela" style="animation-delay:1.7s;animation-duration:2s">sabor</span></span></h1>
-  <div class="hero__produtos" aria-hidden="true">
-    <img class="p-flocos" src="img/flocos-de-neve.webp" alt="" width="298" height="403">
-    <img class="p-claudias" src="img/claudias.webp" alt="" width="178" height="382">
-    <img class="p-agua" src="img/agua-e-sal.webp" alt="" width="413" height="98">
-    <img class="p-maria" src="img/maria.webp" alt="" width="418" height="137">
+  <div class="hero__fundo" aria-hidden="true">
+    <img src="video/natal-neve-poster.webp" alt="">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="video/natal-neve-poster.webp"><source src="video/natal-neve.webm" type="video/webm"><source src="video/natal-neve.mp4" type="video/mp4"></video>
   </div>
-  <div class="hero__rodape">
-    <p>Bolachas, amêndoas e rebuçados que atravessam gerações de mesas portuguesas.</p>
+  <div class="hero__texto">
+    <span class="sobretitulo">Natal Vieira 2026</span>
+    <h1 id="hero-titulo" aria-label="Neste Natal, a Vieira aproxima"><span class="hero__linha" aria-hidden="true"><span class="palavra-revela" style="animation-delay:.4s">Neste</span> <span class="palavra-revela" style="animation-delay:.6s">Natal,</span> <span class="palavra-revela" style="animation-delay:.8s">a</span> <span class="palavra-revela" style="animation-delay:1s">Vieira</span></span><span class="hero__palavra script" aria-hidden="true"><span class="palavra-revela" style="animation-delay:1.4s;animation-duration:2s">aproxima</span></span></h1>
+    <p>Há sabores que encurtam distâncias. Abre uma porta por dia no Calendário do Advento e partilha a Bolacha Maria vestida de Natal.</p>
     <div class="hero__botoes">
-      <a class="btn btn--branco" href="a-vieira.html">Conhecer a Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn--contorno-branco" href="produtos.html">Ver produtos</a>
+      <a class="btn btn--natal" href="natal.html">Descobrir o Natal Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--contorno-branco" href="natal.html#advento">Abrir o Calendário</a>
     </div>
   </div>
-  <div class="hero__meta">
-    <strong>Desde 1943</strong>
-    <span>Vila Nova de Famalicão, Portugal</span>
+  <div class="hero__cena" aria-hidden="true">
+    <img class="hero__adv" src="img/advento-foto.webp" alt="" width="1200" height="800">
+    <img class="hero__maria" src="img/maria-natal-edicao.webp" alt="" width="1000" height="578">
+    <span class="hero__selo">Edição especial de Natal</span>
   </div>
 </section>
+<script>
+{ const v = document.getElementById('hero-video');
+  if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } }
+</script>
 
 <!-- ============ A VIEIRA ============ -->
 <style>
@@ -253,13 +249,13 @@
 </style>
 <section class="palco natal revela" aria-labelledby="natal-titulo">
   <div>
-    <span class="sobretitulo">Natal Vieira 2026</span>
-    <h2 id="natal-titulo">Neste Natal, a Vieira <span class="script">aproxima</span></h2>
-    <p class="lead">Há sabores que encurtam distâncias. Descobre as Box Natal e o Calendário do Advento Vieira.</p>
-    <a class="btn btn--natal" href="natal.html">Descobrir o Natal Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <span class="sobretitulo">Box Natal 2026 · solidárias</span>
+    <h2 id="natal-titulo">Quatro boxes para <span class="script">partilhar</span></h2>
+    <p class="lead">Família, Amizade, Magia e Sabor: seleções de bolachas, amêndoas e rebuçados Vieira. Por cada box, 1 € é destinado à Operação Nariz Vermelho.</p>
+    <a class="btn btn--natal" href="natal.html#box-natal">Ver as Box Natal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <div class="natal__visual" aria-hidden="true">
-    <img class="natal__advento" src="img/advento.webp" alt="" width="688" height="900" loading="lazy">
+    <img class="natal__advento" src="img/box-familia.webp" alt="" width="800" height="643" loading="lazy" style="width:min(380px,70%);top:-170px;left:2%;rotate:-4deg">
     <img class="natal__box" src="img/box-magia.webp" alt="" width="800" height="640" loading="lazy">
   </div>
 </section>
