@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Loja solidária</title>
+<meta name="description" content="Protótipo de loja solidária: 5% de cada compra para uma causa à escolha. Trabalho de faculdade.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css?v=202612081309">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html">Personalizar</a>
+    <a href="loja.html" aria-current="page">Loja</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html">Personalizar</a>
+    <a href="loja.html" aria-current="page">Loja</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<style>
+.lj-hero { background: var(--vermelho); color: var(--branco); border-radius: 40px; margin: 110px 20px 0; padding: clamp(40px,6vw,80px) clamp(24px,5vw,72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px,100%),1fr)); gap: 32px; align-items: center; overflow: hidden; position: relative; }
+.lj-hero .sobretitulo { color: #FFD8A8; }
+.lj-hero p { color: #FFE3E1; font-size: 18px; max-width: 32em; }
+.lj-hero .destaque { color: var(--espiga); }
+.lj-cinco { font: 500 clamp(110px, 18vw, 220px)/.85 var(--serif); color: var(--espiga); text-align: center; letter-spacing: -.04em; }
+.lj-cinco small { display: block; font: 700 14px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #FFE3E1; margin-top: 14px; }
+.lj-aviso { margin: 20px 0 0; font-size: 13px; color: #FFD0CC; }
+.lj-passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px,100%),1fr)); gap: 18px; list-style: none; padding: 0; margin: 32px 0 0; counter-reset: p; }
+.lj-passos li { background: var(--creme); border-radius: 24px; padding: 22px; counter-increment: p; }
+.lj-passos li::before { content: counter(p); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--vermelho); color: #fff; font-weight: 700; margin-bottom: 12px; }
+.lj-passos strong { display: block; font: 500 20px var(--serif); margin-bottom: 4px; }
+.lj-passos span { color: var(--canela); font-size: 15px; }
+.lj-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px,100%),1fr)); gap: 72px 22px; padding: 64px 0 0; list-style: none; margin: 0; }
+.lj-cartao { height: 100%; }
+.lj-cartao .cartao-produto__img { height: 180px; }
+.lj-cartao h3 { font-size: 21px; }
+.lj-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; }
+.lj-preco { font: 500 22px var(--serif); }
+.lj-add { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.lj-qt { display: inline-flex; align-items: center; gap: 4px; background: var(--farinha); border-radius: 999px; padding: 3px; }
+.lj-qt button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--branco); font-size: 20px; font-weight: 700; cursor: pointer; }
+.lj-qt output { min-width: 26px; text-align: center; font-weight: 700; }
+.lj-barra { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 90; display: none; align-items: center; justify-content: space-between; gap: 12px; background: var(--cacau); color: #fff; border-radius: 999px; padding: 10px 10px 10px 22px; box-shadow: 0 16px 40px rgba(46,33,27,.35); max-width: 560px; margin-inline: auto; }
+.lj-barra.is-ativa { display: flex; animation: sobe .4s var(--ease); }
+.lj-barra b { font: 500 20px var(--serif); }
+.lj-barra small { display: block; font-size: 12px; opacity: .8; }
+.lj-janela { width: min(560px, 100%); border: 0; border-radius: 32px; padding: 0; background: var(--farinha); color: var(--cacau); max-height: 92vh; }
+.lj-janela::backdrop { background: rgba(46,33,27,.55); }
+.lj-corpo { padding: 28px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; max-height: 92vh; }
+.lj-corpo h2 { font-size: 30px; }
+.lj-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lj-lista li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; background: var(--branco); border-radius: 18px; padding: 8px 12px 8px 8px; }
+.lj-lista img { width: 56px; height: 56px; object-fit: contain; }
+.lj-lista strong { display: block; font-size: 15px; line-height: 1.25; }
+.lj-lista small { color: var(--canela); }
+.lj-causas { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; }
+.lj-causas legend { font: 700 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--lacre); margin-bottom: 8px; padding: 0; }
+.causa { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--massa); border-radius: 18px; padding: 12px 14px; cursor: pointer; background: var(--branco); }
+.causa:has(input:checked) { border-color: var(--vermelho); background: #FFF3F2; }
+.causa input { margin-top: 4px; accent-color: var(--vermelho); width: 18px; height: 18px; }
+.causa strong { display: block; } .causa small { color: var(--canela); }
+.lj-total { background: var(--creme); border-radius: 22px; padding: 16px 18px; display: grid; gap: 6px; }
+.lj-total div { display: flex; justify-content: space-between; }
+.lj-total .sol { color: var(--pinheiro); font-weight: 700; }
+.lj-total .grande { font: 500 26px var(--serif); border-top: 1px solid var(--massa); padding-top: 8px; margin-top: 4px; }
+.lj-sim { font-size: 12.5px; color: var(--canela); margin: 0; }
+.lj-obrigado { text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; padding: 12px 0; }
+.lj-obrigado .moeda { font: 500 64px/1 var(--serif); color: var(--pinheiro); }
+.lj-conf { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+.lj-conf i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: cai 2.6s ease-in forwards; }
+@keyframes cai { to { translate: var(--dx) 105vh; rotate: 720deg; opacity: .9; } }
+@media (max-width: 560px) {
+  .lj-barra { bottom: 98px; }
+  .lj-hero { margin: 100px 12px 0; border-radius: 28px; }
+  .lj-grelha { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 56px 12px; padding-top: 48px; }
+  .lj-cartao { padding: 0 14px 16px; border-radius: 22px; }
+  .lj-cartao .cartao-produto__img { height: 110px; margin-top: -30px; }
+  .lj-cartao h3 { font-size: 16px; }
+  .lj-preco { font-size: 18px; }
+  .lj-linha { flex-direction: column; align-items: stretch; }
+  .lj-add { width: 100%; padding: 0 8px; }
+  .lj-qt { justify-content: space-between; }
+  .lj-janela { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+  .lj-corpo { padding: 20px 16px 28px; }
+}
+</style>
+
+<section class="lj-hero palco" data-neve aria-labelledby="titulo-pagina">
+  <div>
+    <span class="sobretitulo">Loja solidária</span>
+    <h1 id="titulo-pagina" class="t-h2" style="font-size:clamp(40px,5.4vw,72px);line-height:1.02">Cada compra <span class="destaque">aproxima</span> quem mais precisa</h1>
+    <p style="margin-top:18px">Escolhe os teus produtos Vieira e decide a que causa queres que vá uma parte da compra: <strong>5% do valor</strong>, calculados por ti em direto.</p>
+    <a class="btn btn--secundario" href="#loja" style="margin-top:22px;background:#fff">Começar a comprar</a>
+    <p class="lj-aviso">Protótipo de um trabalho de faculdade. Não é uma loja real: não há pagamentos nem encomendas, e os 5% são uma proposta do projeto. Preços de referência do site oficial da Vieira.</p>
+  </div>
+  <div class="lj-cinco" aria-hidden="true">5%<small>de cada compra</small></div>
+</section>
+
+<section class="seccao wrap" aria-labelledby="como-titulo">
+  <div class="cabeca-seccao revela"><span class="sobretitulo">Como funciona</span><h2 id="como-titulo" class="t-h2">Três passos, <span class="destaque">um gesto</span></h2></div>
+  <ol class="lj-passos">
+    <li class="revela"><strong>Escolhe</strong><span>Junta ao carrinho as bolachas, amêndoas e rebuçados que quiseres.</span></li>
+    <li class="revela"><strong>Decide a causa</strong><span>Saúde, alimentação, idosos ou crianças. A escolha é tua.</span></li>
+    <li class="revela"><strong>Vê o teu contributo</strong><span>Os 5% aparecem logo, antes de finalizares a compra.</span></li>
+  </ol>
+</section>
+
+<section class="seccao wrap" id="loja" aria-labelledby="loja-titulo" style="padding-top:0">
+  <div class="cabeca-seccao revela"><span class="sobretitulo">Produtos</span><h2 id="loja-titulo" class="t-h2">Escolhe os teus <span class="destaque">favoritos</span></h2></div>
+  <div class="filtros" role="group" aria-label="Categorias" id="filtros-loja"><button class="filtro" type="button" data-cat="todos" aria-pressed="true">Todos</button><button class="filtro" type="button" data-cat="bolachas" aria-pressed="false">Bolachas</button><button class="filtro" type="button" data-cat="chocolates-e-amendoas" aria-pressed="false">Chocolates e Amêndoas</button><button class="filtro" type="button" data-cat="rebucados" aria-pressed="false">Rebuçados</button><button class="filtro" type="button" data-cat="snacks" aria-pressed="false">Snacks</button><button class="filtro" type="button" data-cat="box-natal" aria-pressed="false">Box Natal</button></div>
+  <ul class="lj-grelha" id="grelha-loja"><li data-cat="bolachas" data-n="maria"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-maria-200g-1.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Maria</h3>
+  <span class="peso">200g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="99"></strong>
+  <div class="lj-acao" data-id="bolachas-maria-200g-1"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-maria-200g-1" aria-label="Adicionar Maria ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="maria sem açúcar"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-maria-sem-acucar-300g-1.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Maria Sem Açúcar</h3>
+  <span class="peso">150g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="189"></strong>
+  <div class="lj-acao" data-id="bolachas-maria-sem-acucar-300g-1"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-maria-sem-acucar-300g-1" aria-label="Adicionar Maria Sem Açúcar ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="água e sal"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolacha-agua-e-sal-125g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Água e Sal</h3>
+  <span class="peso">125g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="99"></strong>
+  <div class="lj-acao" data-id="bolacha-agua-e-sal-125g"><button class="btn btn--primario lj-add" type="button" data-add="bolacha-agua-e-sal-125g" aria-label="Adicionar Água e Sal ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="água e sal integral"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-agua-e-sal-integral.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Água e Sal Integral</h3>
+  <span class="peso">102g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="179"></strong>
+  <div class="lj-acao" data-id="bolachas-agua-e-sal-integral"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-agua-e-sal-integral" aria-label="Adicionar Água e Sal Integral ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="torrada"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-torrada-200g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Torrada</h3>
+  <span class="peso">200g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="104"></strong>
+  <div class="lj-acao" data-id="bolachas-torrada-200g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-torrada-200g" aria-label="Adicionar Torrada ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="cream cracker"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-cream-cracker-200g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Cream Cracker</h3>
+  <span class="peso">200g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="137"></strong>
+  <div class="lj-acao" data-id="bolachas-cream-cracker-200g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-cream-cracker-200g" aria-label="Adicionar Cream Cracker ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="cream cracker sésamo preto"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-cream-cracker-sesamo-preto-225g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Cream Cracker Sésamo Preto</h3>
+  <span class="peso">225g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="168"></strong>
+  <div class="lj-acao" data-id="bolachas-cream-cracker-sesamo-preto-225g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-cream-cracker-sesamo-preto-225g" aria-label="Adicionar Cream Cracker Sésamo Preto ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="digestive thins tradicional"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-digestive-thins-tradicional-174g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Digestive Thins Tradicional</h3>
+  <span class="peso">174g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="259"></strong>
+  <div class="lj-acao" data-id="bolachas-digestive-thins-tradicional-174g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-digestive-thins-tradicional-174g" aria-label="Adicionar Digestive Thins Tradicional ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="digestive aveia pepitas de chocolate"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-digestive-aveia-pepitas-de-chocolate-270g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Digestive Aveia Pepitas de Chocolate</h3>
+  <span class="peso">270g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="339"></strong>
+  <div class="lj-acao" data-id="bolachas-digestive-aveia-pepitas-de-chocolate-270g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-digestive-aveia-pepitas-de-chocolate-270g" aria-label="Adicionar Digestive Aveia Pepitas de Chocolate ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="circus mel"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-circus-mel-300g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Circus Mel</h3>
+  <span class="peso">300g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="318"></strong>
+  <div class="lj-acao" data-id="bolachas-circus-mel-300g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-circus-mel-300g" aria-label="Adicionar Circus Mel ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="sortido princesa crocante de framboesa"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-sortido-princesa-crocante-de-framboesa-200g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Sortido Princesa Crocante de Framboesa</h3>
+  <span class="peso">200g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="369"></strong>
+  <div class="lj-acao" data-id="bolachas-sortido-princesa-crocante-de-framboesa-200g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-sortido-princesa-crocante-de-framboesa-200g" aria-label="Adicionar Sortido Princesa Crocante de Framboesa ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="goodies chocolate leite"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-goodies-chocolate-leite-150g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Goodies Chocolate Leite</h3>
+  <span class="peso">150g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="249"></strong>
+  <div class="lj-acao" data-id="bolachas-goodies-chocolate-leite-150g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-goodies-chocolate-leite-150g" aria-label="Adicionar Goodies Chocolate Leite ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="wafers chocolate"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/wafers-chocolate-125g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Wafers Chocolate</h3>
+  <span class="peso">125g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="187"></strong>
+  <div class="lj-acao" data-id="wafers-chocolate-125g"><button class="btn btn--primario lj-add" type="button" data-add="wafers-chocolate-125g" aria-label="Adicionar Wafers Chocolate ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="milenium nata"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-milenium-nata-163g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Milenium Nata</h3>
+  <span class="peso">163g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="157"></strong>
+  <div class="lj-acao" data-id="bolachas-milenium-nata-163g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-milenium-nata-163g" aria-label="Adicionar Milenium Nata ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="bolachas" data-n="príncipe chocolate"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/bolachas-principe-chocolate-145g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Bolachas</span>
+  <h3>Príncipe Chocolate</h3>
+  <span class="peso">145g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="176"></strong>
+  <div class="lj-acao" data-id="bolachas-principe-chocolate-145g"><button class="btn btn--primario lj-add" type="button" data-add="bolachas-principe-chocolate-145g" aria-label="Adicionar Príncipe Chocolate ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas cláudias"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/amendoas-claudias-180g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Cláudias</h3>
+  <span class="peso">180g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="467"></strong>
+  <div class="lj-acao" data-id="amendoas-claudias-180g"><button class="btn btn--primario lj-add" type="button" data-add="amendoas-claudias-180g" aria-label="Adicionar Amêndoas Cláudias ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas napolitanas"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/amendoas-napolitanas-180g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Napolitanas</h3>
+  <span class="peso">180g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="429"></strong>
+  <div class="lj-acao" data-id="amendoas-napolitanas-180g"><button class="btn btn--primario lj-add" type="button" data-add="amendoas-napolitanas-180g" aria-label="Adicionar Amêndoas Napolitanas ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas cláudias tubo"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/tubo-amendoas-claudias.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Cláudias Tubo</h3>
+  <span class="peso">180g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="761"></strong>
+  <div class="lj-acao" data-id="tubo-amendoas-claudias"><button class="btn btn--primario lj-add" type="button" data-add="tubo-amendoas-claudias" aria-label="Adicionar Amêndoas Cláudias Tubo ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas premium chocolate gold"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/amendoa-premium-chocolate-gold-160g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Premium Chocolate Gold</h3>
+  <span class="peso">160g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="772"></strong>
+  <div class="lj-acao" data-id="amendoa-premium-chocolate-gold-160g"><button class="btn btn--primario lj-add" type="button" data-add="amendoa-premium-chocolate-gold-160g" aria-label="Adicionar Amêndoas Premium Chocolate Gold ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas premium com chocolate negro 72% cacau e pistácio"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio</h3>
+  <span class="peso">160g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="772"></strong>
+  <div class="lj-acao" data-id="amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g"><button class="btn btn--primario lj-add" type="button" data-add="amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g" aria-label="Adicionar Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="chocolates-e-amendoas" data-n="amêndoas premium chocolate ruby com ginja"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/amendoa-premium-chocolate-ruby-com-ginja-160g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Chocolates e Amêndoas</span>
+  <h3>Amêndoas Premium Chocolate Ruby com Ginja</h3>
+  <span class="peso">160g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="772"></strong>
+  <div class="lj-acao" data-id="amendoa-premium-chocolate-ruby-com-ginja-160g"><button class="btn btn--primario lj-add" type="button" data-add="amendoa-premium-chocolate-ruby-com-ginja-160g" aria-label="Adicionar Amêndoas Premium Chocolate Ruby com Ginja ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="rebucados" data-n="flocos de neve"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/rebucados-flocos-de-neve-250g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Rebuçados</span>
+  <h3>Flocos De Neve</h3>
+  <span class="peso">250g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="245"></strong>
+  <div class="lj-acao" data-id="rebucados-flocos-de-neve-250g"><button class="btn btn--primario lj-add" type="button" data-add="rebucados-flocos-de-neve-250g" aria-label="Adicionar Flocos De Neve ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="rebucados" data-n="mentolis"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/rebucados-mentolis-250g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Rebuçados</span>
+  <h3>Mentolis</h3>
+  <span class="peso">250g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="245"></strong>
+  <div class="lj-acao" data-id="rebucados-mentolis-250g"><button class="btn btn--primario lj-add" type="button" data-add="rebucados-mentolis-250g" aria-label="Adicionar Mentolis ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="snacks" data-n="picks classic"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/picks-classic-180g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Snacks</span>
+  <h3>Picks Classic</h3>
+  <span class="peso">180g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="299"></strong>
+  <div class="lj-acao" data-id="picks-classic-180g"><button class="btn btn--primario lj-add" type="button" data-add="picks-classic-180g" aria-label="Adicionar Picks Classic ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="snacks" data-n="picks country"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/picks-country-150g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Snacks</span>
+  <h3>Picks Country</h3>
+  <span class="peso">150g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="299"></strong>
+  <div class="lj-acao" data-id="picks-country-150g"><button class="btn btn--primario lj-add" type="button" data-add="picks-country-150g" aria-label="Adicionar Picks Country ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="snacks" data-n="picks hot & spicy"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/picks-hot-spicy-150g.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Snacks</span>
+  <h3>Picks Hot & Spicy</h3>
+  <span class="peso">150g</span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="299"></strong>
+  <div class="lj-acao" data-id="picks-hot-spicy-150g"><button class="btn btn--primario lj-add" type="button" data-add="picks-hot-spicy-150g" aria-label="Adicionar Picks Hot & Spicy ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="box-natal" data-n="box natal magia"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/box-magia.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Box Natal Magia</h3>
+  <span class="peso"></span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="830"></strong>
+  <div class="lj-acao" data-id="box-magia"><button class="btn btn--primario lj-add" type="button" data-add="box-magia" aria-label="Adicionar Box Natal Magia ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="box-natal" data-n="box natal família"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/box-familia.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Box Natal Família</h3>
+  <span class="peso"></span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="890"></strong>
+  <div class="lj-acao" data-id="box-familia"><button class="btn btn--primario lj-add" type="button" data-add="box-familia" aria-label="Adicionar Box Natal Família ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="box-natal" data-n="box natal amizade"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/box-amizade.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Box Natal Amizade</h3>
+  <span class="peso"></span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="1430"></strong>
+  <div class="lj-acao" data-id="box-amizade"><button class="btn btn--primario lj-add" type="button" data-add="box-amizade" aria-label="Adicionar Box Natal Amizade ao carrinho">Adicionar</button></div></div>
+</article></li><li data-cat="box-natal" data-n="box natal sabor"><article class="cartao-produto lj-cartao">
+  <div class="cartao-produto__img"><img src="img/produtos/box-sabor.webp" alt="" loading="lazy" width="400" height="400"></div>
+  <span class="sobretitulo">Box Natal</span>
+  <h3>Box Natal Sabor</h3>
+  <span class="peso"></span>
+  <div class="lj-linha"><strong class="lj-preco" data-c="1430"></strong>
+  <div class="lj-acao" data-id="box-sabor"><button class="btn btn--primario lj-add" type="button" data-add="box-sabor" aria-label="Adicionar Box Natal Sabor ao carrinho">Adicionar</button></div></div>
+</article></li></ul>
+</section>
+
+<div class="lj-barra" id="barra" role="region" aria-label="Carrinho">
+  <span><b id="barra-total">0,00 €</b><small id="barra-qt">0 produtos</small></span>
+  <button class="btn btn--primario" type="button" id="abrir-carrinho">Ver carrinho</button>
+</div>
+
+<dialog class="lj-janela" id="carrinho" aria-labelledby="carrinho-titulo">
+  <div class="lj-corpo" id="carrinho-corpo"></div>
+</dialog>
+
+<section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
+  <div class="contacto-banda bloco-creme revela">
+    <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
+    <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="loja.html">Loja solidária</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js?v=202612081309"></script>
+<script>
+{
+  const ITENS = {"bolachas-maria-200g-1": {"id": "bolachas-maria-200g-1", "cat": "bolachas", "nome": "Maria", "peso": "200g", "cent": 99}, "bolachas-maria-sem-acucar-300g-1": {"id": "bolachas-maria-sem-acucar-300g-1", "cat": "bolachas", "nome": "Maria Sem Açúcar", "peso": "150g", "cent": 189}, "bolacha-agua-e-sal-125g": {"id": "bolacha-agua-e-sal-125g", "cat": "bolachas", "nome": "Água e Sal", "peso": "125g", "cent": 99}, "bolachas-agua-e-sal-integral": {"id": "bolachas-agua-e-sal-integral", "cat": "bolachas", "nome": "Água e Sal Integral", "peso": "102g", "cent": 179}, "bolachas-torrada-200g": {"id": "bolachas-torrada-200g", "cat": "bolachas", "nome": "Torrada", "peso": "200g", "cent": 104}, "bolachas-cream-cracker-200g": {"id": "bolachas-cream-cracker-200g", "cat": "bolachas", "nome": "Cream Cracker", "peso": "200g", "cent": 137}, "bolachas-cream-cracker-sesamo-preto-225g": {"id": "bolachas-cream-cracker-sesamo-preto-225g", "cat": "bolachas", "nome": "Cream Cracker Sésamo Preto", "peso": "225g", "cent": 168}, "bolachas-digestive-thins-tradicional-174g": {"id": "bolachas-digestive-thins-tradicional-174g", "cat": "bolachas", "nome": "Digestive Thins Tradicional", "peso": "174g", "cent": 259}, "bolachas-digestive-aveia-pepitas-de-chocolate-270g": {"id": "bolachas-digestive-aveia-pepitas-de-chocolate-270g", "cat": "bolachas", "nome": "Digestive Aveia Pepitas de Chocolate", "peso": "270g", "cent": 339}, "bolachas-circus-mel-300g": {"id": "bolachas-circus-mel-300g", "cat": "bolachas", "nome": "Circus Mel", "peso": "300g", "cent": 318}, "bolachas-sortido-princesa-crocante-de-framboesa-200g": {"id": "bolachas-sortido-princesa-crocante-de-framboesa-200g", "cat": "bolachas", "nome": "Sortido Princesa Crocante de Framboesa", "peso": "200g", "cent": 369}, "bolachas-goodies-chocolate-leite-150g": {"id": "bolachas-goodies-chocolate-leite-150g", "cat": "bolachas", "nome": "Goodies Chocolate Leite", "peso": "150g", "cent": 249}, "wafers-chocolate-125g": {"id": "wafers-chocolate-125g", "cat": "bolachas", "nome": "Wafers Chocolate", "peso": "125g", "cent": 187}, "bolachas-milenium-nata-163g": {"id": "bolachas-milenium-nata-163g", "cat": "bolachas", "nome": "Milenium Nata", "peso": "163g", "cent": 157}, "bolachas-principe-chocolate-145g": {"id": "bolachas-principe-chocolate-145g", "cat": "bolachas", "nome": "Príncipe Chocolate", "peso": "145g", "cent": 176}, "amendoas-claudias-180g": {"id": "amendoas-claudias-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias", "peso": "180g", "cent": 467}, "amendoas-napolitanas-180g": {"id": "amendoas-napolitanas-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Napolitanas", "peso": "180g", "cent": 429}, "tubo-amendoas-claudias": {"id": "tubo-amendoas-claudias", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias Tubo", "peso": "180g", "cent": 761}, "amendoa-premium-chocolate-gold-160g": {"id": "amendoa-premium-chocolate-gold-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Gold", "peso": "160g", "cent": 772}, "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g": {"id": "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio", "peso": "160g", "cent": 772}, "amendoa-premium-chocolate-ruby-com-ginja-160g": {"id": "amendoa-premium-chocolate-ruby-com-ginja-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Ruby com Ginja", "peso": "160g", "cent": 772}, "rebucados-flocos-de-neve-250g": {"id": "rebucados-flocos-de-neve-250g", "cat": "rebucados", "nome": "Flocos De Neve", "peso": "250g", "cent": 245}, "rebucados-mentolis-250g": {"id": "rebucados-mentolis-250g", "cat": "rebucados", "nome": "Mentolis", "peso": "250g", "cent": 245}, "picks-classic-180g": {"id": "picks-classic-180g", "cat": "snacks", "nome": "Picks Classic", "peso": "180g", "cent": 299}, "picks-country-150g": {"id": "picks-country-150g", "cat": "snacks", "nome": "Picks Country", "peso": "150g", "cent": 299}, "picks-hot-spicy-150g": {"id": "picks-hot-spicy-150g", "cat": "snacks", "nome": "Picks Hot & Spicy", "peso": "150g", "cent": 299}, "box-magia": {"id": "box-magia", "cat": "box-natal", "nome": "Box Natal Magia", "peso": "", "cent": 830}, "box-familia": {"id": "box-familia", "cat": "box-natal", "nome": "Box Natal Família", "peso": "", "cent": 890}, "box-amizade": {"id": "box-amizade", "cat": "box-natal", "nome": "Box Natal Amizade", "peso": "", "cent": 1430}, "box-sabor": {"id": "box-sabor", "cat": "box-natal", "nome": "Box Natal Sabor", "peso": "", "cent": 1430}};
+  const CAUSAS = {"saude": "Saúde e hospitais", "alimentar": "Alimentação", "idosos": "Apoio a idosos", "criancas": "Crianças e famílias"};
+  const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + ' €';
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let cesto = {}, causa = '';
+  try { cesto = JSON.parse(localStorage.getItem('vieira-cesto') || '{}'); } catch (e) {}
+  for (const k of Object.keys(cesto)) if (!ITENS[k] || !(cesto[k] > 0)) delete cesto[k];
+  const guarda = () => { try { localStorage.setItem('vieira-cesto', JSON.stringify(cesto)); } catch (e) {} };
+  const totais = () => {
+    let c = 0, q = 0;
+    for (const [k, n] of Object.entries(cesto)) { c += ITENS[k].cent * n; q += n; }
+    return { c, q, doa: Math.round(c * 0.05) };
+  };
+  document.querySelectorAll('.lj-preco').forEach((e) => { e.textContent = eur(Number(e.dataset.c)); });
+
+  const pinta = () => {
+    document.querySelectorAll('.lj-acao').forEach((a) => {
+      const id = a.dataset.id, n = cesto[id] || 0;
+      a.innerHTML = n ? `<div class="lj-qt"><button type="button" data-menos="${id}" aria-label="Menos um">−</button><output>${n}</output><button type="button" data-mais="${id}" aria-label="Mais um">+</button></div>`
+        : `<button class="btn btn--primario lj-add" type="button" data-add="${id}" aria-label="Adicionar ${esc(ITENS[id].nome)} ao carrinho">Adicionar</button>`;
+    });
+    const t = totais();
+    document.getElementById('barra').classList.toggle('is-ativa', t.q > 0);
+    document.getElementById('barra-total').textContent = eur(t.c);
+    document.getElementById('barra-qt').textContent = `${t.q} produto${t.q === 1 ? '' : 's'} · ${eur(t.doa)} para a causa`;
+  };
+  const muda = (id, d) => { cesto[id] = Math.max(0, (cesto[id] || 0) + d); if (!cesto[id]) delete cesto[id]; guarda(); pinta(); if (car.open) desenha(); };
+  document.getElementById('grelha-loja').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.add) muda(b.dataset.add, 1);
+    else if (b.dataset.mais) muda(b.dataset.mais, 1);
+    else if (b.dataset.menos) muda(b.dataset.menos, -1);
+  });
+  document.getElementById('filtros-loja').addEventListener('click', (e) => {
+    const b = e.target.closest('.filtro'); if (!b) return;
+    document.querySelectorAll('#filtros-loja .filtro').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll('#grelha-loja > li').forEach((li) => { li.hidden = !(b.dataset.cat === 'todos' || li.dataset.cat === b.dataset.cat); });
+  });
+
+  const car = document.getElementById('carrinho'), corpo = document.getElementById('carrinho-corpo');
+  const fechaBtn = `<button class="seta seta--cheia" type="button" data-fechar aria-label="Fechar" style="align-self:flex-end;margin-bottom:-8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  const desenha = () => {
+    const t = totais();
+    if (!t.q) { corpo.innerHTML = fechaBtn + '<h2 id="carrinho-titulo">O teu carrinho está vazio</h2><p>Junta alguns produtos Vieira e escolhe a causa que queres apoiar.</p><button class="btn btn--primario" type="button" data-fechar>Ver produtos</button>'; return; }
+    const linhas = Object.entries(cesto).map(([k, n]) => `<li><img src="img/produtos/${k}.webp" alt=""><span><strong>${esc(ITENS[k].nome)}</strong><small>${esc(ITENS[k].peso)} · ${eur(ITENS[k].cent)}</small></span>
+      <div class="lj-qt"><button type="button" data-menos="${k}" aria-label="Menos um">−</button><output>${n}</output><button type="button" data-mais="${k}" aria-label="Mais um">+</button></div></li>`).join('');
+    corpo.innerHTML = fechaBtn + `<h2 id="carrinho-titulo">O teu carrinho solidário</h2><ul class="lj-lista">${linhas}</ul>
+      <fieldset class="lj-causas"><legend>A que causa queres que vão os 5%?</legend>${"<label class=\"causa\"><input type=\"radio\" name=\"causa\" value=\"saude\"><span><strong>Saúde e hospitais</strong><small>Apoio a hospitais e a quem está internado, sobretudo no Natal.</small></span></label><label class=\"causa\"><input type=\"radio\" name=\"causa\" value=\"alimentar\"><span><strong>Alimentação</strong><small>Apoio a bancos alimentares e cantinas sociais.</small></span></label><label class=\"causa\"><input type=\"radio\" name=\"causa\" value=\"idosos\"><span><strong>Apoio a idosos</strong><small>Companhia e apoio a lares e centros de dia.</small></span></label><label class=\"causa\"><input type=\"radio\" name=\"causa\" value=\"criancas\"><span><strong>Crianças e famílias</strong><small>Apoio a instituições que acompanham crianças e famílias.</small></span></label>"}</fieldset>
+      <div class="lj-total"><div><span>Produtos</span><span>${eur(t.c)}</span></div><div class="sol"><span>Contributo solidário (5%)</span><span>${eur(t.doa)}</span></div><div class="grande"><span>Total</span><span>${eur(t.c)}</span></div></div>
+      <p class="lj-sim">Os 5% são parte do valor da compra, não um valor extra. Simulação de projeto académico: nada é cobrado nem enviado.</p>
+      <button class="btn btn--primario" type="button" id="finalizar">Finalizar compra (simulação)</button>
+      <p class="erro" id="erro-causa" hidden style="color:var(--lacre);font-weight:700;margin:0">Escolhe uma causa para continuar.</p>`;
+    const r = corpo.querySelector(`input[value="${causa}"]`); if (r) r.checked = true;
+  };
+  const confetti = () => {
+    const d = document.createElement('div'); d.className = 'lj-conf'; d.setAttribute('aria-hidden', 'true');
+    const cores = ['#E11D24', '#FFC72C', '#1D5A3D', '#D9B36A', '#fff'];
+    for (let i = 0; i < 70; i++) { const p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = cores[i % 5]; p.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); p.style.animationDelay = Math.random() * .6 + 's'; d.appendChild(p); }
+    document.body.appendChild(d); setTimeout(() => d.remove(), 4000);
+  };
+  const obrigado = (t) => {
+    const nome = CAUSAS[causa];
+    corpo.innerHTML = fechaBtn + `<div class="lj-obrigado"><span class="moeda" id="moeda">0,00 €</span><h2>Obrigada pelo teu gesto!</h2>
+      <p>Nesta compra simulada, <strong>${eur(t.doa)}</strong> iriam para <strong>${esc(nome)}</strong>. Neste Natal, a Vieira aproxima. — Maria</p>
+      <p class="lj-sim">Isto é uma demonstração: não foi feita nenhuma compra.</p>
+      <button class="btn btn--primario" type="button" data-fechar>Continuar a explorar</button></div>`;
+    const alvo = t.doa, ini = performance.now(), el = document.getElementById('moeda');
+    const f = (n) => { const k = Math.min(1, (n - ini) / 1200); el.textContent = eur(Math.round(alvo * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); confetti();
+    cesto = {}; guarda(); pinta();
+  };
+  document.getElementById('abrir-carrinho').addEventListener('click', () => { desenha(); car.showModal(); });
+  car.addEventListener('click', (e) => {
+    if (e.target === car) return car.close();
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-fechar')) car.close();
+    else if (b.dataset.mais) muda(b.dataset.mais, 1);
+    else if (b.dataset.menos) muda(b.dataset.menos, -1);
+    else if (b.id === 'finalizar') {
+      const sel = corpo.querySelector('input[name="causa"]:checked');
+      if (!sel) { corpo.querySelector('#erro-causa').hidden = false; return; }
+      causa = sel.value; obrigado(totais());
+    }
+  });
+  car.addEventListener('change', (e) => { if (e.target.name === 'causa') { causa = e.target.value; const x = corpo.querySelector('#erro-causa'); if (x) x.hidden = true; } });
+  pinta();
+}
+</script>
+</body>
+</html>
