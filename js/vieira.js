@@ -227,6 +227,14 @@
     }
   }
 
+  /* Camada de movimento: só corre depois de o CSS estar carregado */
+  {
+    const mcss = document.createElement('link');
+    mcss.rel = 'stylesheet'; mcss.href = 'css/movimento.css?v=' + VERSAO;
+    mcss.onload = () => { const m = document.createElement('script'); m.src = 'js/movimento.js?v=' + VERSAO; document.body.appendChild(m); };
+    document.head.appendChild(mcss);
+  }
+
   /* Assistente Maria: carrega-se em todas as páginas */
   {
     const css = document.createElement('link');
