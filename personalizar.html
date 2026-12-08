@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082127">
+<link rel="stylesheet" href="css/vieira.css?v=202612082224">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -73,6 +73,23 @@
 .bolacha canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
 #tela-desenho { touch-action: none; cursor: crosshair; opacity: 0; }
 #grupo-cor.is-inativo .cores { opacity: .35; pointer-events: none; }
+.folha-bloco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 18px 20px; background: var(--creme); border-left: 3px solid var(--vermelho); }
+.folha-bloco strong { display: block; font: 500 20px/1.2 var(--serif); } .folha-bloco span { color: var(--canela); font-size: 14.5px; }
+.folha-bloco.is-destaque { animation: piscar 1.2s ease-in-out 3; }
+@keyframes piscar { 50% { background: #FFE6A8; } }
+.ajuste { width: min(760px, 100%); border: 0; padding: 0; background: var(--farinha); color: var(--cacau); max-height: 94vh; border-radius: 0; box-shadow: 0 30px 80px rgba(46,33,27,.4); }
+.ajuste::backdrop { background: rgba(46,33,27,.6); }
+.ajuste__corpo { padding: 22px; display: grid; gap: 12px; overflow-y: auto; max-height: 94vh; }
+.ajuste h2 { font-size: 26px; margin: 0; }
+.ajuste__dica { margin: 0; color: var(--canela); font-size: 14.5px; }
+.ajuste__telas { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 14px; align-items: start; }
+#ajuste-tela { width: 100%; aspect-ratio: 1; background: #222; touch-action: none; cursor: move; }
+.ajuste figure { margin: 0; } #ajuste-prev { width: 100%; aspect-ratio: 1; background: #F3E6CF; border-radius: 50%; }
+.ajuste figcaption { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--canela); text-align: center; margin-top: 6px; }
+.ajuste__ctrl { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; }
+.ajuste__ctrl input { accent-color: var(--vermelho); width: 100%; }
+.ajuste__btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 640px) { .ajuste { margin: auto 0 0; width: 100%; max-width: 100%; } .ajuste__telas { grid-template-columns: 1fr 96px; } .ajuste__corpo { padding: 16px; } .ajuste h2 { font-size: 21px; } }
 .nota-acab { font-size: 13.5px; color: var(--canela); line-height: 1.5; }
 #tela-desenho.is-borracha { cursor: cell; }
 .palco-bolacha__dica { font-size: 14px; color: #FFE3E0; text-align: center; }
@@ -135,6 +152,21 @@
   </div>
 </section>
 
+<dialog class="ajuste" id="ajuste" aria-labelledby="ajuste-t">
+  <div class="ajuste__corpo">
+    <h2 id="ajuste-t">Encaixa o desenho no círculo</h2>
+    <p class="ajuste__dica">Arrasta a foto e usa o zoom até a linha da folha ficar em cima do círculo tracejado.</p>
+    <div class="ajuste__telas">
+      <canvas id="ajuste-tela" width="720" height="720" aria-label="Foto da folha para ajustar"></canvas>
+      <figure><canvas id="ajuste-prev" width="240" height="240" aria-hidden="true"></canvas><figcaption>Traços encontrados</figcaption></figure>
+    </div>
+    <label class="ajuste__ctrl">Zoom<input type="range" id="aj-zoom" min="0.3" max="3" step="0.01" value="1"></label>
+    <label class="ajuste__ctrl">Rodar<input type="range" id="aj-rodar" min="-45" max="45" step="0.5" value="0"></label>
+    <label class="ajuste__ctrl">Traços<input type="range" id="aj-tracos" min="1" max="10" step="0.5" value="5"></label>
+    <div class="ajuste__btns"><button class="btn btn--secundario" type="button" id="aj-cancelar">Cancelar</button><button class="btn btn--primario" type="button" id="aj-usar">Pôr na bolacha</button></div>
+  </div>
+</dialog>
+
 <section class="seccao wrap" id="editor" aria-label="Editor da bolacha" style="margin-top:clamp(56px,6vw,88px)">
   <div class="cria" id="vista-editor">
     <div class="palco-bolacha">
@@ -146,6 +178,14 @@
     </div>
 
     <div class="passos-cria">
+      <div class="folha-bloco" id="folha-bloco">
+        <div>
+          <strong>Desenhaste na folha?</strong>
+          <span>Tira uma foto ao teu desenho e ele passa para a bolacha.</span>
+        </div>
+        <label class="btn btn--primario" for="folha-foto" style="cursor:pointer"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Fotografar a folha</label>
+        <input type="file" id="folha-foto" accept="image/*" capture="environment" class="sr-only">
+      </div>
       <details class="passo" open>
         <summary><span class="passo__n">1</span>Cria o desenho</summary>
         <div class="passo__corpo">
@@ -253,7 +293,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082127"></script>
-<script src="js/bolacha.js?v=202612082127"></script>
+<script src="js/vieira.js?v=202612082224"></script>
+<script src="js/bolacha.js?v=202612082224"></script>
 </body>
 </html>

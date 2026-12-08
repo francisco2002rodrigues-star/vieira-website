@@ -345,6 +345,93 @@
   document.getElementById('voltar').addEventListener('click', () => { vFi.hidden = true; vEd.hidden = false; document.getElementById('editor').scrollIntoView({ behavior: 'smooth' }); });
   document.getElementById('completar').addEventListener('click', () => { document.getElementById('aviso-pedido').hidden = false; });
 
+  /* ---------- folha impressa: fotografia do desenho em papel ---------- */
+  {
+    const inp = document.getElementById('folha-foto'), dlg = document.getElementById('ajuste');
+    if (inp && dlg) {
+      const at = document.getElementById('ajuste-tela'), ax = at.getContext('2d');
+      const pv = document.getElementById('ajuste-prev'), px2 = pv.getContext('2d');
+      const zoom = document.getElementById('aj-zoom'), rod = document.getElementById('aj-rodar'), forca = document.getElementById('aj-tracos');
+      const tmp = document.createElement('canvas'); tmp.width = tmp.height = N; const tc = tmp.getContext('2d', { willReadFrequently: true });
+      const tinta = document.createElement('canvas'); tinta.width = tinta.height = N; const ic = tinta.getContext('2d');
+      let im = null, ox = 0, oy = 0, base = 1, agPrev = 0;
+      const pinta = (ctx) => {                          /* foto com a transformação atual, em coordenadas da bolacha */
+        const s = base * Number(zoom.value), a = Number(rod.value) * Math.PI / 180;
+        ctx.save(); ctx.translate(C + ox, C + oy); ctx.rotate(a); ctx.scale(s, s); ctx.drawImage(im, -im.width / 2, -im.height / 2); ctx.restore();
+      };
+      const extrai = () => {                            /* separa os traços do papel */
+        tc.setTransform(1, 0, 0, 1, 0, 0); tc.fillStyle = '#fff'; tc.fillRect(0, 0, N, N); pinta(tc);
+        const d = tc.getImageData(0, 0, N, N).data, L = new Float32Array(N * N);
+        for (let i = 0; i < N * N; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+        const fundo = desfoca(L, 14, 2);               /* o papel, com as suas sombras */
+        const k = Number(forca.value), out = ic.createImageData(N, N), o = out.data, R2 = (R_DESENHO * .94) ** 2;
+        for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+          const i = y * N + x, q = i * 4;
+          if ((x - C) ** 2 + (y - C) ** 2 > R2) continue;
+          const b = Math.max(40, fundo[i]);
+          let a = ((b - L[i]) / b - .07) * k;            /* quanto mais escuro que o papel, mais tinta */
+          a = Math.max(0, Math.min(1, a));
+          if (a < .04) continue;
+          let r = Math.min(255, d[q] / b * 255), g = Math.min(255, d[q + 1] / b * 255), bl = Math.min(255, d[q + 2] / b * 255);
+          const m = (r + g + bl) / 3, sat = Math.max(r, g, bl) - Math.min(r, g, bl);
+          if (sat < 38) { r = 59; g = 35; bl = 22; }      /* lápis e caneta preta passam a chocolate */
+          else { r = Math.min(255, m + (r - m) * 1.6); g = Math.min(255, m + (g - m) * 1.6); bl = Math.min(255, m + (bl - m) * 1.6); }
+          o[q] = r; o[q + 1] = g; o[q + 2] = bl; o[q + 3] = a * 255;
+        }
+        ic.putImageData(out, 0, 0);
+      };
+      const desenha = () => {
+        ax.fillStyle = '#2b2b2b'; ax.fillRect(0, 0, N, N); pinta(ax);
+        ax.save(); ax.fillStyle = 'rgba(0,0,0,.45)'; ax.beginPath(); ax.rect(0, 0, N, N); ax.arc(C, C, R_DESENHO, 0, Math.PI * 2, true); ax.fill('evenodd');
+        ax.setLineDash([10, 8]); ax.lineWidth = 4; ax.strokeStyle = '#FFC72C'; ax.beginPath(); ax.arc(C, C, R_DESENHO, 0, Math.PI * 2); ax.stroke(); ax.restore();
+        clearTimeout(agPrev); agPrev = setTimeout(() => {
+          extrai();
+          px2.clearRect(0, 0, 240, 240); px2.fillStyle = '#F3E6CF'; px2.fillRect(0, 0, 240, 240);
+          const m = (R_DESENHO + 6) * 2; px2.drawImage(tinta, C - m / 2, C - m / 2, m, m, 0, 0, 240, 240);
+        }, 140);
+      };
+      inp.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const url = URL.createObjectURL(f); const nova = new Image();
+        nova.onload = () => {
+          im = nova; ox = oy = 0; zoom.value = 1; rod.value = 0; forca.value = 5;
+          const prop = im.height / im.width;
+          if (prop > 1.25 && prop < 1.6) { base = (R_DESENHO * 2) / (im.width * .5); oy = -(0.45 - .5) * im.height * base; }   /* folha A4 inteira */
+          else base = (R_DESENHO * 2) / (Math.min(im.width, im.height) * .78);
+          desenha(); dlg.showModal();
+        };
+        nova.src = url; e.target.value = '';
+      });
+      [zoom, rod, forca].forEach((el) => el.addEventListener('input', desenha));
+      let arr = null; const toques = new Map();
+      const pos = (e) => { const r = at.getBoundingClientRect(); return [(e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height]; };
+      at.addEventListener('pointerdown', (e) => { at.setPointerCapture(e.pointerId); toques.set(e.pointerId, pos(e)); arr = { p: pos(e), ox, oy, z: Number(zoom.value), d: null }; if (toques.size === 2) { const [a, b] = [...toques.values()]; arr.d = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+      at.addEventListener('pointermove', (e) => {
+        if (!arr || !toques.has(e.pointerId)) return; toques.set(e.pointerId, pos(e));
+        if (toques.size === 2 && arr.d) { const [a, b] = [...toques.values()]; zoom.value = Math.max(.3, Math.min(3, arr.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / arr.d)); }
+        else { const p = pos(e); ox = arr.ox + p[0] - arr.p[0]; oy = arr.oy + p[1] - arr.p[1]; }
+        desenha();
+      });
+      const solta = (e) => { toques.delete(e.pointerId); if (!toques.size) arr = null; else arr = { p: [...toques.values()][0], ox, oy, z: Number(zoom.value), d: null }; };
+      at.addEventListener('pointerup', solta); at.addEventListener('pointercancel', solta);
+      at.addEventListener('wheel', (e) => { e.preventDefault(); zoom.value = Math.max(.3, Math.min(3, Number(zoom.value) * (e.deltaY < 0 ? 1.06 : .94))); desenha(); }, { passive: false });
+      document.getElementById('aj-cancelar').addEventListener('click', () => dlg.close());
+      document.getElementById('aj-usar').addEventListener('click', () => {
+        clearTimeout(agPrev); extrai(); guarda();
+        cx.save(); recorta(cx); cx.clearRect(0, 0, N, N); cx.drawImage(tinta, 0, 0); cx.restore();
+        fx.clearRect(0, 0, N, N);
+        titulo.value = ''; const tn = document.getElementById('titulo-n'); if (tn) tn.textContent = '0 / 13'; desenhaTitulo();
+        setAcab('cobertura');
+        dlg.close(); agenda();
+        document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
+      });
+      if (/[?&]folha=1/.test(location.search)) {
+        const bl = document.getElementById('folha-bloco');
+        setTimeout(() => { document.getElementById('editor').scrollIntoView({ behavior: 'smooth' }); bl.classList.add('is-destaque'); }, 600);
+      }
+    }
+  }
+
   desenhaTitulo(); setAcab('gravado'); render();
   if (document.fonts && document.fonts.load) document.fonts.load('800 80px Manrope').then(() => { desenhaTitulo(); agenda(); }).catch(() => {});
 }
