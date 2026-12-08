@@ -235,6 +235,17 @@
     document.head.appendChild(mcss);
   }
 
+  /* Música «Cozinha com a Maria»: só nas páginas que a usam */
+  if (document.getElementById('janela-musica') || document.querySelector('[data-musica-geral]')) {
+    const c = document.createElement('link');
+    c.rel = 'stylesheet'; c.href = 'css/musica.css?v=' + VERSAO;
+    document.head.appendChild(c);
+    const d = document.createElement('script');
+    d.src = 'js/musica-dados.js?v=' + VERSAO;
+    d.onload = () => { const m = document.createElement('script'); m.src = 'js/musica.js?v=' + VERSAO; document.body.appendChild(m); };
+    document.body.appendChild(d);
+  }
+
   /* Assistente Maria: carrega-se em todas as páginas */
   {
     const css = document.createElement('link');
