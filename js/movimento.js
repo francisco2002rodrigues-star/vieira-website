@@ -51,7 +51,7 @@
       for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-visivel'); obsT.unobserve(e.target); }
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
     document.querySelectorAll('.t-h2').forEach((h) => {
-      if (h.closest('.hero, .pagina-hero')) return;
+      if (h.closest('.hero, .pagina-hero, .lj-hero')) return;
       parte(h, { n: 0 });
       obsT.observe(h);
     });
@@ -85,21 +85,6 @@
     addEventListener('scroll', pede, { passive: true });
     addEventListener('resize', pede);
     frame();
-
-    /* 6. Inclinação 3D com rato */
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.querySelectorAll('.cartao-produto, .marca:not(.marca--inversa), .receita, .box, .valor').forEach((el) => {
-        el.classList.add('inclina');
-        el.addEventListener('pointermove', (e) => {
-          const r = el.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          el.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
-          el.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
-          el.classList.add('is-inclinado');
-        });
-        el.addEventListener('pointerleave', () => el.classList.remove('is-inclinado'));
-      });
-    }
 
     /* 7. Transição suave entre páginas */
     document.addEventListener('click', (e) => {

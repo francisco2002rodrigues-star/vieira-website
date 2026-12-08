@@ -16,8 +16,8 @@
 .js-mov .revela { transition-delay: calc(var(--i, 0) * 90ms); }
 
 /* Títulos: palavra a palavra */
-.js-mov .pal { display: inline-block; opacity: 0; translate: 0 .55em; filter: blur(6px);
-  transition: opacity .7s var(--ease), translate .7s var(--ease), filter .7s var(--ease); transition-delay: calc(var(--w, 0) * 55ms); }
+.js-mov .pal { display: inline-block; opacity: 0; translate: 0 .4em;
+  transition: opacity .6s var(--ease), translate .6s var(--ease); transition-delay: calc(var(--w, 0) * 35ms); }
 .js-mov .is-visivel .pal, .js-mov .pal.is-visivel { opacity: 1; translate: none; filter: none; }
 
 /* Linha da cronologia a desenhar-se + ponto a saltar */
@@ -39,11 +39,6 @@
   .cartao-produto:active, .marca:active, .receita:active, .valor:active, .box:active { transform: scale(.975); transition: transform .15s var(--ease); }
 }
 
-/* Brilho a passar nos botões primários */
-.btn--primario { position: relative; overflow: hidden; isolation: isolate; }
-.btn--primario::after { content: ""; position: absolute; inset: 0; z-index: -1; translate: -120% 0;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%); animation: passa-btn 5.5s ease-in-out infinite; }
-@keyframes passa-btn { 0%, 70% { translate: -120% 0; } 100% { translate: 120% 0; } }
 .btn { transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease); }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: scale(.96); }
@@ -52,9 +47,6 @@
 .ligacao svg, .seta--cheia svg { transition: translate .3s var(--ease); }
 .ligacao:hover svg { translate: 5px 0; }
 
-/* Imagens de produto: ligeiro balanço contínuo, desfasado */
-.cartao-produto__img img, .marca__palco img, .box__img img { animation: balanca 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.3s); }
-@keyframes balanca { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
 
 /* Transição entre páginas */
 .js-mov body { animation: pg-entra .55s var(--ease) both; }
