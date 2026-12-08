@@ -7,7 +7,7 @@ window.MUSICA = {
   geral: { titulo: 'Doces de Natal', url: '' },
 
   /* Uma playlist ou música para cada tempo de cozinha (em minutos) */
-  tempos: { 15: '', 30: '', 45: '', 60: '' },
+  tempos: { 20: '', 30: '', 45: '', 60: '' },
 
   /* Playlist específica de cada receita (usa o nome da receita no site) */
   receitas: {

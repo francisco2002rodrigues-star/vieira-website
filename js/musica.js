@@ -7,7 +7,7 @@
     return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : '';
   };
   const FRASES = {
-    15: 'Quinze minutos? Uma sobremesa rápida e uma música ou duas.',
+    20: 'Vinte minutos? Uma sobremesa rápida e duas ou três músicas.',
     30: 'Meia hora de cozinha: tempo para duas ou três músicas.',
     45: 'Quarenta e cinco minutos, daqueles de ir provando a massa.',
     60: 'Uma hora de cozinha de Natal: põe o avental e deixa a música tocar.'
