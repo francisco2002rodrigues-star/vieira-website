@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vieira · Participa</title>
+<meta name="description" content="Seis ações do plano do grupo para o Natal de 2027: calendário, receita de família, Desenha a tua Maria, Maria Ideias, Natal Solidário e Lanche Português.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vieira.css?v=202612082115">
+</head>
+<body>
+<a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="cabecalho">
+  <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
+  <nav class="cabecalho__nav" aria-label="Principal">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html">Personalizar</a>
+    <a href="participa.html" aria-current="page">Participa</a>
+    <a href="loja.html">Loja</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <div class="cabecalho__acoes">
+    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div class="menu-movel" id="menu-movel" aria-hidden="true">
+  <div class="menu-movel__topo">
+    <img src="img/logo.webp" alt="Vieira">
+    <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="index.html">Início</a>
+    <a href="a-vieira.html">A Vieira</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="marcas.html">Marcas</a>
+    <a href="receitas.html">Receitas</a>
+    <a href="personalizar.html">Personalizar</a>
+    <a href="participa.html" aria-current="page">Participa</a>
+    <a href="loja.html">Loja</a>
+    <a href="contactos.html">Contactos</a>
+  </nav>
+  <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+</div>
+
+<main id="conteudo">
+
+<style>
+.pt-hero { padding: 140px 0 clamp(32px, 5vw, 64px); }
+.pt-hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: 1; margin: 6px 0 18px; max-width: 12em; }
+.pt-indice { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-indice a { display: grid; grid-template-columns: 44px 1.2fr 1fr 28px; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--massa); transition: padding .35s var(--ease), background-color .35s; }
+.pt-indice a:hover { padding-inline: 14px; background: var(--creme); }
+.pt-indice b { font: 500 28px/1 var(--serif); color: var(--vermelho); }
+.pt-indice span { font: 500 clamp(18px, 2vw, 24px)/1.2 var(--serif); }
+.pt-indice small { color: var(--canela); font-size: 13.5px; }
+.pt-indice i svg { width: 20px; height: 20px; }
+.pt-sec { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(56px, 7vw, 100px); border-top: 1px solid var(--massa); }
+.pt-meta { margin: 22px 0 0; padding: 16px 18px; background: var(--creme); font-size: 14.5px; line-height: 1.55; border-left: 3px solid var(--vermelho); }
+.pt-meta strong { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lacre); margin-bottom: 4px; }
+.pt-lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); counter-reset: p; }
+.pt-lista li { display: block; position: relative; padding: 14px 0 14px 54px; border-top: 1px solid var(--massa); counter-increment: p; color: var(--canela); line-height: 1.55; font-size: 15.5px; }
+.pt-lista li::before { position: absolute; left: 0; top: 13px; content: counter(p, decimal-leading-zero); font: 500 22px/1.2 var(--serif); color: var(--vermelho); }
+.pt-lista li strong { color: var(--cacau); }
+.pt-sub { font: 700 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--lacre); margin: 32px 0 10px; }
+.pt-voto { display: flex; height: 54px; margin-top: 8px; font-weight: 700; font-size: 14px; color: #fff; }
+.pt-voto span { display: flex; align-items: center; padding-inline: 16px; width: 0; overflow: hidden; white-space: nowrap; transition: width 1.4s var(--ease); }
+.pt-voto span:first-child { background: var(--vermelho); } .pt-voto span:last-child { background: var(--cacau); }
+.is-visivel .pt-voto span, .pt-voto.is-visivel span { width: 50%; }
+.pt-premios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-premios div { padding: 16px; font-size: 14.5px; line-height: 1.4; } .pt-premios div + div { border-left: 1px solid var(--massa); }
+.pt-premios b { display: block; font: 500 24px var(--serif); color: var(--vermelho); margin-bottom: 4px; }
+.pt-painel { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-painel li { display: grid; grid-template-columns: 1.3fr 1fr 28px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--massa); }
+.pt-painel small { display: block; color: var(--canela); font-size: 13px; }
+.pt-painel b { font: 500 24px var(--serif); text-align: right; }
+.pt-barra { height: 10px; background: var(--massa); } .pt-barra i { display: block; height: 100%; width: 0; background: var(--vermelho); transition: width 1.3s var(--ease); }
+.is-visivel .pt-barra i, .pt-painel.is-visivel .pt-barra i { width: var(--w); }
+.pt-form { display: grid; gap: 14px; margin-top: 18px; }
+.pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
+.pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
+.pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+.pt-ok { padding: 14px 16px; background: #E6F0EA; border-left: 3px solid var(--pinheiro); font-size: 14.5px; }
+.pt-galeria { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pt-galeria li { border: 1px solid var(--massa); background: var(--branco); display: flex; flex-direction: column; }
+.pt-galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--creme); }
+.pt-galeria .linha { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-size: 13px; }
+.pt-galeria button { border: 1px solid var(--cacau); background: none; padding: 6px 10px; font: 700 12px var(--sans); cursor: pointer; min-height: 34px; }
+.pt-galeria button:hover:not(:disabled) { background: var(--cacau); color: #fff; } .pt-galeria button:disabled { opacity: .5; cursor: default; }
+.pt-ganho { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-ganho div { padding: 18px; } .pt-ganho div + div { border-left: 1px solid var(--massa); }
+.pt-ganho h4 { font: 500 22px var(--serif); margin: 0 0 10px; }
+.pt-ganho ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--canela); line-height: 1.45; }
+.pt-rodape { padding: 24px 0 8px; font-size: 13.5px; color: var(--canela); max-width: 70ch; }
+@media (max-width: 860px) { .pt-sec { grid-template-columns: 1fr; } .pt-indice a { grid-template-columns: 34px 1fr 24px; } .pt-indice small { display: none; } .pt-ganho { grid-template-columns: 1fr; } .pt-ganho div + div { border-left: 0; border-top: 1px solid var(--massa); } .pt-painel li { grid-template-columns: 1fr 28px; } .pt-painel .pt-barra { grid-column: 1 / -1; grid-row: 2; } .pt-hero { padding-top: 112px; } }
+</style>
+
+<section class="wrap pt-hero" aria-labelledby="titulo-pagina">
+  <span class="sobretitulo">Participa</span>
+  <h1 id="titulo-pagina" class="t-h2">Neste Natal, a Vieira <span class="destaque">aproxima</span> quem participa</h1>
+  <p class="lead" style="max-width:40em">Seis ações que levam as vantagens reais da Bolacha Maria Vieira às pessoas, com uma lógica H2H: a marca fala com pessoas, mostra-se como é e convida cada um a fazer parte dela.</p>
+  <ol class="pt-indice revela"><li><a href="natal.html#advento"><b>1</b><span>Calendário do Advento Vieira</span><small>Phygital</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="#receita"><b>2</b><span>A receita de Natal da minha família</span><small>Cocriação · H2H · Parcerias</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="#maria"><b>3</b><span>Desenha a tua Maria</span><small>Phygital · Sensorial · Cocriação · Pertença</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="#ideias"><b>4</b><span>Maria Ideias</span><small>Cocriação · Pertença · Causa social</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="natal.html#solidario"><b>5</b><span>Natal Solidário</span><small>Causa social · H2H · Parcerias</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li><li><a href="#mimosa"><b>6</b><span>Lanche Português com a Mimosa</span><small>Parcerias · H2H</small><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li></ol>
+  <p class="nota" style="margin-top:16px">Plano de marketing do grupo para 2027. As metas são propostas do grupo, sem dados internos da empresa.</p>
+</section>
+
+<section class="wrap pt-sec" id="receita" aria-labelledby="receita-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Ação 2 · Cocriação</span>
+    <h2 id="receita-titulo" class="t-h2">A receita de Natal <span class="destaque">da minha família</span></h2>
+    <p class="lead" style="margin-top:14px">Partilha em vídeo a receita de Natal da tua família. O público e um júri escolhem a vencedora numa votação aberta e transparente.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>300 vídeos submetidos e 20.000 votos numa semana de dezembro de 2027. Parceiros: 2 microinfluenciadores de culinária.</p>
+  </div>
+  <div class="revela">
+    <p class="pt-sub" style="margin-top:0">Como funciona</p>
+    <ol class="pt-lista"><li><strong>Gravas.</strong> Um vídeo de 30 a 60 segundos com a receita tradicional de Natal da tua família.</li><li><strong>Publicamos.</strong> Os vídeos ficam numa galeria aberta (Reels e página da Vieira), com a contagem de votos visível para todos.</li><li><strong>Divulgamos.</strong> Os dois microinfluenciadores lançam o desafio e partilham as suas próprias receitas de família.</li><li><strong>Escolhemos.</strong> No fim da semana, a vencedora é anunciada.</li></ol>
+    <p class="pt-sub">Votação transparente</p>
+    <p style="color:var(--canela);font-size:15px;margin:0 0 10px">Um voto por pessoa por dia, com registo por email para evitar votos falsos. O resultado junta o público e o júri (um chef da Vieira e os dois microinfluenciadores): ganha a melhor receita, não quem tem mais seguidores.</p>
+    <div class="pt-voto" aria-label="50% voto do público, 50% júri"><span>50% Público</span><span>50% Júri</span></div>
+    <p class="pt-sub">Prémios</p>
+    <div class="pt-premios"><div><b>Cabaz</b>de produtos Vieira</div><div><b>Visita</b>à fábrica da Vieira</div><div><b>50 €</b>em produtos da marca</div></div>
+  </div>
+</section>
+
+<section class="wrap pt-sec" id="maria" aria-labelledby="maria-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Ação 3 · Phygital e sensorial</span>
+    <h2 id="maria-titulo" class="t-h2">Desenha <span class="destaque">a tua Maria</span></h2>
+    <p class="lead" style="margin-top:14px">Um quiosque em centros comerciais onde compras a Bolacha Maria e a personalizas à mão. As criações vão para uma galeria online e as mais votadas ganham uma viagem a um mercado da saudade.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>3 quiosques, 15.000 bolachas personalizadas e 3.000 fotos na galeria, entre maio e agosto de 2027. Locais a definir: centros comerciais no Porto, em Braga e em Lisboa.</p>
+    <p style="margin-top:20px"><a class="btn btn--secundario" href="personalizar.html">Experimenta a Maria online <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+  <div class="revela">
+    <p class="pt-sub" style="margin-top:0">Percurso</p>
+    <ol class="pt-lista"><li><strong>Online.</strong> Um vídeo curto mostra que se pode personalizar a Maria nos quiosques.</li><li><strong>No quiosque.</strong> Compras a Maria e desenhas ou escreves nela com canetas e coberturas comestíveis.</li><li><strong>Sentidos.</strong> O quiosque tem um cheiro ambiente a bolacha acabada de fazer.</li><li><strong>Comunidade.</strong> Um QR Code no quiosque leva a esta página, onde submetes a foto da tua criação.</li><li><strong>Galeria.</strong> Todas as fotos ficam visíveis e podem ser votadas, um voto por pessoa por dia.</li><li><strong>Prémio.</strong> As criações mais votadas ganham uma viagem a um mercado da saudade.</li></ol>
+    <p class="pt-sub">O prémio: viagem a um mercado da saudade</p>
+    <p style="color:var(--canela);font-size:15px;margin:0">Mercados da saudade são países com grandes comunidades portuguesas, como França, Suíça ou Luxemburgo. Os vencedores viajam com a Vieira e entregam Bolacha Maria a uma associação portuguesa local. A viagem deixa de ser só um prémio e passa a ter significado. O formato exato está por definir pelo grupo.</p>
+    <p class="pt-sub">Galeria (demonstração)</p>
+    <form class="pt-form" id="form-galeria" novalidate>
+      <label>A foto da tua Maria<input type="file" id="foto" accept="image/*"></label>
+      <button class="btn btn--primario" type="submit">Submeter na galeria</button>
+      <p class="pt-ok" id="gal-msg" hidden></p>
+    </form>
+    <ul class="pt-galeria" id="galeria"></ul>
+  </div>
+</section>
+
+<section class="wrap pt-sec" id="ideias" aria-labelledby="ideias-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Ação 4 · Pertença e causa social</span>
+    <h2 id="ideias-titulo" class="t-h2">Maria <span class="destaque">Ideias</span></h2>
+    <p class="lead" style="margin-top:14px">Um painel de consumidores, escolhidos por candidatura, cria com a Vieira uma nova Bolacha Maria em edição limitada, com o nome dos criadores na embalagem, à semelhança do que a LEGO faz com os seus fãs.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>500 candidaturas entre março e abril de 2027 e edição limitada nas lojas até outubro de 2027.</p>
+  </div>
+  <div class="revela">
+    <p class="pt-sub" style="margin-top:0">Como funciona</p>
+    <ol class="pt-lista"><li><strong>Candidaturas.</strong> Indicas com que frequência compras Bolacha Maria, o teu perfil e porque deves ser escolhido.</li><li><strong>Seleção por quotas.</strong> A Vieira escolhe 20 pessoas que representem os segmentos-alvo.</li><li><strong>Workshop de cocriação.</strong> Os 20 criam, na fábrica e com a equipa da Vieira, uma nova Maria: sabor, formato ou embalagem.</li><li><strong>Lançamento.</strong> A edição limitada chega às lojas com o nome, a foto ou a assinatura dos criadores na embalagem.</li><li><strong>Causa social.</strong> Os criadores escolhem uma causa que recebe parte das vendas.</li></ol>
+    <p class="pt-sub">Quem está no painel e porquê</p>
+    <ul class="pt-painel revela"><li><div><strong>Famílias com filhos</strong><small>Principais compradores de Bolacha Maria</small></div><div class="pt-barra"><i style="--w:100.0%"></i></div><b>5</b></li><li><div><strong>Preocupados com a saúde</strong><small>Conhecem as lacunas da gama (integral, sem glúten)</small></div><div class="pt-barra"><i style="--w:100.0%"></i></div><b>5</b></li><li><div><strong>Quem cozinha com Maria</strong><small>Usam a bolacha como ingrediente</small></div><div class="pt-barra"><i style="--w:80.0%"></i></div><b>4</b></li><li><div><strong>Seniores</strong><small>Consumidores habituais, com o chá ou o café</small></div><div class="pt-barra"><i style="--w:60.0%"></i></div><b>3</b></li><li><div><strong>Emigrantes</strong><small>Representam os mercados da saudade</small></div><div class="pt-barra"><i style="--w:60.0%"></i></div><b>3</b></li></ul>
+    <p style="color:var(--canela);font-size:14.5px;margin:12px 0 0">Os consumidores são escolhidos porque representam os segmentos-alvo. Assim, a nova Maria responde a necessidades reais e não apenas às de quem participa mais nas redes sociais.</p>
+    <p class="pt-sub">Candidata-te (demonstração)</p>
+    <form class="pt-form" id="form-ideias" novalidate>
+      <label>Nome<input type="text" id="id-nome" autocomplete="name"></label>
+      <label>Com que frequência compras Bolacha Maria?<select id="id-freq"><option value="">Escolhe</option><option>Todas as semanas</option><option>Todos os meses</option><option>Algumas vezes por ano</option></select></label>
+      <label>O teu perfil<select id="id-seg"><option value="">Escolhe</option><option>Família com filhos</option><option>Preocupado com a saúde</option><option>Quem cozinha com Maria</option><option>Sénior</option><option>Emigrante</option></select></label>
+      <label>Porque deves ser escolhido?<textarea id="id-porque"></textarea></label>
+      <button class="btn btn--primario" type="submit">Enviar candidatura</button>
+      <p class="pt-ok" id="id-msg" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="wrap pt-sec" id="mimosa" aria-labelledby="mimosa-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Ação 6 · Parcerias</span>
+    <h2 id="mimosa-titulo" class="t-h2">Lanche <span class="destaque">Português</span></h2>
+    <p class="lead" style="margin-top:14px">A Vieira e a Mimosa, duas marcas portuguesas, juntam-se à volta de um ritual de sempre: leite com Bolacha Maria.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>200 lojas com expositor conjunto e mais 8% de vendas da gama Maria nessas lojas, entre junho e setembro de 2027. Parceria a propor à Mimosa (grupo Lactogal).</p>
+  </div>
+  <div class="revela">
+    <ol class="pt-lista"><li><strong>Expositor conjunto.</strong> Leite Mimosa ao lado da Bolacha Maria Vieira nos supermercados.</li><li><strong>Desconto cruzado.</strong> Na compra de um produto, desconto no outro. É mais simples do que um pack físico, que exige acordo com cada retalhista e logística complexa.</li><li><strong>Dupla Sem Lactose.</strong> Maria Sem Lactose e leite sem lactose, para quem tem uma necessidade específica (disponibilidade da gama Mimosa a confirmar).</li><li><strong>Comunicação conjunta.</strong> A mensagem «Lanche Português» nas redes sociais das duas marcas.</li></ol>
+    <p class="pt-sub">Ganho para os dois lados</p>
+    <div class="pt-ganho">
+      <div><h4>Vieira</h4><ul><li>Chega a mais lares, porque o leite está em quase todos</li><li>Reforça o orgulho português do posicionamento</li><li>Partilha custos de comunicação</li></ul></div>
+      <div><h4>Mimosa</h4><ul><li>Associa-se à tradição e às memórias de infância</li><li>Ganha uma razão extra de compra no lanche</li><li>Partilha custos de comunicação</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-bottom:clamp(40px,6vw,80px)">
+  <p class="pt-rodape">Trabalho de faculdade, sem ligação oficial à Vieira de Castro. Estas ações são uma proposta do grupo para 2027. Os formulários e a galeria são demonstrações: nada é enviado nem guardado fora do teu telemóvel.</p>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <img src="img/logo.webp" alt="Vieira" width="333" height="298" loading="lazy">
+      <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
+    </div>
+    <div class="rodape__cols">
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="participa.html">Participa</a><a href="loja.html">Loja solidária</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
+    </div>
+  </div>
+  <div class="rodape__base">
+    <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
+    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+  </div>
+</footer>
+
+<script src="js/vieira.js?v=202612082115"></script>
+<script>
+{
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hoje = new Date().toISOString().slice(0, 10);
+  /* barras animadas quando entram no ecrã */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visivel'); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('.pt-voto, .pt-painel').forEach((b) => io.observe(b));
+
+  /* galeria de demonstração: votos 1 por dia por foto, guardados só neste telemóvel */
+  const gal = document.getElementById('galeria');
+  let votos = {};
+  try { votos = JSON.parse(localStorage.getItem('vieira-galeria-votos') || '{}'); } catch (e) {}
+  const itens = [{ id: 'ex', src: 'img/bolacha-personalizada.webp', nome: 'Exemplo' }];
+  const pinta = () => {
+    gal.innerHTML = itens.map((i) => {
+      const v = votos[i.id] || { n: 0, d: '' };
+      return `<li><img src="${esc(i.src)}" alt="Criação ${esc(i.nome)}" loading="lazy"><div class="linha"><span>${esc(i.nome)} · <b>${v.n}</b> voto${v.n === 1 ? '' : 's'}</span><button type="button" data-v="${i.id}" ${v.d === hoje ? 'disabled' : ''}>${v.d === hoje ? 'Votado' : 'Votar'}</button></div></li>`;
+    }).join('');
+  };
+  pinta();
+  gal.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return;
+    const id = b.dataset.v, v = votos[id] || { n: 0, d: '' };
+    votos[id] = { n: v.n + 1, d: hoje };
+    try { localStorage.setItem('vieira-galeria-votos', JSON.stringify(votos)); } catch (err) {}
+    pinta();
+  });
+  const fg = document.getElementById('form-galeria'), gm = document.getElementById('gal-msg');
+  fg.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = document.getElementById('foto').files[0];
+    gm.hidden = false;
+    if (!f) { gm.textContent = 'Escolhe primeiro a foto da tua criação.'; return; }
+    itens.push({ id: 'u' + Date.now(), src: URL.createObjectURL(f), nome: 'A tua Maria' });
+    pinta(); gm.textContent = 'Demonstração: a tua foto aparece na galeria só neste telemóvel. Nada foi enviado.'; fg.reset();
+  });
+
+  /* candidatura Maria Ideias (simulação) */
+  const fi = document.getElementById('form-ideias'), im = document.getElementById('id-msg');
+  fi.addEventListener('submit', (e) => {
+    e.preventDefault(); im.hidden = false;
+    const nome = document.getElementById('id-nome').value.trim(), f = document.getElementById('id-freq').value, s = document.getElementById('id-seg').value, p = document.getElementById('id-porque').value.trim();
+    if (!nome || !f || !s || !p) { im.textContent = 'Preenche todos os campos para a candidatura ficar completa.'; return; }
+    im.textContent = `Obrigada, ${nome}. Demonstração: a tua candidatura como ${s.toLowerCase()} não foi enviada, mas é assim que seria registada.`; fi.reset();
+  });
+}
+</script>
+</body>
+</html>
