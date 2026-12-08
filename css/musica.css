@@ -1,11 +1,11 @@
-.cm { background: var(--creme); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.cm { background: var(--creme); border-radius: 4px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
 .cm__topo { display: flex; gap: 14px; align-items: center; }
 .cm__nota { width: 44px; height: 44px; border-radius: 50%; background: var(--vermelho); color: #fff; display: grid; place-items: center; font-size: 22px; flex: none; animation: nota 2.4s ease-in-out infinite; }
 @keyframes nota { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -4px; rotate: 8deg; } }
 .cm__t { display: block; font: 500 20px/1.2 var(--serif); }
 .cm__frase { margin: 0; color: var(--canela); font-size: 15px; line-height: 1.5; }
 .cm__linha { display: flex; flex-wrap: wrap; gap: 8px; }
-.cm__chip { border: 1.5px solid var(--massa); background: var(--farinha); border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 40px; transition: background-color .2s, color .2s, border-color .2s; }
+.cm__chip { border: 1.5px solid var(--massa); background: var(--farinha); border-radius: 3px; padding: 9px 16px; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 40px; transition: background-color .2s, color .2s, border-color .2s; }
 .cm__chip[aria-pressed="true"] { background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
 .cm__chip--s { font-size: 13px; padding: 7px 14px; min-height: 36px; }
 .cm__cron { display: grid; grid-template-columns: 1fr auto; gap: 10px 14px; align-items: center; }
@@ -14,9 +14,9 @@
 .cm__tempo { font: 500 34px/1 var(--serif); font-variant-numeric: tabular-nums; }
 .cm__go { justify-self: end; }
 .cm__fim { margin: 0; font-weight: 700; color: var(--lacre); }
-.cm__player { width: 100%; border: 0; border-radius: 14px; background: transparent; }
-.cm__vazio { margin: 0; padding: 16px; border-radius: 16px; background: var(--farinha); color: var(--canela); font-size: 14px; }
+.cm__player { width: 100%; border: 0; border-radius: 4px; background: transparent; }
+.cm__vazio { margin: 0; padding: 16px; border-radius: 4px; background: var(--farinha); color: var(--canela); font-size: 14px; }
 .cm__aviso { margin: 0; }
 .cm-natal { max-width: 640px; margin-inline: auto; }
 .cm-natal .cm { background: var(--farinha); }
-@media (max-width: 560px) { .cm { padding: 16px; border-radius: 22px; } .cm__tempo { font-size: 28px; } .cm__go { width: auto; } }
+@media (max-width: 560px) { .cm { padding: 16px; border-radius: 4px; } .cm__tempo { font-size: 28px; } .cm__go { width: auto; } }

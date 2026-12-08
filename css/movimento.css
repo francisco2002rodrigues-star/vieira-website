@@ -61,3 +61,34 @@
   [data-px] { translate: none; }
   .progresso { display: none; }
 }
+
+/* ===== Mais animações, sempre em linhas retas ===== */
+/* Linha fina por cima de cada cabeçalho de secção, a desenhar-se */
+.js-mov .cabeca-seccao::before { content: ""; display: block; height: 1px; background: currentColor; opacity: .28; margin-bottom: 22px;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s var(--ease); }
+.js-mov .cabeca-seccao--centro::before { transform-origin: 50% 50%; }
+.js-mov .cabeca-seccao.is-visivel::before { transform: none; }
+
+/* Imagens reveladas em cortina */
+.js-mov .corte { clip-path: inset(0 0 100% 0); scale: 1.08; transition: clip-path 1.2s var(--ease), scale 1.6s var(--ease); }
+.js-mov .corte.is-visivel { clip-path: inset(0); scale: 1; }
+
+/* Faixa em movimento */
+.ticker { overflow: hidden; background: var(--cacau); color: var(--creme); border-block: 1px solid #5A483D; margin-block: clamp(40px, 6vw, 90px) 0; }
+.ticker__faixa { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+.ticker__faixa span { padding: 18px 28px; font: 700 13px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap; }
+.ticker__faixa span:nth-child(even) { color: var(--espiga); }
+@keyframes ticker { to { translate: -50% 0; } }
+.ticker:hover .ticker__faixa { animation-play-state: paused; }
+
+/* Números a contar */
+.conta { font-variant-numeric: tabular-nums; }
+
+/* Ligações com sublinhado a crescer */
+.ligacao, .rodape a { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0% 1px; transition: background-size .35s var(--ease); }
+.ligacao:hover, .rodape a:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-mov .corte { clip-path: none !important; scale: none !important; }
+  .ticker__faixa { animation: none; }
+}

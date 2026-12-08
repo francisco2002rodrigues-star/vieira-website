@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082025">
+<link rel="stylesheet" href="css/vieira.css?v=202612082046">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -53,7 +53,7 @@
 <main id="conteudo">
 
 <style>
-.lj-hero { background: var(--vermelho); color: var(--branco); border-radius: 36px; margin: 110px 20px 0; padding: clamp(36px,5vw,72px) clamp(24px,5vw,72px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; overflow: hidden; position: relative; min-height: 380px; }
+.lj-hero { background: var(--vermelho); color: var(--branco); border-radius: 4px; margin: 110px 20px 0; padding: clamp(36px,5vw,72px) clamp(24px,5vw,72px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; overflow: hidden; position: relative; min-height: 380px; }
 .lj-hero .sobretitulo { color: #FFD8A8; }
 .lj-hero h1 { font-size: clamp(44px,6vw,84px); line-height: 1; margin: 0 0 18px; }
 .lj-hero p { color: #FFE3E1; font-size: 18px; max-width: 30em; margin: 0 0 24px; }
@@ -68,14 +68,14 @@
 .lj-preco { font: 500 21px var(--serif); font-variant-numeric: tabular-nums; }
 .lj-mais { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--vermelho); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; flex: none; transition: background-color .2s, transform .2s; }
 .lj-mais:hover { background: var(--lacre); } .lj-mais:active { transform: scale(.92); }
-.lj-qt { display: inline-flex; align-items: center; border: 1.5px solid var(--cacau); border-radius: 999px; height: 44px; }
+.lj-qt { display: inline-flex; align-items: center; border: 1.5px solid var(--cacau); border-radius: 3px; height: 44px; }
 .lj-qt button { width: 38px; height: 100%; border: 0; background: none; font-size: 20px; cursor: pointer; color: var(--cacau); }
 .lj-qt output { min-width: 22px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
-.lj-barra { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 90; display: none; align-items: center; justify-content: space-between; gap: 12px; background: var(--cacau); color: #fff; border-radius: 999px; padding: 8px 8px 8px 22px; box-shadow: 0 14px 34px rgba(46,33,27,.3); max-width: 520px; margin-inline: auto; }
+.lj-barra { position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 90; display: none; align-items: center; justify-content: space-between; gap: 12px; background: var(--cacau); color: #fff; border-radius: 3px; padding: 8px 8px 8px 22px; box-shadow: 0 14px 34px rgba(46,33,27,.3); max-width: 520px; margin-inline: auto; }
 .lj-barra.is-ativa { display: flex; }
 .lj-barra span { font-size: 15px; font-variant-numeric: tabular-nums; } .lj-barra b { font-weight: 700; }
 /* talão */
-.lj-janela { width: min(480px, 100%); border: 0; border-radius: 6px; padding: 0; background: #FFFDF7; color: var(--cacau); max-height: 92vh; box-shadow: 0 30px 80px rgba(46,33,27,.35); }
+.lj-janela { width: min(480px, 100%); border: 0; border-radius: 2px; padding: 0; background: #FFFDF7; color: var(--cacau); max-height: 92vh; box-shadow: 0 30px 80px rgba(46,33,27,.35); }
 .lj-janela::backdrop { background: rgba(46,33,27,.5); }
 .lj-corpo { padding: 30px 30px 34px; overflow-y: auto; max-height: 92vh; position: relative; }
 .lj-fechar { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: none; cursor: pointer; color: var(--canela); display: grid; place-items: center; border-radius: 50%; }
@@ -113,17 +113,17 @@
 .lj-sim { font-size: 12.5px; color: var(--canela); margin: 14px 0 18px; }
 .lj-fim { text-align: center; padding: 18px 0 6px; }
 .lj-fim .script { font-size: 40px; color: var(--vermelho); display: block; margin-bottom: 4px; }
-.lj-carimbo { display: inline-block; margin-top: 18px; border: 3px solid var(--vermelho); color: var(--vermelho); border-radius: 8px; padding: 6px 16px; font: 800 18px var(--sans); letter-spacing: .22em; rotate: -7deg; animation: carimba .45s cubic-bezier(.3,1.5,.5,1) .25s both; }
+.lj-carimbo { display: inline-block; margin-top: 18px; border: 3px solid var(--vermelho); color: var(--vermelho); border-radius: 2px; padding: 6px 16px; font: 800 18px var(--sans); letter-spacing: .22em; rotate: -7deg; animation: carimba .45s cubic-bezier(.3,1.5,.5,1) .25s both; }
 @keyframes carimba { from { scale: 1.7; opacity: 0; } to { scale: 1; opacity: .9; } }
 @media (max-width: 560px) {
   .lj-barra { bottom: 98px; }
-  .lj-hero { margin: 100px 12px 0; border-radius: 26px; grid-template-columns: 1fr; padding-bottom: 0; min-height: 0; }
+  .lj-hero { margin: 100px 12px 0; border-radius: 4px; grid-template-columns: 1fr; padding-bottom: 0; min-height: 0; }
   .lj-colagem { min-height: 200px; margin: 0 -16px; }
   .lj-grelha { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 56px 12px; padding-top: 48px; }
-  .lj-cartao { padding: 0 14px 16px; border-radius: 22px; }
+  .lj-cartao { padding: 0 14px 16px; border-radius: 4px; }
   .lj-cartao .cartao-produto__img { height: 110px; margin-top: -30px; }
   .lj-cartao h3 { font-size: 16px; } .lj-preco { font-size: 17px; }
-  .lj-janela { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .lj-janela { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 4px 4px 0 0; }
   .lj-corpo { padding: 26px 18px 30px; }
 }
 </style>
@@ -394,7 +394,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082025"></script>
+<script src="js/vieira.js?v=202612082046"></script>
 <script>
 {
   const ITENS = {"bolachas-maria-200g-1": {"id": "bolachas-maria-200g-1", "cat": "bolachas", "nome": "Maria", "peso": "200g", "cent": 99}, "bolachas-maria-sem-acucar-300g-1": {"id": "bolachas-maria-sem-acucar-300g-1", "cat": "bolachas", "nome": "Maria Sem Açúcar", "peso": "150g", "cent": 189}, "bolacha-agua-e-sal-125g": {"id": "bolacha-agua-e-sal-125g", "cat": "bolachas", "nome": "Água e Sal", "peso": "125g", "cent": 99}, "bolachas-agua-e-sal-integral": {"id": "bolachas-agua-e-sal-integral", "cat": "bolachas", "nome": "Água e Sal Integral", "peso": "102g", "cent": 179}, "bolachas-torrada-200g": {"id": "bolachas-torrada-200g", "cat": "bolachas", "nome": "Torrada", "peso": "200g", "cent": 104}, "bolachas-cream-cracker-200g": {"id": "bolachas-cream-cracker-200g", "cat": "bolachas", "nome": "Cream Cracker", "peso": "200g", "cent": 137}, "bolachas-cream-cracker-sesamo-preto-225g": {"id": "bolachas-cream-cracker-sesamo-preto-225g", "cat": "bolachas", "nome": "Cream Cracker Sésamo Preto", "peso": "225g", "cent": 168}, "bolachas-digestive-thins-tradicional-174g": {"id": "bolachas-digestive-thins-tradicional-174g", "cat": "bolachas", "nome": "Digestive Thins Tradicional", "peso": "174g", "cent": 259}, "bolachas-digestive-aveia-pepitas-de-chocolate-270g": {"id": "bolachas-digestive-aveia-pepitas-de-chocolate-270g", "cat": "bolachas", "nome": "Digestive Aveia Pepitas de Chocolate", "peso": "270g", "cent": 339}, "bolachas-circus-mel-300g": {"id": "bolachas-circus-mel-300g", "cat": "bolachas", "nome": "Circus Mel", "peso": "300g", "cent": 318}, "bolachas-sortido-princesa-crocante-de-framboesa-200g": {"id": "bolachas-sortido-princesa-crocante-de-framboesa-200g", "cat": "bolachas", "nome": "Sortido Princesa Crocante de Framboesa", "peso": "200g", "cent": 369}, "bolachas-goodies-chocolate-leite-150g": {"id": "bolachas-goodies-chocolate-leite-150g", "cat": "bolachas", "nome": "Goodies Chocolate Leite", "peso": "150g", "cent": 249}, "wafers-chocolate-125g": {"id": "wafers-chocolate-125g", "cat": "bolachas", "nome": "Wafers Chocolate", "peso": "125g", "cent": 187}, "bolachas-milenium-nata-163g": {"id": "bolachas-milenium-nata-163g", "cat": "bolachas", "nome": "Milenium Nata", "peso": "163g", "cent": 157}, "bolachas-principe-chocolate-145g": {"id": "bolachas-principe-chocolate-145g", "cat": "bolachas", "nome": "Príncipe Chocolate", "peso": "145g", "cent": 176}, "amendoas-claudias-180g": {"id": "amendoas-claudias-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias", "peso": "180g", "cent": 467}, "amendoas-napolitanas-180g": {"id": "amendoas-napolitanas-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Napolitanas", "peso": "180g", "cent": 429}, "tubo-amendoas-claudias": {"id": "tubo-amendoas-claudias", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias Tubo", "peso": "180g", "cent": 761}, "amendoa-premium-chocolate-gold-160g": {"id": "amendoa-premium-chocolate-gold-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Gold", "peso": "160g", "cent": 772}, "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g": {"id": "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio", "peso": "160g", "cent": 772}, "amendoa-premium-chocolate-ruby-com-ginja-160g": {"id": "amendoa-premium-chocolate-ruby-com-ginja-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Ruby com Ginja", "peso": "160g", "cent": 772}, "rebucados-flocos-de-neve-250g": {"id": "rebucados-flocos-de-neve-250g", "cat": "rebucados", "nome": "Flocos De Neve", "peso": "250g", "cent": 245}, "rebucados-mentolis-250g": {"id": "rebucados-mentolis-250g", "cat": "rebucados", "nome": "Mentolis", "peso": "250g", "cent": 245}, "picks-classic-180g": {"id": "picks-classic-180g", "cat": "snacks", "nome": "Picks Classic", "peso": "180g", "cent": 299}, "picks-country-150g": {"id": "picks-country-150g", "cat": "snacks", "nome": "Picks Country", "peso": "150g", "cent": 299}, "picks-hot-spicy-150g": {"id": "picks-hot-spicy-150g", "cat": "snacks", "nome": "Picks Hot & Spicy", "peso": "150g", "cent": 299}, "box-magia": {"id": "box-magia", "cat": "box-natal", "nome": "Box Natal Magia", "peso": "", "cent": 830}, "box-familia": {"id": "box-familia", "cat": "box-natal", "nome": "Box Natal Família", "peso": "", "cent": 890}, "box-amizade": {"id": "box-amizade", "cat": "box-natal", "nome": "Box Natal Amizade", "peso": "", "cent": 1430}, "box-sabor": {"id": "box-sabor", "cat": "box-natal", "nome": "Box Natal Sabor", "peso": "", "cent": 1430}};

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082025">
+<link rel="stylesheet" href="css/vieira.css?v=202612082046">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -56,15 +56,15 @@
 .cria-hero { text-align: center; }
 .cria { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
 @media (max-width: 900px) { .cria { grid-template-columns: minmax(0, 1fr); } }
-.palco-bolacha { position: sticky; top: 110px; background: var(--vermelho); border-radius: 40px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--branco); }
+.palco-bolacha { position: sticky; top: 110px; background: var(--vermelho); border-radius: 4px; padding: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: center; gap: 18px; color: var(--branco); }
 @media (max-width: 900px) {
   .cria { display: flex; flex-direction: column; gap: 16px; }
-  .palco-bolacha { position: sticky; top: 66px; z-index: 5; padding: 12px; gap: 4px; border-radius: 26px; box-shadow: 0 16px 30px rgba(46, 33, 27, .18); }
+  .palco-bolacha { position: sticky; top: 66px; z-index: 5; padding: 12px; gap: 4px; border-radius: 4px; box-shadow: 0 16px 30px rgba(46, 33, 27, .18); }
   .bolacha { width: min(280px, 72vw); }
   .palco-bolacha__dica { font-size: 12px; }
   .passo > summary { padding: 16px 18px; font-size: 20px; }
   .passo__corpo { padding: 0 18px 20px; }
-  .final__cena { padding: 18px; border-radius: 28px; }
+  .final__cena { padding: 18px; border-radius: 4px; }
 }
 @media (max-width: 560px) { .cria-hero .lead { font-size: 15.5px; } }
 .bolacha { position: relative; width: min(500px, 100%); aspect-ratio: 1; filter: drop-shadow(0 26px 30px rgba(80, 0, 8, .35)); }
@@ -75,7 +75,7 @@
 #tela-desenho.is-borracha { cursor: cell; }
 .palco-bolacha__dica { font-size: 14px; color: #FFE3E0; text-align: center; }
 .passos-cria { display: flex; flex-direction: column; gap: 14px; }
-.passo { background: var(--branco); border-radius: 28px; box-shadow: 0 1px 0 var(--massa); overflow: hidden; }
+.passo { background: var(--branco); border-radius: 4px; box-shadow: 0 1px 0 var(--massa); overflow: hidden; }
 .passo > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 20px 24px; font: 500 22px/1.2 var(--serif); }
 .passo > summary::-webkit-details-marker { display: none; }
 .passo__n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--creme); display: grid; place-items: center; font: 700 15px/1 var(--sans); color: var(--lacre); }
@@ -84,7 +84,7 @@
 .grupo { display: flex; flex-direction: column; gap: 10px; }
 .grupo > span { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--canela); }
 .ferramentas { display: flex; flex-wrap: wrap; gap: 8px; }
-.ferr { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--massa); background: var(--farinha); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px/1 var(--sans); color: var(--cacau); cursor: pointer; }
+.ferr { min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 4px; border: 1.5px solid var(--massa); background: var(--farinha); display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px/1 var(--sans); color: var(--cacau); cursor: pointer; }
 .ferr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ferr:hover { border-color: var(--cacau); }
 .ferr[aria-pressed="true"] { background: var(--cacau); border-color: var(--cacau); color: var(--farinha); }
@@ -96,23 +96,23 @@
 .tamanho input { flex: 1; accent-color: var(--vermelho); height: 32px; }
 .tamanho output { min-width: 44px; font-weight: 700; font-size: 14px; }
 .carimbos { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
-.carimbo { aspect-ratio: 1; border-radius: 16px; border: 1.5px solid var(--massa); background: var(--farinha); cursor: pointer; display: grid; place-items: center; }
+.carimbo { aspect-ratio: 1; border-radius: 4px; border: 1.5px solid var(--massa); background: var(--farinha); cursor: pointer; display: grid; place-items: center; }
 .carimbo:hover { border-color: var(--vermelho); }
 .carimbo svg { width: 34px; height: 34px; }
-.campo-cria input, .campo-cria textarea { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 16px; border: 1.5px solid var(--massa); background: var(--farinha); font: 500 16px/1.4 var(--sans); color: var(--cacau); }
+.campo-cria input, .campo-cria textarea { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 4px; border: 1.5px solid var(--massa); background: var(--farinha); font: 500 16px/1.4 var(--sans); color: var(--cacau); }
 .campo-cria textarea { min-height: 120px; resize: vertical; }
 .campo-cria input:focus, .campo-cria textarea:focus { outline: none; border-color: var(--cacau); background: var(--branco); }
 .contador { font-size: 13px; color: var(--canela); text-align: right; }
 .embalagens { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
-.emb { position: relative; border-radius: 20px; border: 1.5px solid var(--massa); background: var(--farinha); padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; }
+.emb { position: relative; border-radius: 4px; border: 1.5px solid var(--massa); background: var(--farinha); padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; }
 .emb strong { font: 500 19px/1.2 var(--serif); }
 .emb span { font-size: 13px; color: var(--canela); }
 .emb svg { width: 54px; height: 44px; margin-bottom: 4px; }
 .emb[aria-pressed="true"] { border-color: var(--vermelho); box-shadow: 0 0 0 2px var(--vermelho); background: var(--branco); }
 .final { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: center; }
-.final__cena { position: relative; background: var(--creme); border-radius: 40px; padding: 32px; display: grid; place-items: center; }
+.final__cena { position: relative; background: var(--creme); border-radius: 4px; padding: 32px; display: grid; place-items: center; }
 .final__cena img { width: min(440px, 100%); filter: drop-shadow(0 24px 26px rgba(46, 33, 27, .28)); }
-.postal { background: var(--branco); border-radius: 18px; padding: 22px 24px; box-shadow: 0 14px 30px rgba(46, 33, 27, .1); rotate: -1.5deg; position: relative; }
+.postal { background: var(--branco); border-radius: 4px; padding: 22px 24px; box-shadow: 0 14px 30px rgba(46, 33, 27, .1); rotate: -1.5deg; position: relative; }
 .postal::before { content: ""; position: absolute; top: -10px; left: 50%; width: 70px; height: 20px; translate: -50% 0; background: rgba(225, 29, 36, .85); border-radius: 4px; rotate: 3deg; }
 .postal p { font: italic 400 20px/1.5 var(--serif); white-space: pre-line; }
 .postal small { display: block; margin-top: 10px; font-size: 13px; color: var(--canela); }
@@ -120,7 +120,7 @@
 .resumo li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--massa); }
 .resumo li span { color: var(--canela); }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
-.aviso-cria { padding: 14px 18px; border-radius: 16px; background: var(--creme); font-size: 14px; }
+.aviso-cria { padding: 14px 18px; border-radius: 4px; background: var(--creme); font-size: 14px; }
 </style>
 
 <section class="palco bloco-creme pagina-hero cria-hero" aria-labelledby="titulo-pagina" style="grid-template-columns:1fr;justify-items:center">
@@ -250,7 +250,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082025"></script>
-<script src="js/bolacha.js?v=202612082025"></script>
+<script src="js/vieira.js?v=202612082046"></script>
+<script src="js/bolacha.js?v=202612082046"></script>
 </body>
 </html>

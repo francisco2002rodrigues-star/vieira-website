@@ -86,6 +86,29 @@
     addEventListener('resize', pede);
     frame();
 
+    /* 6. Imagens em cortina, números a contar e faixa */
+    const obsC = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) {
+        e.target.classList.add('is-visivel'); obsC.unobserve(e.target);
+        (e.target._cortes || []).forEach((i) => i.classList.add('is-visivel'));
+        if (e.target.dataset.conta) {
+          const alvo = Number(e.target.dataset.conta), ini = performance.now();
+          const f = (t) => { const k = Math.min(1, (t - ini) / 1400); e.target.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+          requestAnimationFrame(f);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+    document.querySelectorAll('.marco img, .arquivo img, .receita__foto img, .edicao img, .advento__palco img, .advento__fisico img').forEach((el) => { el.classList.add('corte'); const alvo = el.parentElement; (alvo._cortes = alvo._cortes || []).push(el); obsC.observe(alvo); });
+    document.querySelectorAll('[data-conta]').forEach((el) => { el.textContent = '0'; obsC.observe(el); });
+    const banda = document.querySelector('.contacto-banda');
+    if (banda && !document.querySelector('.ticker')) {
+      const t = document.createElement('div'); t.className = 'ticker'; t.setAttribute('aria-hidden', 'true');
+      const frase = ['Neste Natal, a Vieira aproxima', '24 dias', '24 mini bolachas', '24 surpresas'];
+      const bloco = frase.map((x) => `<span>${x}</span>`).join('');
+      t.innerHTML = `<div class="ticker__faixa">${bloco.repeat(4)}</div>`;
+      banda.parentNode.insertBefore(t, banda);
+    }
+
     /* 7. Transição suave entre páginas */
     document.addEventListener('click', (e) => {
       const a = e.target.closest && e.target.closest('a[href]');

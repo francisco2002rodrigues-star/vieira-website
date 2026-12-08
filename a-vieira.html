@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082025">
+<link rel="stylesheet" href="css/vieira.css?v=202612082046">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -60,7 +60,7 @@
 .colagem .arquivo img { aspect-ratio: 1; }
 .colagem__cartaz {
   position: absolute; width: min(270px, 50%); right: 2%; bottom: -24px; rotate: 5deg;
-  border-radius: 18px; box-shadow: 0 30px 50px rgba(46, 33, 27, .22);
+  border-radius: 4px; box-shadow: 0 30px 50px rgba(46, 33, 27, .22);
 }
 .colagem__selo {
   position: absolute; left: 50%; bottom: 8px; translate: -60% 0; width: 132px; height: 132px; border-radius: 50%;
@@ -92,7 +92,7 @@
 <!-- ============ O INÍCIO ============ -->
 <style>
 .inicio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(48px, 7vw, 96px); align-items: center; }
-.inicio img { width: 100%; border-radius: 32px; aspect-ratio: 3 / 2; object-fit: cover; }
+.inicio img { width: 100%; border-radius: 4px; aspect-ratio: 3 / 2; object-fit: cover; }
 .inicio__texto { display: flex; flex-direction: column; gap: 20px; }
 .inicio__texto p { color: var(--canela); font-size: 17px; line-height: 1.75; max-width: 36em; }
 .inicio__texto p strong { color: var(--cacau); font-weight: 700; }
@@ -120,7 +120,7 @@
 .marco { position: relative; display: flex; flex-direction: column; gap: 14px; padding-top: 28px; border-top: 1px solid #5A483D; }
 .marco::before { content: ""; position: absolute; top: -7px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--espiga); }
 .marco__ano { font: 500 clamp(34px, 3.4vw, 44px)/1 var(--serif); color: var(--espiga); }
-.marco img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; filter: sepia(.15); }
+.marco img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; filter: sepia(.15); }
 .marco h3 { font-size: 22px; line-height: 1.25; color: var(--branco); }
 .marco p { font-size: 15px; line-height: 1.6; color: #D9CBB8; }
 </style>
@@ -195,13 +195,13 @@
 .compromisso img { width: 130px; height: 112px; object-fit: contain; margin-bottom: 6px; }
 .compromisso h3 { font-size: 23px; line-height: 1.25; }
 .compromisso p { color: var(--canela); font-size: 15px; line-height: 1.65; }
-.futuro { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); border-radius: 32px; overflow: hidden; background: var(--pinheiro); color: var(--branco); }
+.futuro { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); border-radius: 4px; overflow: hidden; background: var(--pinheiro); color: var(--branco); }
 .futuro img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; }
 .futuro__texto { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 .futuro__texto h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
 .futuro__texto p { color: #E3EDE6; font-size: 16px; line-height: 1.7; }
 .futuro__lista { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 4px 0 0; }
-.futuro__lista li { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 600; }
+.futuro__lista li { padding: 8px 16px; border-radius: 3px; background: rgba(255, 255, 255, .12); font-size: 14px; font-weight: 600; }
 </style>
 <section class="seccao wrap" id="sustentabilidade" aria-labelledby="sust-titulo">
   <div class="cabeca-seccao revela">
@@ -230,20 +230,20 @@
 <!-- ============ GALERIA DE MEMÓRIAS ============ -->
 <style>
 .galeria { columns: 3 280px; column-gap: 20px; }
-@media (max-width: 560px) { .galeria { columns: 2; column-gap: 10px; } .memoria { margin-bottom: 10px; } .memoria button { padding: 8px 8px 10px; border-radius: 18px; } .memoria figcaption { font-size: 12.5px; padding: 8px 2px 0; } .colagem { min-height: 360px; } .tempo .pista { grid-auto-columns: 78%; } }
+@media (max-width: 560px) { .galeria { columns: 2; column-gap: 10px; } .memoria { margin-bottom: 10px; } .memoria button { padding: 8px 8px 10px; border-radius: 4px; } .memoria figcaption { font-size: 12.5px; padding: 8px 2px 0; } .colagem { min-height: 360px; } .tempo .pista { grid-auto-columns: 78%; } }
 .memoria { break-inside: avoid; margin: 0 0 20px; }
 .memoria button {
-  display: block; width: 100%; padding: 12px 12px 14px; border: 0; border-radius: 24px; background: var(--creme); cursor: zoom-in; text-align: left;
+  display: block; width: 100%; padding: 12px 12px 14px; border: 0; border-radius: 4px; background: var(--creme); cursor: zoom-in; text-align: left;
   transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
 .memoria button:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 0 20px 40px rgba(46, 33, 27, .1); }
-.memoria img { width: 100%; border-radius: 14px; }
+.memoria img { width: 100%; border-radius: 4px; }
 .memoria figcaption { padding: 12px 6px 0; font-size: 14px; line-height: 1.55; color: var(--canela); }
 .memoria figcaption strong { display: block; font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--lacre); margin-bottom: 4px; }
 .visor { border: 0; padding: 0; background: transparent; max-width: min(960px, 94vw); width: 100%; color: var(--creme); }
 .visor::backdrop { background: rgba(30, 21, 17, .88); backdrop-filter: blur(4px); }
 .visor__corpo { display: flex; flex-direction: column; gap: 16px; align-items: center; }
-.visor img { max-height: 72vh; width: auto; max-width: 100%; border-radius: 18px; }
+.visor img { max-height: 72vh; width: auto; max-width: 100%; border-radius: 4px; }
 .visor p { text-align: center; max-width: 40em; font-size: 16px; line-height: 1.6; }
 .visor__barra { display: flex; gap: 12px; align-items: center; }
 .visor .seta { border-color: var(--creme); color: var(--creme); }
@@ -310,7 +310,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082025"></script>
+<script src="js/vieira.js?v=202612082046"></script>
 <script>
 {
   const memorias = [
