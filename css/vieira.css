@@ -483,3 +483,4 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
 .cabecalho.is-sobre-vermelho::after { display: none; }
 .cabecalho.is-sobre-vermelho { padding-bottom: 22px; }
 @media (max-width: 1080px) { .cabecalho { padding-bottom: calc(7px + 14px); } .cabecalho::after { height: 14px; background-size: 14px 14px; } }
+.cabecalho__acoes { min-width: 56px; justify-content: flex-end; }
