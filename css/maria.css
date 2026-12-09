@@ -99,3 +99,6 @@
 @keyframes maria-brilho { 0%, 100% { opacity: 0; scale: .4; } 40% { opacity: 1; scale: 1.1; } 60% { opacity: 0; scale: .6; } }
 .maria.is-aberta .maria-botao, .maria.is-aberta .maria-botao * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .maria-botao, .maria-botao *, .maria-botao::before, .maria-botao::after { animation: none !important; } }
+@media (max-width: 640px) {
+  .maria-botao { width: 58px; height: 58px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 3px; }
+}

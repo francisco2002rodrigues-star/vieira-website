@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612090937">
+<link rel="stylesheet" href="css/vieira.css?v=202612091041">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -51,7 +51,7 @@
 <main id="conteudo">
 
 <style>
-.pt-hero { padding: 140px 0 clamp(32px, 5vw, 64px); }
+.pt-hero { padding-top: 140px; padding-bottom: clamp(32px, 5vw, 64px); }
 .pt-hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: 1; margin: 6px 0 18px; max-width: 12em; }
 .pt-indice { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--massa); }
 .pt-indice a { display: grid; grid-template-columns: 44px 1.2fr 1fr 28px; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--massa); transition: padding .35s var(--ease), background-color .35s; }
@@ -85,6 +85,8 @@
 .pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
 .pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
 .pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input[type=file] { padding: 10px; font-size: 14px; }
+.pt-form input[type=file]::file-selector-button { border: 0; background: var(--cacau); color: #fff; font: 700 13px var(--sans); padding: 10px 14px; margin-right: 12px; cursor: pointer; border-radius: 999px; }
 .pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
 .pt-ok { padding: 14px 16px; background: #E6F0EA; border-left: 3px solid var(--pinheiro); font-size: 14.5px; }
 .pt-galeria { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -98,7 +100,7 @@
 .pt-ganho h4 { font: 500 22px var(--serif); margin: 0 0 10px; }
 .pt-ganho ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--canela); line-height: 1.45; }
 .pt-rodape { padding: 24px 0 8px; font-size: 13.5px; color: var(--canela); max-width: 70ch; }
-@media (max-width: 860px) { .pt-sec { grid-template-columns: 1fr; } .pt-indice a { grid-template-columns: 34px 1fr 24px; } .pt-indice small { display: none; } .pt-ganho { grid-template-columns: 1fr; } .pt-ganho div + div { border-left: 0; border-top: 1px solid var(--massa); } .pt-painel li { grid-template-columns: 1fr 28px; } .pt-painel .pt-barra { grid-column: 1 / -1; grid-row: 2; } .pt-hero { padding-top: 112px; } }
+@media (max-width: 860px) { .pt-sec { grid-template-columns: 1fr; } .pt-indice a { grid-template-columns: 34px 1fr 24px; } .pt-indice small { display: none; } .pt-ganho { grid-template-columns: 1fr; } .pt-ganho div + div { border-left: 0; border-top: 1px solid var(--massa); } .pt-painel li { grid-template-columns: 1fr 28px; } .pt-painel .pt-barra { grid-column: 1 / -1; grid-row: 2; } .pt-hero { padding-top: 104px; } }
 </style>
 
 <section class="wrap pt-hero" aria-labelledby="titulo-pagina">
@@ -216,7 +218,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612090937"></script>
+<script src="js/vieira.js?v=202612091041"></script>
 <script>
 {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
