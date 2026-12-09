@@ -10,7 +10,7 @@
     el.innerHTML = url ? `
       <div class="cm">
         <div class="cm__topo"><span class="cm__t">Para ouvir enquanto cozinhas</span><span class="cm__nota" aria-hidden="true">♪</span></div>
-        <iframe class="cm__player" src="${url}" height="152" allow="autoplay; clipboard-write; encrypted-media" loading="lazy" title="Playlist de Natal Vieira no Spotify"></iframe>
+        <iframe class="cm__player" src="${url}" height="152" allow="autoplay; clipboard-write; encrypted-media" title="Playlist de Natal Vieira no Spotify"></iframe>
       </div>` : '';
   };
   const alvo = document.getElementById('janela-musica');

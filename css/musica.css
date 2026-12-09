@@ -3,5 +3,5 @@
 .cm__t { font: 500 13px/1.2 var(--sans, Manrope, sans-serif); letter-spacing: .14em; text-transform: uppercase; }
 .cm__nota { font-size: 18px; color: var(--vermelho); animation: nota 2.4s ease-in-out infinite; }
 @keyframes nota { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -3px; rotate: 8deg; } }
-.cm__player { display: block; width: 100%; border: 0; border-radius: 12px; background: transparent; }
+.cm__player { display: block; width: 100%; border: 0; border-radius: 12px; background: #6E1E0E; }
 @media (prefers-reduced-motion: reduce) { .cm__nota { animation: none; } }

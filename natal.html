@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091424">
+<link rel="stylesheet" href="css/vieira.css?v=202612091518">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -101,10 +101,10 @@
 .ouvir { border-top: 1.5px solid var(--cacau); border-bottom: 1.5px solid var(--cacau); padding-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 48px); }
 .ouvir__t { font: 400 clamp(44px, 8vw, 104px)/.95 var(--sans, Manrope, sans-serif); letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
 .ouvir__p { font-size: 17px; line-height: 1.6; color: var(--canela); max-width: 40em; margin: 20px 0 clamp(28px, 4vw, 44px); }
-.ouvir__leitor iframe { display: block; border: 0; border-radius: 14px; }
-.ouvir__nota { font-size: 13px; color: var(--canela); margin: 18px 0 0; }
+.ouvir__leitor iframe { display: block; border: 0; border-radius: 14px; background: #6E1E0E; }
+.ouvir__pe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.ouvir__nota { font-size: 13px; color: var(--canela); margin: 0; }
 .ouvir__nota a { color: inherit; }
-@media (max-width: 560px) { .ouvir__leitor iframe { height: 380px; } }
 .janelas li { display: block; min-width: 0; }
 .jan { display: block; width: 100%; position: relative; aspect-ratio: 1; border: 1px solid var(--cacau); background: var(--creme); color: var(--cacau); cursor: pointer; padding: 0; font: inherit; overflow: visible; }
 .jan__dentro { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--canela); background: var(--branco); text-align: center; }
@@ -255,10 +255,10 @@
 <section class="wrap" id="playlist" aria-labelledby="musica-titulo" style="margin-block:clamp(56px,7vw,100px)"><div class="ouvir">
   <h2 id="musica-titulo" class="ouvir__t revela">Ouvir na cozinha</h2>
   <p class="ouvir__p revela">No Natal, as famílias passam horas na cozinha a fazer os doces, as sobremesas e os bolos da consoada. Fizemos uma playlist para tocar enquanto isso acontece.</p>
-  <div class="ouvir__leitor revela">
-    <iframe src="https://open.spotify.com/embed/playlist/1qEMcU1xfnM1zzW7yKkdEg?utm_source=generator" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist de Natal Vieira no Spotify"></iframe>
+  <div class="ouvir__leitor">
+    <iframe src="https://open.spotify.com/embed/playlist/1qEMcU1xfnM1zzW7yKkdEg?utm_source=generator&amp;si=05b633a5f18e43e4" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Playlist de Natal Vieira no Spotify"></iframe>
   </div>
-  <p class="ouvir__nota">Playlist de Natal Vieira, no Spotify. Também toca dentro de cada <a href="receitas.html">receita</a>.</p>
+  <div class="ouvir__pe"><a class="btn btn--primario" href="https://open.spotify.com/playlist/1qEMcU1xfnM1zzW7yKkdEg" target="_blank" rel="noopener">Abrir no Spotify <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="ouvir__nota">Também toca dentro de cada <a href="receitas.html">receita</a>.</p></div>
 </div></section>
 
 <section class="seccao wrap" id="box-natal" aria-labelledby="box-titulo">
@@ -358,7 +358,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091424"></script>
-<link rel="stylesheet" href="css/advento.css?v=202612091424"><script src="js/advento-dados.js?v=202612091424"></script><script src="js/advento.js?v=202612091424"></script>
+<script src="js/vieira.js?v=202612091518"></script>
+<link rel="stylesheet" href="css/advento.css?v=202612091518"><script src="js/advento-dados.js?v=202612091518"></script><script src="js/advento.js?v=202612091518"></script>
 </body>
 </html>
