@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091235">
+<link rel="stylesheet" href="css/vieira.css?v=202612091420">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -77,7 +77,7 @@
 .lp-foto--caneca img { aspect-ratio: 1; object-fit: cover; }
 .lp-foto--caneca figcaption { font-size: 13px; color: #98A3BD; }
 .lp-camp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 56px); }
-.lp-camp .lp-foto figcaption { border-top: 1px solid #DCE4EE; padding-top: 14px; }
+.lp-camp { align-items: end; } .lp-camp__txt { border-top: 1px solid var(--marinho); padding-top: 16px; } .lp-camp__txt p { font: 400 clamp(22px, 2.4vw, 32px)/1.35 var(--serif); color: var(--marinho); margin: 0; }
 .lp-onda { display: block; width: 100%; height: clamp(40px, 6vw, 90px); background: var(--azul-leite); }
 .lp-azul { background: var(--azul-leite); border-top: 1px solid #DCE4EE; border-bottom: 1px solid #DCE4EE; }
 .lp-ritual { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 6vw, 90px) clamp(70px, 8vw, 120px); }
@@ -151,17 +151,17 @@
 
 <section class="lp-azul" aria-label="O ritual">
   <div class="wrap lp-ritual">
-    <figure class="lp-foto lp-foto--caneca revela"><img src="img/lanche-caneca.webp" alt="Caneca com Bolacha Maria desfeita em leite" width="1100" height="996" loading="lazy"><figcaption>O lanche de verdade · fotografia do grupo</figcaption></figure>
+    <figure class="lp-foto lp-foto--caneca revela"><img src="img/lanche-caneca-v2.webp" alt="Bolacha Maria desfeita em leite, numa caneca" width="1000" height="1000" loading="lazy"><figcaption>O lanche de verdade · fotografia do grupo</figcaption></figure>
     <p class="revela">Quem não cresceu a <em>molhar a Maria no leite</em>? Um gesto que passa de avós para netos, e que a Vieira e a Mimosa querem pôr de novo à mesa.</p>
   </div>
 </section>
 
 <section class="wrap lp-sec" aria-labelledby="camp-titulo" style="padding-bottom:0">
   <span class="lp-sobre">A campanha</span>
-  <h2 id="camp-titulo" class="lp-tit">Leite com Maria, <em>todo o ano</em></h2>
+  <h2 id="camp-titulo" class="lp-tit">Leite com Maria, <em>também no Natal</em></h2>
   <div class="lp-camp">
-    <figure class="lp-foto revela"><img src="img/lanche-derrama.webp" alt="Leite Mimosa a escorrer sobre uma torre de Bolachas Maria" width="1053" height="1400" loading="lazy"><figcaption><b>Todos os dias</b> O lanche de sempre, com leite português.</figcaption></figure>
-    <figure class="lp-foto revela"><img src="img/lanche-natal.webp" alt="Mão do Pai Natal a tirar uma Bolacha Maria, ao lado de leite Mimosa" width="1100" height="1375" loading="lazy"><figcaption><b>No Natal</b> Até o Pai Natal faz uma pausa para o lanche.</figcaption></figure>
+    <figure class="lp-foto revela"><img src="img/lanche-natal.webp" alt="Mão do Pai Natal a tirar uma Bolacha Maria, ao lado de leite Mimosa" width="1100" height="1375" loading="lazy"></figure>
+    <div class="lp-camp__txt revela"><span class="lp-n">No Natal</span><p>Até o Pai Natal faz uma pausa para o lanche. Um copo de leite Mimosa e uma Bolacha Maria Vieira: o gesto mais simples, à mesa de toda a gente.</p></div>
   </div>
   <p class="lp-nota" style="margin-top:18px">Imagens de conceito da campanha, criadas pelo grupo.</p>
 </section>
@@ -215,7 +215,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091235"></script>
+<script src="js/vieira.js?v=202612091420"></script>
 
 </body>
 </html>
