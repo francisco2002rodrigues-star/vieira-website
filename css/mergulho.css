@@ -48,3 +48,8 @@
 @keyframes mg-pulsa { 40% { transform: scale(1.06); } }
 @media (max-width: 860px) { .mg { grid-template-columns: 1fr; } .mg__palco { max-width: 440px; width: 100%; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .mg-bolacha { transition: none; } .mg-gota { display: none; } }
+.mg-medidor span, .mg-escala li { transition: flex .45s cubic-bezier(.3,1.2,.5,1), color .2s; }
+.mg-sep { margin: 0 8px; color: #98A3BD; }
+.mg-cegas .mg-medidor span, .mg-cegas .mg-agulha { opacity: 0; transition: opacity .35s; }
+.mg-cegas .mg-medidor { background: repeating-linear-gradient(45deg, #DCE6F3 0 8px, #EEF4FA 8px 16px); }
+.mg-cegas .mg-escala li { color: transparent; }

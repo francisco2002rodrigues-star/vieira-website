@@ -8,7 +8,25 @@
     const res = raiz.querySelector('.mg-resultado');
     const recorde = raiz.querySelector('[data-recorde]');
     const zonas = raiz.querySelectorAll('.mg-escala li');
-    const MAX = 5000, LIM = [900, 2600, 4500]; /* ms: estaladiça | no ponto | molenga | afunda */
+    const MAX = 5000, FUNDO = 4500; /* ms «efetivos»: a partir do FUNDO a Maria afunda */
+    const LARG = [1500, 1050, 750, 560, 420, 330, 260]; /* largura da zona perfeita por nível */
+    const nivelEl = raiz.querySelector('[data-nivel]');
+    const spans = raiz.querySelectorAll('.mg-medidor span');
+    let LIM = [900, 2600, FUNDO], nivel = 1, vel = 1, onda = 0, cegas = false;
+    const prepara = () => {
+      const w = LARG[Math.min(nivel - 1, LARG.length - 1)];
+      const a = nivel === 1 ? 900 : Math.round(450 + Math.random() * (FUNDO - 300 - w - 450));
+      LIM = [a, a + w, FUNDO];
+      vel = 1 + Math.min(nivel - 1, 6) * .11;            /* a Maria afunda cada vez mais depressa */
+      onda = nivel >= 3 ? 140 + nivel * 25 : 0;            /* e o leite deixa de ser constante */
+      cegas = nivel >= 5;
+      const fl = [LIM[0], LIM[1] - LIM[0], FUNDO - LIM[1], MAX - FUNDO];
+      spans.forEach((el, i) => { el.style.flex = fl[i]; });
+      zonas.forEach((el, i) => { el.style.flex = fl[i]; });
+      nivelEl.textContent = nivel;
+      raiz.classList.toggle('mg-cegas', false);
+    };
+    const efetivo = (ms) => ms * vel + (onda ? onda * Math.sin(ms / 260) : 0);
     const FRASES = [
       ['Isso foi um batismo, não um mergulho. Mais tempo!', 'A Maria nem sentiu o leite. Coragem!', 'Estaladiça demais. Molha sem medo.'],
       ['Perfeita! Macia por fora, inteira por dentro. 🥛', 'No ponto! A avó ficava orgulhosa.', 'Mergulho de campeã. Nham!'],
@@ -16,9 +34,10 @@
       ['Afundou! Agora é com colher. 🥄', 'Plop! A Maria foi ao fundo. Há mais no pacote.', 'Splash! O leite ganhou esta ronda.'],
     ];
     const sorte = (l) => l[Math.floor(Math.random() * l.length)];
-    let estado = 'pronto', t0 = 0, raf = 0, perfeitos = 0;
-    try { perfeitos = +localStorage.getItem('vieira-mergulhos') || 0; } catch (e) {}
-    recorde.textContent = perfeitos;
+    let estado = 'pronto', t0 = 0, raf = 0, melhor = 1;
+    try { melhor = +localStorage.getItem('vieira-mergulho-nivel') || 1; } catch (e) {}
+    recorde.textContent = melhor;
+    prepara();
 
     const zona = (ms) => (ms < LIM[0] ? 0 : ms < LIM[1] ? 1 : ms < LIM[2] ? 2 : 3);
     const marca = (z) => zonas.forEach((li, i) => li.classList.toggle('ativa', i === z));
@@ -32,8 +51,9 @@
       }
     };
     const passo = () => {
-      const ms = performance.now() - t0;
+      const ms = efetivo(performance.now() - t0);
       const p = Math.min(1, ms / MAX);
+      if (cegas && ms > LIM[0] * .55) raiz.classList.add('mg-cegas');
       agulha.style.left = (p * 100) + '%';
       cena.style.setProperty('--m', Math.min(1, ms / LIM[2]).toFixed(3));
       marca(zona(ms));
@@ -53,23 +73,28 @@
     const acaba = (afundou) => {
       if (estado !== 'molhar') return;
       cancelAnimationFrame(raf);
-      const ms = performance.now() - t0, z = afundou ? 3 : zona(ms);
+      const ms = efetivo(performance.now() - t0), z = afundou ? 3 : zona(ms);
+      raiz.classList.remove('mg-cegas');
+      agulha.style.left = (Math.min(1, ms / MAX) * 100) + '%';
       estado = 'fim';
       marca(z);
       if (z === 3) { cena.classList.add('partida'); gotas(); setTimeout(() => cena.classList.remove('molha'), 140); }
       else cena.classList.remove('molha');
       if (z === 1) {
         cena.classList.add('trincada');
-        perfeitos++; recorde.textContent = perfeitos;
-        try { localStorage.setItem('vieira-mergulhos', perfeitos); } catch (e) {}
+        nivel++; if (nivel > melhor) { melhor = nivel; recorde.textContent = melhor; try { localStorage.setItem('vieira-mergulho-nivel', melhor); } catch (e) {} }
         if (window.migalhas) { const r = cena.getBoundingClientRect(); window.migalhas(r.left + r.width * .62, r.top + r.height * .12, 12); }
       }
-      res.textContent = sorte(FRASES[z]);
+      const caiu = z !== 1 && nivel > 1;
+      if (z !== 1) nivel = 1;
+      nivelEl.textContent = nivel;
+      res.textContent = sorte(FRASES[z]) + (z === 1 ? ` Sobes para o nível ${nivel}${nivel === 5 ? ': agora é às cegas!' : '.'}` : caiu ? ' De volta ao nível 1.' : '');
       raiz.classList.toggle('mg-ganhou', z === 1);
-      bot.textContent = z === 3 ? 'Nova bolacha' : 'Outra vez';
+      bot.textContent = z === 1 ? `Nível ${nivel}` : z === 3 ? 'Nova bolacha' : 'Outra vez';
       setTimeout(() => { estado = 'reset'; }, 350);
     };
     const reinicia = () => {
+      prepara();
       cena.classList.remove('molha', 'partida', 'trincada');
       cena.classList.add('nova');
       cena.style.setProperty('--m', 0);
