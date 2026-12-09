@@ -20,16 +20,16 @@
   <circle cx="45" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
   <circle cx="75" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
   <path d="M53.5 63.5q6.5-3 13 0" fill="none" stroke="#7A5420" stroke-width="2.2"/>
-  <circle class="maria-olho" cx="45" cy="64.5" r="3.2" fill="#2E211B"/>
+  <g class="maria-olhar"><circle class="maria-olho" cx="45" cy="64.5" r="3.2" fill="#2E211B"/>
   <circle class="maria-olho" cx="75" cy="64.5" r="3.2" fill="#2E211B"/>
-  <circle cx="46.2" cy="63.3" r="1" fill="#FFF"/><circle cx="76.2" cy="63.3" r="1" fill="#FFF"/>
-  <ellipse cx="37" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
-  <ellipse cx="83" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
+  <circle cx="46.2" cy="63.3" r="1" fill="#FFF"/><circle cx="76.2" cy="63.3" r="1" fill="#FFF"/></g>
+  <ellipse class="maria-bochecha" cx="37" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
+  <ellipse class="maria-bochecha" cx="83" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
   <path d="M50 80q10 9 20 0" fill="none" stroke="#2E211B" stroke-width="2.6" stroke-linecap="round"/>
   <text x="60" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#B18A45">MARIA</text>
-  <path d="M24 40c8-26 52-36 74-14 4 4 9 3 12 9-10-1-14 2-15 6" fill="#E11D24"/>
+  <g class="maria-gorro"><path d="M24 40c8-26 52-36 74-14 4 4 9 3 12 9-10-1-14 2-15 6" fill="#E11D24"/>
   <path d="M24 40c8-26 52-36 74-14" fill="none" stroke="#A3121A" stroke-width="2" opacity=".5"/>
-  <circle cx="108" cy="40" r="7" fill="#FFFFFF"/>
+  <circle class="maria-pompom" cx="108" cy="40" r="7" fill="#FFFFFF"/></g>
   <path d="M18 44c10-12 70-14 84-2 3 3 2 9-3 9-16-6-56-6-78 0-5 1-7-4-3-7z" fill="#FFFFFF"/>
   <path d="M26 45c4-1 6 2 10 0M44 42c4-1 6 2 10 0M62 42c4-1 6 2 10 0M80 43c4-1 6 2 10 1" fill="none" stroke="#E6E0D8" stroke-width="1.4" stroke-linecap="round"/>
   <ellipse cx="93" cy="52" rx="6" ry="2.8" transform="rotate(-30 93 52)" fill="#1D5A3D"/><ellipse cx="104" cy="52" rx="6" ry="2.8" transform="rotate(30 104 52)" fill="#2F7A55"/><circle cx="97" cy="55" r="2.4" fill="#E11D24"/><circle cx="101" cy="56" r="2.2" fill="#C8161D"/>
@@ -334,5 +334,5 @@
   convite.addEventListener('click', (e) => { if (e.target.id !== 'maria-convite-x') setAberta(true); });
   let visto = false;
   try { visto = sessionStorage.getItem('maria-convite') === '1'; } catch (e) {}
-  if (!visto) setTimeout(() => { if (janela.hidden) { convite.hidden = false; try { sessionStorage.setItem('maria-convite', '1'); } catch (e) {} } }, 3500);
+  /* o convite já não aparece sozinho: a Maria chama a atenção a mexer-se */
 }

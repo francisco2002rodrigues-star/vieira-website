@@ -9,26 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612090912">
+<link rel="stylesheet" href="css/vieira.css?v=202612090937">
 </head>
-<body>
+<body class="tem-subnav">
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
 
 <header class="cabecalho">
   <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
   <nav class="cabecalho__nav" aria-label="Principal">
     <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
+    <a href="a-vieira.html" aria-current="page">A Vieira</a>
     <a href="produtos.html">Produtos</a>
-    <a href="marcas.html" aria-current="page">Marcas</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
     <a href="participa.html">Participa</a>
-    <a href="loja.html">Loja</a>
     <a href="contactos.html">Contactos</a>
   </nav>
   <div class="cabecalho__acoes">
-    <a class="pilula-natal" href="natal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
+    <a class="pilula-natal" href="natal.html"><span class="pn-neve" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg><span class="pn-txt">Natal<b> Vieira</b></span></a>
     <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -40,19 +38,18 @@
   </div>
   <nav aria-label="Menu">
     <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
+    <a href="a-vieira.html" aria-current="page">A Vieira</a>
     <a href="produtos.html">Produtos</a>
-    <a href="marcas.html" aria-current="page">Marcas</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
     <a href="participa.html">Participa</a>
-    <a href="loja.html">Loja</a>
     <a href="contactos.html">Contactos</a>
   </nav>
   <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
 </div>
 
 <main id="conteudo">
+<nav class="subnav" aria-label="Secções"><a href="a-vieira.html">História</a><a href="marcas.html" aria-current="page">Marcas</a></nav>
 
 <style>
 .indice-marcas { position: sticky; top: 92px; z-index: 5; display: flex; gap: 8px; overflow-x: auto; padding: 12px max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); scrollbar-width: none; }
@@ -206,7 +203,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612090912"></script>
+<script src="js/vieira.js?v=202612090937"></script>
 
 </body>
 </html>
