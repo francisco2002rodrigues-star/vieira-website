@@ -222,7 +222,7 @@
     if (base) {
       const nota = document.createElement('p');
       nota.className = 'rodape__aviso';
-      nota.textContent = 'Projeto académico · não é o site oficial da Vieira de Castro (vieiradecastro.pt).';
+      nota.textContent = 'Projeto académico · não é o site oficial da Vieira de Castro.';
       base.before(nota);
     }
   }

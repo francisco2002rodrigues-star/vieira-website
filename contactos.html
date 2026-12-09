@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091041">
+<link rel="stylesheet" href="css/vieira.css?v=202612091123">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -20,10 +20,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html" aria-current="page">Contactos</a>
   </nav>
   <div class="cabecalho__acoes">
     <a class="pilula-natal" href="natal.html"><span class="pn-neve" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg><span class="pn-txt">Natal<b> Vieira</b></span></a>
@@ -40,10 +39,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html" aria-current="page">Contactos</a>
   </nav>
   <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
 </div>
@@ -98,7 +96,7 @@
   <div>
     <span class="sobretitulo">Contactos</span>
     <h1 id="titulo-pagina">Fale <span class="script">connosco</span></h1>
-    <p class="lead">Uma pergunta sobre um produto, uma proposta de parceria ou um pedido de imprensa: estamos em Vila Nova de Famalicão e respondemos com gosto.</p>
+    <p class="lead">Uma pergunta ou uma ideia? Estamos em Vila Nova de Famalicão.</p>
   </div>
   <div class="locais">
     <article class="local">
@@ -110,15 +108,6 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><a href="mailto:geral@vieiradecastro.pt">geral@vieiradecastro.pt</a></span></li>
       </ul>
     </article>
-    <article class="local">
-      <span class="sobretitulo" style="margin:0">Loja</span>
-      <h2>Loja Vieira</h2>
-      <ul>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Rua do Paço, 389 – Gavião<br>4760-212 V. N. Famalicão, Portugal</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><a href="tel:+351252309696">+351 252 309 696</a><small>Chamada para a rede fixa nacional</small></span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><a href="mailto:loja@vieiradecastro.pt">loja@vieiradecastro.pt</a></span></li>
-      </ul>
-    </article>
   </div>
 </section>
 
@@ -126,49 +115,22 @@
   <div class="revela">
     <span class="sobretitulo">Escreva-nos</span>
     <h2 id="form-titulo" class="t-h2">Como podemos <span class="destaque">ajudar?</span></h2>
-    <p class="lead" style="margin-top:18px">Preencha o formulário e indique o assunto, para que a sua mensagem chegue à equipa certa.</p>
+    
   </div>
   <form class="form revela" id="form" novalidate>
     <div class="campo campo--meio"><label for="f-nome">Nome</label><input id="f-nome" name="nome" autocomplete="name" required><span class="erro" id="e-nome"></span></div>
     <div class="campo campo--meio"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="erro" id="e-email"></span></div>
-    <div class="campo"><label for="f-assunto">Assunto</label>
-      <select id="f-assunto" name="assunto"><option>Informação sobre produtos</option><option>Parcerias e distribuição</option><option>Imprensa</option><option>Loja e encomendas</option><option>Outro assunto</option></select></div>
     <div class="campo"><label for="f-msg">Mensagem</label><textarea id="f-msg" name="mensagem" required></textarea><span class="erro" id="e-msg"></span></div>
-    <label class="consentimento"><input type="checkbox" id="f-ok" required><span>Li e aceito a <a href="https://vieiradecastro.pt/pages/politica-de-privacidade" style="text-decoration:underline">Política de Privacidade</a>.</span></label>
+    <label class="consentimento"><input type="checkbox" id="f-ok" required><span>Aceito que os meus dados sejam usados só para responder a esta mensagem (ver <a href="#privacidade" style="text-decoration:underline">privacidade</a>).</span></label>
     <span class="erro" id="e-ok" style="grid-column:span 2"></span>
     <button class="btn btn--primario" type="submit">Enviar mensagem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <div class="aviso" id="aviso" hidden role="status"></div>
   </form>
 </section>
 
-<section class="wrap" id="trabalhe-connosco" aria-labelledby="carreiras-titulo">
-  <div class="carreiras faixa-escura revela">
-    <img src="img/arquivo/12-familia-75-anos.webp" alt="A grande família Vieira reunida nos 75 anos da marca" loading="lazy" width="600" height="349">
-    <div class="carreiras__texto">
-      <span class="sobretitulo" style="margin:0">Trabalhe connosco</span>
-      <h2 id="carreiras-titulo" class="t-h2" style="color:var(--branco)">Faça parte da grande família Vieira</h2>
-      <p class="lead">A experiência, a dedicação e o conhecimento de muitas pessoas estão em cada produto Vieira. Se quer juntar-se a nós, conheça as oportunidades e envie a sua candidatura.</p>
-      <a class="btn btn--branco" href="https://vieiradecastro.pt/pages/trabalhe-connosco">Candidatar-me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="seccao wrap" id="faq" aria-labelledby="faq-titulo">
-  <div class="cabeca-seccao revela">
-    <span class="sobretitulo">Perguntas frequentes</span>
-    <h2 id="faq-titulo" class="t-h2">Sobre os nossos <span class="destaque">produtos</span></h2>
-  </div>
-  <div class="revela"><details class="pergunta"><summary>Os produtos da Vieira estão apenas disponíveis em Portugal?<span aria-hidden="true"></span></summary><p>Os produtos da Vieira estão disponíveis em mais de 50 mercados. A compra online na loja Vieira pode ser feita apenas em Portugal (Continente e Ilhas).</p></details><details class="pergunta"><summary>Qual a melhor maneira de conservar os produtos Vieira?<span aria-hidden="true"></span></summary><p>Recomendamos que sejam conservados em local seco e fresco, ao abrigo da luz solar direta.</p></details><details class="pergunta"><summary>Onde posso consultar a lista de ingredientes de cada produto?<span aria-hidden="true"></span></summary><p>A composição de cada produto pode ser consultada em detalhe na respetiva página da loja Vieira.</p></details><details class="pergunta"><summary>Os produtos da Vieira contêm alergénios?<span aria-hidden="true"></span></summary><p>Os nossos produtos podem conter alergénios. Consulte a lista de ingredientes de cada produto para conhecer melhor a sua composição.</p></details><details class="pergunta"><summary>Os produtos da Vieira contêm glúten?<span aria-hidden="true"></span></summary><p>Toda a gama de Chocolates e Amêndoas está isenta de glúten. Na página de cada produto encontra essa informação em detalhe.</p></details><details class="pergunta"><summary>Os produtos são livres de OGM?<span aria-hidden="true"></span></summary><p>Todos os nossos produtos são livres de organismos geneticamente modificados.</p></details><details class="pergunta"><summary>Os produtos são adaptados a vegetarianos?<span aria-hidden="true"></span></summary><p>Grande parte dos nossos produtos é adaptada a vegetarianos. A informação está detalhada na página de cada produto.</p></details><details class="pergunta"><summary>As embalagens são recicláveis?<span aria-hidden="true"></span></summary><p>Todas as nossas embalagens são recicláveis. Certifique-se de que separa corretamente os materiais para que a reciclagem seja eficiente.</p></details></div>
-</section>
-
-<section class="wrap" id="privacidade" aria-labelledby="legal-titulo" style="margin-bottom:clamp(96px,11vw,160px)">
-  <h2 id="legal-titulo" class="t-h3" style="margin-bottom:18px">Informação legal</h2>
-  <div class="legal">
-    <a href="https://vieiradecastro.pt/pages/politica-de-privacidade">Política de Privacidade <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="https://vieiradecastro.pt/pages/politica-de-cookies">Política de Cookies <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="https://vieiradecastro.pt/pages/informacao-sobre-o-tratamento-de-dados-pessoais">Tratamento de dados pessoais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <a href="https://www.livroreclamacoes.pt/">Livro de Reclamações <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
+<section class="wrap" id="privacidade" aria-labelledby="legal-titulo" style="margin-bottom:clamp(96px,11vw,160px);max-width:760px">
+  <h2 id="legal-titulo" class="t-h3" style="margin-bottom:12px">Privacidade</h2>
+  <p style="color:var(--canela);line-height:1.6;margin:0">Este site é um trabalho de faculdade, sem ligação oficial à Vieira de Castro. Os formulários são demonstrações: nada do que escreves é enviado ou guardado fora do teu dispositivo.</p>
 </section>
 
 </main>
@@ -180,18 +142,18 @@
       <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
     </div>
     <div class="rodape__cols">
-      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="participa.html">Participa</a><a href="loja.html">Loja solidária</a><a href="natal.html">Natal Vieira</a></div>
-      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="marcas.html">Marcas</a><a href="produtos.html">Produtos</a><a href="loja.html">Loja solidária</a><a href="lanche.html">Lanche Português</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
       <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
     </div>
   </div>
   <div class="rodape__base">
     <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
-    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+    <nav aria-label="Informação legal"><a href="contactos.html">Contactos</a><a href="contactos.html#privacidade">Privacidade</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091041"></script>
+<script src="js/vieira.js?v=202612091123"></script>
 <script>
 {
   const form = document.getElementById('form');
@@ -214,7 +176,7 @@
     if (!chk.checked && !primeiro) primeiro = chk;
     if (primeiro) { aviso.hidden = true; primeiro.focus(); return; }
     aviso.hidden = false;
-    aviso.textContent = 'Obrigado. Este formulário ainda não está ligado ao serviço de mensagens da Vieira, por isso a mensagem não foi enviada. Até lá, escreva para geral@vieiradecastro.pt.';
+    aviso.textContent = 'Obrigado! Isto é uma demonstração: a mensagem não foi enviada.';
   });
 }
 </script>

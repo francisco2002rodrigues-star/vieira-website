@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091041">
+<link rel="stylesheet" href="css/vieira.css?v=202612091123">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -20,10 +20,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html" aria-current="page">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html">Contactos</a>
   </nav>
   <div class="cabecalho__acoes">
     <a class="pilula-natal" href="natal.html"><span class="pn-neve" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg><span class="pn-txt">Natal<b> Vieira</b></span></a>
@@ -40,10 +39,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html" aria-current="page">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html">Contactos</a>
   </nav>
   <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
 </div>
@@ -157,22 +155,22 @@
   <div class="wrap">
     <span class="sobretitulo" style="color:#F2DDB0">Para a mesa de Natal</span>
     <h2 id="natal-r-titulo" class="t-h2" style="color:var(--branco)">Sobremesas que juntam a família</h2>
-    <ul class="receitas-grelha"><li><a class="receita" href="https://vieiradecastro.pt/blogs/vieira-chef/tarte-de-chocolate-branco-com-bolacha-maria-vieira-chef">
+    <ul class="receitas-grelha"><li><div class="receita">
   <span class="receita__foto"><img src="img/receitas/tarte-de-chocolate-branco.webp" alt="" loading="lazy" width="600" height="900"></span>
   <span class="sobretitulo" style="color:#F2DDB0">Natal</span>
   <h3 style="color:var(--branco)">Tarte de Chocolate Branco com Bolacha Maria</h3>
-  <span class="receita__meta" style="color:#E3EDE6">Ver no site Vieira Chef →</span>
-</a></li><li><a class="receita" href="https://vieiradecastro.pt/blogs/vieira-chef/tronco-de-natal-de-framboesa-com-bolacha-milenium-vieira-chef">
+  <span class="receita__meta" style="color:#E3EDE6">Receita de Natal Vieira Chef</span>
+</div></li><li><div class="receita">
   <span class="receita__foto"><img src="img/receitas/tronco-de-natal.webp" alt="" loading="lazy" width="600" height="900"></span>
   <span class="sobretitulo" style="color:#F2DDB0">Natal</span>
   <h3 style="color:var(--branco)">Tronco de Natal de Framboesa com Bolacha Milenium</h3>
-  <span class="receita__meta" style="color:#E3EDE6">Ver no site Vieira Chef →</span>
-</a></li><li><a class="receita" href="https://vieiradecastro.pt/blogs/vieira-chef/bolo-rainha">
+  <span class="receita__meta" style="color:#E3EDE6">Receita de Natal Vieira Chef</span>
+</div></li><li><div class="receita">
   <span class="receita__foto"><img src="img/receitas/bolo-rainha.webp" alt="" loading="lazy" width="600" height="900"></span>
   <span class="sobretitulo" style="color:#F2DDB0">Natal</span>
   <h3 style="color:var(--branco)">Bolo Rainha com Bolacha Maria Moída</h3>
-  <span class="receita__meta" style="color:#E3EDE6">Ver no site Vieira Chef →</span>
-</a></li></ul>
+  <span class="receita__meta" style="color:#E3EDE6">Receita de Natal Vieira Chef</span>
+</div></li></ul>
   </div>
 </section>
 
@@ -203,12 +201,85 @@
       <h3>Preparação</h3>
       <ol class="passos" id="janela-passos"></ol>
       <div id="janela-musica"></div>
-      <a class="ligacao" id="janela-link" href="https://vieiradecastro.pt/blogs/vieira-chef">Ver no site Vieira Chef <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </dialog>
 
-<section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
+<style>
+.pt-hero { padding-top: 140px; padding-bottom: clamp(32px, 5vw, 64px); }
+.pt-hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: 1; margin: 6px 0 18px; max-width: 12em; }
+.pt-indice { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-indice a { display: grid; grid-template-columns: 44px 1.2fr 1fr 28px; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--massa); transition: padding .35s var(--ease), background-color .35s; }
+.pt-indice a:hover { padding-inline: 14px; background: var(--creme); }
+.pt-indice b { font: 500 28px/1 var(--serif); color: var(--vermelho); }
+.pt-indice span { font: 500 clamp(18px, 2vw, 24px)/1.2 var(--serif); }
+.pt-indice small { color: var(--canela); font-size: 13.5px; }
+.pt-indice i svg { width: 20px; height: 20px; }
+.pt-sec { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(56px, 7vw, 100px); border-top: 1px solid var(--massa); }
+.pt-meta { margin: 22px 0 0; padding: 16px 18px; background: var(--creme); font-size: 14.5px; line-height: 1.55; border-left: 3px solid var(--vermelho); }
+.pt-meta strong { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lacre); margin-bottom: 4px; }
+.pt-lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); counter-reset: p; }
+.pt-lista li { display: block; position: relative; padding: 14px 0 14px 54px; border-top: 1px solid var(--massa); counter-increment: p; color: var(--canela); line-height: 1.55; font-size: 15.5px; }
+.pt-lista li::before { position: absolute; left: 0; top: 13px; content: counter(p, decimal-leading-zero); font: 500 22px/1.2 var(--serif); color: var(--vermelho); }
+.pt-lista li strong { color: var(--cacau); }
+.pt-sub { font: 700 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--lacre); margin: 32px 0 10px; }
+.pt-voto { display: flex; height: 54px; margin-top: 8px; font-weight: 700; font-size: 14px; color: #fff; }
+.pt-voto span { display: flex; align-items: center; padding-inline: 16px; width: 0; overflow: hidden; white-space: nowrap; transition: width 1.4s var(--ease); }
+.pt-voto span:first-child { background: var(--vermelho); } .pt-voto span:last-child { background: var(--cacau); }
+.is-visivel .pt-voto span, .pt-voto.is-visivel span { width: 50%; }
+.pt-premios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-premios div { padding: 16px; font-size: 14.5px; line-height: 1.4; } .pt-premios div + div { border-left: 1px solid var(--massa); }
+.pt-premios b { display: block; font: 500 24px var(--serif); color: var(--vermelho); margin-bottom: 4px; }
+.pt-painel { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-painel li { display: grid; grid-template-columns: 1.3fr 1fr 28px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--massa); }
+.pt-painel small { display: block; color: var(--canela); font-size: 13px; }
+.pt-painel b { font: 500 24px var(--serif); text-align: right; }
+.pt-barra { height: 10px; background: var(--massa); } .pt-barra i { display: block; height: 100%; width: 0; background: var(--vermelho); transition: width 1.3s var(--ease); }
+.is-visivel .pt-barra i, .pt-painel.is-visivel .pt-barra i { width: var(--w); }
+.pt-form { display: grid; gap: 14px; margin-top: 18px; }
+.pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
+.pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
+.pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input[type=file] { padding: 10px; font-size: 14px; }
+.pt-form input[type=file]::file-selector-button { border: 0; background: var(--cacau); color: #fff; font: 700 13px var(--sans); padding: 10px 14px; margin-right: 12px; cursor: pointer; border-radius: 999px; }
+.pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+.pt-ok { padding: 14px 16px; background: #E6F0EA; border-left: 3px solid var(--pinheiro); font-size: 14.5px; }
+.pt-galeria { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pt-galeria li { border: 1px solid var(--massa); background: var(--branco); display: flex; flex-direction: column; }
+.pt-galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--creme); }
+.pt-galeria .linha { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-size: 13px; }
+.pt-galeria button { border: 1px solid var(--cacau); background: none; padding: 6px 10px; font: 700 12px var(--sans); cursor: pointer; min-height: 34px; }
+.pt-galeria button:hover:not(:disabled) { background: var(--cacau); color: #fff; } .pt-galeria button:disabled { opacity: .5; cursor: default; }
+.pt-ganho { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-ganho div { padding: 18px; } .pt-ganho div + div { border-left: 1px solid var(--massa); }
+.pt-ganho h4 { font: 500 22px var(--serif); margin: 0 0 10px; }
+.pt-ganho ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--canela); line-height: 1.45; }
+.pt-rodape { padding: 24px 0 8px; font-size: 13.5px; color: var(--canela); max-width: 70ch; }
+@media (max-width: 860px) { .pt-sec { grid-template-columns: 1fr; } .pt-indice a { grid-template-columns: 34px 1fr 24px; } .pt-indice small { display: none; } .pt-ganho { grid-template-columns: 1fr; } .pt-ganho div + div { border-left: 0; border-top: 1px solid var(--massa); } .pt-painel li { grid-template-columns: 1fr 28px; } .pt-painel .pt-barra { grid-column: 1 / -1; grid-row: 2; } .pt-hero { padding-top: 104px; } }
+</style><section class="wrap pt-sec" id="receita" aria-labelledby="receita-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Proposta 2027 · Cocriação</span>
+    <h2 id="receita-titulo" class="t-h2">A receita de Natal <span class="destaque">da minha família</span></h2>
+    <p class="lead" style="margin-top:14px">Partilha em vídeo a receita de Natal da tua família. O público e um júri escolhem a vencedora numa votação aberta e transparente.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>300 vídeos submetidos e 20.000 votos numa semana de dezembro de 2027. Parceiros: 2 microinfluenciadores de culinária.</p>
+  </div>
+  <div class="revela">
+    <p class="pt-sub" style="margin-top:0">Como funciona</p>
+    <ol class="pt-lista"><li><strong>Gravas.</strong> Um vídeo de 30 a 60 segundos com a receita tradicional de Natal da tua família.</li><li><strong>Publicamos.</strong> Os vídeos ficam numa galeria aberta (Reels e página da Vieira), com a contagem de votos visível para todos.</li><li><strong>Divulgamos.</strong> Os dois microinfluenciadores lançam o desafio e partilham as suas próprias receitas de família.</li><li><strong>Escolhemos.</strong> No fim da semana, a vencedora é anunciada.</li></ol>
+    <p class="pt-sub">Votação transparente</p>
+    <p style="color:var(--canela);font-size:15px;margin:0 0 10px">Um voto por pessoa por dia, com registo por email para evitar votos falsos. O resultado junta o público e o júri (um chef da Vieira e os dois microinfluenciadores): ganha a melhor receita, não quem tem mais seguidores.</p>
+    <div class="pt-voto" aria-label="50% voto do público, 50% júri"><span>50% Público</span><span>50% Júri</span></div>
+    <p class="pt-sub">Prémios</p>
+    <div class="pt-premios"><div><b>Cabaz</b>de produtos Vieira</div><div><b>Visita</b>à fábrica da Vieira</div><div><b>50 €</b>em produtos da marca</div></div>
+  </div>
+</section><section class="wrap" aria-label="Parceria Vieira e Mimosa" style="margin-block:clamp(48px,6vw,88px)">
+  <a class="banner-mimosa revela" href="lanche.html">
+    <span class="banner-mimosa__duo"><b>Vieira</b><i>×</i><b>Mimosa</b></span>
+    <span class="banner-mimosa__txt"><span class="sobretitulo">Nova parceria · proposta 2027</span><strong>Lanche <em>Português</em></strong><span>Para o lanche, nada como leite com Bolacha Maria. Conhece a parceria Vieira × Mimosa.</span></span>
+    <span class="banner-mimosa__img"><img src="img/produtos/bolachas-maria-200g-1.webp" alt="" loading="lazy"></span>
+    <span class="banner-mimosa__seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section><section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
   <div class="contacto-banda bloco-creme revela">
     <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
     <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -224,18 +295,18 @@
       <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
     </div>
     <div class="rodape__cols">
-      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="participa.html">Participa</a><a href="loja.html">Loja solidária</a><a href="natal.html">Natal Vieira</a></div>
-      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="marcas.html">Marcas</a><a href="produtos.html">Produtos</a><a href="loja.html">Loja solidária</a><a href="lanche.html">Lanche Português</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
       <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
     </div>
   </div>
   <div class="rodape__base">
     <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
-    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+    <nav aria-label="Informação legal"><a href="contactos.html">Contactos</a><a href="contactos.html#privacidade">Privacidade</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091041"></script>
+<script src="js/vieira.js?v=202612091123"></script>
 <script>
 {
   const RECEITAS = [{"id": "serradura-de-bolacha-maria", "bolacha": "maria", "cat": "Bolacha Maria", "titulo": "Serradura de Bolacha Maria", "intro": "Descubra a praticidade e o sabor irresistível da nossa Serradura de Bolacha Maria Vieira Chef. Com apenas 4 ingredientes e muito simples de preparar, esta sugestão permite-lhe criar uma sobremesa deliciosa em poucos minutos!", "ings": ["300ml Natas Vegetais adoçadas", "150ml Leite condensado", "200g Bolacha Maria Vieira Chef", "Framboesas"], "passos": ["Numa taça, coloque as natas bem frias e bata até começarem a ficar firmes.", "Adicione o leite condensado e envolva tudo muito bem, com o auxílio de uma colher.", "Coloque alternadamente, em taças ou copos, uma camada de creme, outra de Bolacha Maria Vieira Chef e framboesas. Repita o processo até terminar o preparado.", "Sirva frio e decorado a gosto."]}, {"id": "pudim-de-bolacha-maria", "bolacha": "maria", "cat": "Bolacha Maria", "titulo": "Pudim de Bolacha Maria", "intro": "Deixe-se surpreender por esta receita ideal para os amantes e apreciadores de pudins. A Bolacha Maria Vieira Chef tem um sabor inconfundível que se mistura na perfeição com os restantes ingredientes e resulta numa experiência sensorial completa de sabores e texturas.", "ings": ["750 ml bebida vegetal ou leite", "2 cascas de limão", "170g Açúcar", "8 ovos", "200g Bolacha Maria Vieira Chef", "Caramelo líquido"], "passos": ["Comece por verter o leite, juntamente com a casca de limão num tacho e leve ao lume brando até ficar morno.", "Num liquidificador, disponha o Açúcar, os ovos e a Bolacha Maria Vieira Chef. Triture muito bem.", "Acrescente o leite e volte a triturar.", "Unte uma forma com caramelo líquido e verta o preparado do pudim.", "Com uma forma maior, adicione água a ferver e mergulhe a forma do pudim.", "Leve ao forno a 180º por cerca de 60 a 70 minutos."]}, {"id": "tarte-de-limao", "bolacha": "maria", "cat": "Bolacha Maria", "titulo": "Tarte de Limão", "intro": "Refresque-se com a nossa deliciosa Tarte de Limão, uma sobremesa perfeita para os dias mais quentes. A base crocante, feita com Bolacha Maria Vieira Chef, proporciona um contraste irresistível com o creme aveludado e fresco.", "ings": ["§Base", "200g Bolacha Maria Vieira Chef", "100g manteiga sem sal, derretida", "§Creme de limão", "400g natas bem frescas", "1 lata de leite condensado", "180 ml sumo de limão", "Raspas de 1 limão", "4 folhas de gelatina incolor", "50 ml leite", "§Lemon curd (opcional)", "1 ovo", "70 ml sumo de limão", "Raspas de 1 limão", "50g açúcar", "¼ c. de chá de farinha Maizena", "25g manteiga"], "passos": ["Numa taça, misture a Bolacha Maria Vieira Chef com a manteiga derretida. Forre com a mistura uma forma com base amovível, previamente formada com papel vegetal. Reserve no frigorifico.", "Coloque o sumo de limão, as raspas, o açúcar, a farinha maizena e o ovo numa panela. Misture", "Leve ao lume, em fogo medio baixo, mexendo sempre até engrossar. Retire do lume, tape com pelicula aderente em contacto e deixe arrefecer completamente.", "Demolhe as folhas de gelatina em água fria por 5 minutos. Bata as natas em chantilly e reserve.", "Numa outra taça, misture o leite condensado com o sumo e a raspa de limão. Envolva delicadamente nas natas com a ajuda de uma espátula.", "Derreta a gelatina com o leite no micro-ondas por 10s. Adicione à mistura anterior mexendo sempre. Verta o creme por cima da bolacha.", "Leve ao frigorifico durante algumas horas. Desenforme a tarte, e cubra com o lemon curd e decore a gosto."]}, {"id": "bolo-de-laranja", "bolacha": "maria", "cat": "Bolacha Maria", "titulo": "Bolo de Laranja", "intro": "Surpreenda todos com este delicioso Bolo de Laranja com um toque especial da nossa Bolacha Maria Vieira Chef, perfeito para uma ocasião especial ou até mesmo para adoçar o dia a dia.", "ings": ["200g Bolacha Maria Vieira Chef", "120g Açúcar Amarelo", "3 Colheres de sopa de Azeite", "½ Chávena de Bebida Vegetal Aveia", "4 Ovos médios", "1 c/ chá de Fermento em pó", "Raspas de 1 laranja"], "passos": ["Numa taça, coloque a Bolacha Maria Vieira Chef, o açúcar e a raspa de laranja. Envolva muito bem.", "Num liquidificador, coloque os ovos e bata ligeiramente. Acrescente o azeite e a bebida vegetal. Bata novamente até obter uma textura homogénea.", "Verta o preparado sobre os ingredientes secos e adicione o Fermento. Envolva muito bem e reserve.", "Forre uma forma com papel vegetal e disponha a massa do bolo.", "Leve ao Forno a 180º por cerca de 40 minutos. Deixe arrefecer e desenforme. Sirva decorado com laranja."]}, {"id": "brigadeiros-de-bolacha-milenium", "bolacha": "milenium", "cat": "Bolacha Milenium", "titulo": "Brigadeiros de Bolacha Milenium", "intro": "Desfrute da indulgência dos nossos Brigadeiros de Bolacha Milenium Vieira Chef. Com apenas 4 ingredientes e pronto em 5 minutos, esta receita é uma explosão de sabor de cacau em cada mordida. Prepare-se para uma sobremesa rápida e deliciosa que vai satisfazer qualquer desejo de doce.", "ings": ["200g Bolacha Milenium Vieira Chef", "250g Leite Condensado", "4 c. de sopa de Cacau em pó", "50g Manteiga sem sal"], "passos": ["Comece por derreter a manteiga e adicione a bolacha Milenium Vieira Chef.", "Acrescente o Leite condensado e o Cacau em pó. Envolva tudo muito bem.", "Passe as mãos por água e retire pequenas porções até formar uma bola.", "Envolva os brigadeiros em cacau em pó. Leve ao frio por 2 horas."]}, {"id": "mousse-de-2-chocolates", "bolacha": "milenium", "cat": "Bolacha Milenium", "titulo": "Mousse de 2 Chocolates", "intro": "Delicie-se com esta irresistível Mousse de 2 Chocolates, uma sobremesa que combina a cremosidade do chocolate branco com a crocância e sabor da Bolacha Milenium Vieira Chef.", "ings": ["200g Bolacha Milenium Vieira Chef", "400g Natas Vegetais Adoçadas", "150g Leite Condensado Magro", "200g Chocolate Branco Picado"], "passos": ["Numa taça, comece por bater as natas até ficarem bem firmes.", "Verta o leite condensado, a Bolacha Milenium Vieira Chef e o chocolate branco picado sobre as natas e envolva cuidadosamente.", "Disponha sobre taças individuais e decore com Bolacha Milenium Vieira Chef. Leve ao frio até servir."]}, {"id": "semifrio-de-mirtilo", "bolacha": "milenium", "cat": "Bolacha Milenium", "titulo": "Semifrio de Mirtilo", "intro": "Este semifrio de mirtilo é uma sobremesa que combina a frescura dos Frutos vermelhos, com o creme suave e a crocância irresistível da Bolacha Milenium Vieira Chef. A base crocante, feita de forma prática com a Bolacha Milenium já moída, torna esta receita deliciosa e muito fácil de preparar.", "ings": ["§Coulis de mirtilo", "300g mirtilos", "80g açúcar", "1 c. de sopa de sumo de limão", "§Base", "200g Bolacha Milenium Vieira Chef", "80g manteiga derretida", "§Creme", "250g mascarpone", "150g leite condensado", "400 ml natas bem frias", "4 folhas de gelatina"], "passos": ["Coloque os mirtilos numa panela juntamente com o açúcar e o sumo de limão e leve ao lume. Assim que os mirtilos se desfaçam, retire do lume e triture com uma varinha mágica. Deixe arrefecer.", "Numa taça, coloque a Bolacha Milenium Vieira Chef com a manteiga previamente derretida e misture até formar uma massa areada.", "Forre com a mistura uma forma com base amovível, previamente forrada com papel vegetal. Pressione com a ajuda de uma espátula para que a mistura fique ligada. Reserve no frigorifico.", "Demolhe as folhas de gelatina em água fria por 5 minutos. Numa taça, coloque as natas, o queijo mascarpone, o leite condensado e metade do coulis, e bata até formar um creme homogéneo. Derreta a gelatina no micro-ondas por 10 segundos e adicione-a à mistura anterior mexendo sempre.", "Verta o creme por cima da bolacha e leve ao frigorifico durante umas horas.", "Retire o semifrio do frio e coloque por cima o restante do coulis de mirtilo. Leve ao frio até à hora de servir. Desenforme e decore a gosto."]}, {"id": "tarte-banoffee", "bolacha": "digestive", "cat": "Bolacha Digestive", "titulo": "Tarte Banoffee", "intro": "Descubra o encanto da nossa receita de Banoffee, uma sobremesa irresistível que combina a doçura das bananas, a cremosidade do leite condensado e a leveza do chantilly, tudo sobre uma base crocante feita com a nossa Bolacha Digestiva Moída Vieira Chef.", "ings": ["200g Bolacha Digestive Vieira Chef", "4 c. de sopa de manteiga sem sal", "1 lata de leite condensado cozido", "2 bananas médias", "300 ml natas vegetais", "Chocolate negro"], "passos": ["Comece por derreter a manteiga e adicionar na Bolacha Digestive Vieira Chef. Envolva com as mãos até formar grumos.", "Forre o fundo de uma forma com papel vegetal, e disponha a base da tarte. Leve ao forno a 180º até dourar.", "Deixe arrefecer a base e coloque o leite condensado uniformemente a gosto.", "Lamine as bananas e distribua sobre a base. De seguida, bata as natas frescas e adicione no topo.", "Decore a gosto e termine com raspas de chocolate negro."]}, {"id": "natas-do-ceu-proteicas", "bolacha": "digestive", "cat": "Bolacha Digestive", "titulo": "Natas do Céu Proteicas", "intro": "Prepare uma sobremesa irresistível em poucos minutos. Utilizando apenas três ingredientes, incluindo a nossa Bolacha Digestive Vieira Chef, já moída, consegue preparar uma sobremesa deliciosa e rica em proteína.", "ings": ["300g Pudim Proteico de Baunilha", "200g Bolacha Digestive Vieira Chef", "Doce de Ovo a gosto"], "passos": ["Comece por garantir que o pudim tem uma textura cremosa, mexendo muito bem.", "Disponha uma porção numa taça e intercale com a Bolacha Digestive Vieira Chef. Repita o processo mais que uma vez.", "No topo, adicione o doce de ovo a gosto. Leve ao frigorifico por uma hora e sirva."]}];
@@ -257,7 +328,6 @@
     document.getElementById('janela-intro').textContent = r.intro;
     document.getElementById('janela-ings').innerHTML = r.ings.map((x) => x.startsWith('§') ? `<li class="grupo">${esc(x.slice(1))}</li>` : `<li>${esc(x)}</li>`).join('');
     document.getElementById('janela-passos').innerHTML = r.passos.map((x) => `<li><span>${esc(x)}</span></li>`).join('');
-    document.getElementById('janela-link').href = `https://vieiradecastro.pt/blogs/vieira-chef/${encodeURIComponent(r.id)}`;
     document.dispatchEvent(new CustomEvent('receita-aberta', { detail: r }));
     if (typeof janela.showModal === 'function') janela.showModal();
     janela.querySelector('.janela__corpo').scrollTop = 0;
@@ -268,6 +338,54 @@
   /* receitas.html?r=<id> abre logo a receita (ligação a partir do calendário do Advento) */
   const pedida = new URLSearchParams(location.search).get('r');
   if (pedida) { const i = RECEITAS.findIndex((x) => x.id === pedida); if (i >= 0) setTimeout(() => abre(i), 400); }
+}
+</script><script>
+{
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hoje = new Date().toISOString().slice(0, 10);
+  /* barras animadas quando entram no ecrã */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visivel'); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('.pt-voto, .pt-painel').forEach((b) => io.observe(b));
+
+  /* galeria de demonstração: votos 1 por dia por foto, guardados só neste telemóvel */
+  const gal = document.getElementById('galeria');
+  if (gal) {
+  let votos = {};
+  try { votos = JSON.parse(localStorage.getItem('vieira-galeria-votos') || '{}'); } catch (e) {}
+  const itens = [{ id: 'ex', src: 'img/bolacha-personalizada.webp', nome: 'Exemplo' }];
+  const pinta = () => {
+    gal.innerHTML = itens.map((i) => {
+      const v = votos[i.id] || { n: 0, d: '' };
+      return `<li><img src="${esc(i.src)}" alt="Criação ${esc(i.nome)}" loading="lazy"><div class="linha"><span>${esc(i.nome)} · <b>${v.n}</b> voto${v.n === 1 ? '' : 's'}</span><button type="button" data-v="${i.id}" ${v.d === hoje ? 'disabled' : ''}>${v.d === hoje ? 'Votado' : 'Votar'}</button></div></li>`;
+    }).join('');
+  };
+  pinta();
+  gal.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return;
+    const id = b.dataset.v, v = votos[id] || { n: 0, d: '' };
+    votos[id] = { n: v.n + 1, d: hoje };
+    try { localStorage.setItem('vieira-galeria-votos', JSON.stringify(votos)); } catch (err) {}
+    pinta();
+  });
+  const fg = document.getElementById('form-galeria'), gm = document.getElementById('gal-msg');
+  fg.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = document.getElementById('galeria-foto').files[0];
+    gm.hidden = false;
+    if (!f) { gm.textContent = 'Escolhe primeiro a foto da tua criação.'; return; }
+    itens.push({ id: 'u' + Date.now(), src: URL.createObjectURL(f), nome: 'A tua Maria' });
+    pinta(); gm.textContent = 'Demonstração: a tua foto aparece na galeria só neste telemóvel. Nada foi enviado.'; fg.reset();
+  });
+  }
+
+  /* candidatura Maria Ideias (simulação) */
+  const fi = document.getElementById('form-ideias'), im = document.getElementById('id-msg');
+  if (fi) fi.addEventListener('submit', (e) => {
+    e.preventDefault(); im.hidden = false;
+    const nome = document.getElementById('id-nome').value.trim(), f = document.getElementById('id-freq').value, s = document.getElementById('id-seg').value, p = document.getElementById('id-porque').value.trim();
+    if (!nome || !f || !s || !p) { im.textContent = 'Preenche todos os campos para a candidatura ficar completa.'; return; }
+    im.textContent = `Obrigada, ${nome}. Demonstração: a tua candidatura como ${s.toLowerCase()} não foi enviada, mas é assim que seria registada.`; fi.reset();
+  });
 }
 </script>
 </body>

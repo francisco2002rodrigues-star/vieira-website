@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091041">
+<link rel="stylesheet" href="css/vieira.css?v=202612091123">
 </head>
 <body class="tem-subnav">
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -20,10 +20,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html" aria-current="page">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html">Contactos</a>
   </nav>
   <div class="cabecalho__acoes">
     <a class="pilula-natal" href="natal.html"><span class="pn-neve" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg><span class="pn-txt">Natal<b> Vieira</b></span></a>
@@ -40,10 +39,9 @@
     <a href="index.html">Início</a>
     <a href="a-vieira.html">A Vieira</a>
     <a href="produtos.html" aria-current="page">Produtos</a>
+    <a href="lanche.html">Lanche Português</a>
     <a href="receitas.html">Receitas</a>
     <a href="personalizar.html">Personalizar</a>
-    <a href="participa.html">Participa</a>
-    <a href="contactos.html">Contactos</a>
   </nav>
   <a class="pilula-natal" href="natal.html" style="align-self:flex-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>Natal Vieira</a>
 </div>
@@ -113,13 +111,94 @@
       <p id="janela-desc"></p>
       <div id="janela-contem"></div>
       <p class="nota" id="janela-extra"></p>
-      <a class="btn btn--primario" id="janela-loja" href="https://vieiradecastro.pt" style="align-self:flex-start">Ver na loja Vieira <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--primario" id="janela-loja" href="loja.html" style="align-self:flex-start">Comprar na Loja solidária <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="nota">Ingredientes, alergénios e informação nutricional na página do produto na loja oficial.</p>
     </div>
   </div>
 </dialog>
 
-<section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
+<section class="wrap" aria-label="Parceria Vieira e Mimosa" style="margin-block:clamp(48px,6vw,88px)">
+  <a class="banner-mimosa revela" href="lanche.html">
+    <span class="banner-mimosa__duo"><b>Vieira</b><i>×</i><b>Mimosa</b></span>
+    <span class="banner-mimosa__txt"><span class="sobretitulo">Nova parceria · proposta 2027</span><strong>Lanche <em>Português</em></strong><span>Leite com Bolacha Maria: a Vieira e a Mimosa juntam-se à volta do lanche português de sempre.</span></span>
+    <span class="banner-mimosa__img"><img src="img/produtos/bolachas-maria-200g-1.webp" alt="" loading="lazy"></span>
+    <span class="banner-mimosa__seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section><style>
+.pt-hero { padding-top: 140px; padding-bottom: clamp(32px, 5vw, 64px); }
+.pt-hero h1 { font-size: clamp(44px, 7vw, 96px); line-height: 1; margin: 6px 0 18px; max-width: 12em; }
+.pt-indice { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-indice a { display: grid; grid-template-columns: 44px 1.2fr 1fr 28px; gap: 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--massa); transition: padding .35s var(--ease), background-color .35s; }
+.pt-indice a:hover { padding-inline: 14px; background: var(--creme); }
+.pt-indice b { font: 500 28px/1 var(--serif); color: var(--vermelho); }
+.pt-indice span { font: 500 clamp(18px, 2vw, 24px)/1.2 var(--serif); }
+.pt-indice small { color: var(--canela); font-size: 13.5px; }
+.pt-indice i svg { width: 20px; height: 20px; }
+.pt-sec { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(56px, 7vw, 100px); border-top: 1px solid var(--massa); }
+.pt-meta { margin: 22px 0 0; padding: 16px 18px; background: var(--creme); font-size: 14.5px; line-height: 1.55; border-left: 3px solid var(--vermelho); }
+.pt-meta strong { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--lacre); margin-bottom: 4px; }
+.pt-lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); counter-reset: p; }
+.pt-lista li { display: block; position: relative; padding: 14px 0 14px 54px; border-top: 1px solid var(--massa); counter-increment: p; color: var(--canela); line-height: 1.55; font-size: 15.5px; }
+.pt-lista li::before { position: absolute; left: 0; top: 13px; content: counter(p, decimal-leading-zero); font: 500 22px/1.2 var(--serif); color: var(--vermelho); }
+.pt-lista li strong { color: var(--cacau); }
+.pt-sub { font: 700 12px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--lacre); margin: 32px 0 10px; }
+.pt-voto { display: flex; height: 54px; margin-top: 8px; font-weight: 700; font-size: 14px; color: #fff; }
+.pt-voto span { display: flex; align-items: center; padding-inline: 16px; width: 0; overflow: hidden; white-space: nowrap; transition: width 1.4s var(--ease); }
+.pt-voto span:first-child { background: var(--vermelho); } .pt-voto span:last-child { background: var(--cacau); }
+.is-visivel .pt-voto span, .pt-voto.is-visivel span { width: 50%; }
+.pt-premios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 0; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-premios div { padding: 16px; font-size: 14.5px; line-height: 1.4; } .pt-premios div + div { border-left: 1px solid var(--massa); }
+.pt-premios b { display: block; font: 500 24px var(--serif); color: var(--vermelho); margin-bottom: 4px; }
+.pt-painel { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--massa); }
+.pt-painel li { display: grid; grid-template-columns: 1.3fr 1fr 28px; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--massa); }
+.pt-painel small { display: block; color: var(--canela); font-size: 13px; }
+.pt-painel b { font: 500 24px var(--serif); text-align: right; }
+.pt-barra { height: 10px; background: var(--massa); } .pt-barra i { display: block; height: 100%; width: 0; background: var(--vermelho); transition: width 1.3s var(--ease); }
+.is-visivel .pt-barra i, .pt-painel.is-visivel .pt-barra i { width: var(--w); }
+.pt-form { display: grid; gap: 14px; margin-top: 18px; }
+.pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
+.pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
+.pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input[type=file] { padding: 10px; font-size: 14px; }
+.pt-form input[type=file]::file-selector-button { border: 0; background: var(--cacau); color: #fff; font: 700 13px var(--sans); padding: 10px 14px; margin-right: 12px; cursor: pointer; border-radius: 999px; }
+.pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+.pt-ok { padding: 14px 16px; background: #E6F0EA; border-left: 3px solid var(--pinheiro); font-size: 14.5px; }
+.pt-galeria { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.pt-galeria li { border: 1px solid var(--massa); background: var(--branco); display: flex; flex-direction: column; }
+.pt-galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--creme); }
+.pt-galeria .linha { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-size: 13px; }
+.pt-galeria button { border: 1px solid var(--cacau); background: none; padding: 6px 10px; font: 700 12px var(--sans); cursor: pointer; min-height: 34px; }
+.pt-galeria button:hover:not(:disabled) { background: var(--cacau); color: #fff; } .pt-galeria button:disabled { opacity: .5; cursor: default; }
+.pt-ganho { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--massa); margin-top: 8px; }
+.pt-ganho div { padding: 18px; } .pt-ganho div + div { border-left: 1px solid var(--massa); }
+.pt-ganho h4 { font: 500 22px var(--serif); margin: 0 0 10px; }
+.pt-ganho ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14.5px; color: var(--canela); line-height: 1.45; }
+.pt-rodape { padding: 24px 0 8px; font-size: 13.5px; color: var(--canela); max-width: 70ch; }
+@media (max-width: 860px) { .pt-sec { grid-template-columns: 1fr; } .pt-indice a { grid-template-columns: 34px 1fr 24px; } .pt-indice small { display: none; } .pt-ganho { grid-template-columns: 1fr; } .pt-ganho div + div { border-left: 0; border-top: 1px solid var(--massa); } .pt-painel li { grid-template-columns: 1fr 28px; } .pt-painel .pt-barra { grid-column: 1 / -1; grid-row: 2; } .pt-hero { padding-top: 104px; } }
+</style><section class="wrap pt-sec" id="ideias" aria-labelledby="ideias-titulo">
+  <div class="revela">
+    <span class="sobretitulo">Proposta 2027 · Pertença e causa social</span>
+    <h2 id="ideias-titulo" class="t-h2">Maria <span class="destaque">Ideias</span></h2>
+    <p class="lead" style="margin-top:14px">Um painel de consumidores, escolhidos por candidatura, cria com a Vieira uma nova Bolacha Maria em edição limitada, com o nome dos criadores na embalagem, à semelhança do que a LEGO faz com os seus fãs.</p>
+    <p class="pt-meta"><strong>Meta proposta</strong>500 candidaturas entre março e abril de 2027 e edição limitada nas lojas até outubro de 2027.</p>
+  </div>
+  <div class="revela">
+    <p class="pt-sub" style="margin-top:0">Como funciona</p>
+    <ol class="pt-lista"><li><strong>Candidaturas.</strong> Indicas com que frequência compras Bolacha Maria, o teu perfil e porque deves ser escolhido.</li><li><strong>Seleção por quotas.</strong> A Vieira escolhe 20 pessoas que representem os segmentos-alvo.</li><li><strong>Workshop de cocriação.</strong> Os 20 criam, na fábrica e com a equipa da Vieira, uma nova Maria: sabor, formato ou embalagem.</li><li><strong>Lançamento.</strong> A edição limitada chega às lojas com o nome, a foto ou a assinatura dos criadores na embalagem.</li><li><strong>Causa social.</strong> Os criadores escolhem uma causa que recebe parte das vendas.</li></ol>
+    <p class="pt-sub">Quem está no painel e porquê</p>
+    <ul class="pt-painel revela"><li><div><strong>Famílias com filhos</strong><small>Principais compradores de Bolacha Maria</small></div><div class="pt-barra"><i style="--w:100.0%"></i></div><b>5</b></li><li><div><strong>Preocupados com a saúde</strong><small>Conhecem as lacunas da gama (integral, sem glúten)</small></div><div class="pt-barra"><i style="--w:100.0%"></i></div><b>5</b></li><li><div><strong>Quem cozinha com Maria</strong><small>Usam a bolacha como ingrediente</small></div><div class="pt-barra"><i style="--w:80.0%"></i></div><b>4</b></li><li><div><strong>Seniores</strong><small>Consumidores habituais, com o chá ou o café</small></div><div class="pt-barra"><i style="--w:60.0%"></i></div><b>3</b></li><li><div><strong>Emigrantes</strong><small>Representam os mercados da saudade</small></div><div class="pt-barra"><i style="--w:60.0%"></i></div><b>3</b></li></ul>
+    <p style="color:var(--canela);font-size:14.5px;margin:12px 0 0">Os consumidores são escolhidos porque representam os segmentos-alvo. Assim, a nova Maria responde a necessidades reais e não apenas às de quem participa mais nas redes sociais.</p>
+    <p class="pt-sub">Candidata-te (demonstração)</p>
+    <form class="pt-form" id="form-ideias" novalidate>
+      <label>Nome<input type="text" id="id-nome" autocomplete="name"></label>
+      <label>Com que frequência compras Bolacha Maria?<select id="id-freq"><option value="">Escolhe</option><option>Todas as semanas</option><option>Todos os meses</option><option>Algumas vezes por ano</option></select></label>
+      <label>O teu perfil<select id="id-seg"><option value="">Escolhe</option><option>Família com filhos</option><option>Preocupado com a saúde</option><option>Quem cozinha com Maria</option><option>Sénior</option><option>Emigrante</option></select></label>
+      <label>Porque deves ser escolhido?<textarea id="id-porque"></textarea></label>
+      <button class="btn btn--primario" type="submit">Enviar candidatura</button>
+      <p class="pt-ok" id="id-msg" hidden></p>
+    </form>
+  </div>
+</section><section class="wrap" aria-labelledby="contacto-titulo" style="padding-inline:0;max-width:calc(var(--max) + 40px);margin-block:clamp(96px,11vw,160px)">
   <div class="contacto-banda bloco-creme revela">
     <h2 id="contacto-titulo">Uma pergunta, uma parceria? <span class="destaque">Fale connosco.</span></h2>
     <a class="btn btn--primario" href="contactos.html">Contactos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -135,18 +214,18 @@
       <p>A história do nosso sabor, <span class="script">desde 1943</span></p>
     </div>
     <div class="rodape__cols">
-      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="produtos.html">Produtos</a><a href="marcas.html">Marcas</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="participa.html">Participa</a><a href="loja.html">Loja solidária</a><a href="natal.html">Natal Vieira</a></div>
-      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="contactos.html#trabalhe-connosco">Trabalhe Connosco</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
+      <div><strong>Site</strong><a href="a-vieira.html">A Vieira</a><a href="marcas.html">Marcas</a><a href="produtos.html">Produtos</a><a href="loja.html">Loja solidária</a><a href="lanche.html">Lanche Português</a><a href="receitas.html">Receitas</a><a href="personalizar.html">Personalizar</a><a href="natal.html">Natal Vieira</a></div>
+      <div><strong>Sobre nós</strong><a href="a-vieira.html#sustentabilidade">Sustentabilidade</a><a href="a-vieira.html#memorias">Galeria de Memórias</a><a href="contactos.html">Contactos</a></div>
       <div><strong>Siga-nos</strong><a href="https://www.instagram.com/vieira_1943/"><svg class="icone-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@vieira_1943</a><span>Vila Nova de Famalicão, Portugal</span></div>
     </div>
   </div>
   <div class="rodape__base">
     <span>© <span data-ano>2026</span> Vieira de Castro — Produtos Alimentares, S.A.</span>
-    <nav aria-label="Informação legal"><a href="contactos.html#privacidade">Política de Privacidade</a><a href="contactos.html#privacidade">Cookies</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
+    <nav aria-label="Informação legal"><a href="contactos.html">Contactos</a><a href="contactos.html#privacidade">Privacidade</a><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações</a></nav>
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091041"></script>
+<script src="js/vieira.js?v=202612091123"></script>
 <script>
 {
   const CATS = {"bolachas": "Bolachas", "chocolates-e-amendoas": "Chocolates e Amêndoas", "rebucados": "Rebuçados", "snacks": "Snacks", "box-natal": "Box Natal"};
@@ -205,11 +284,58 @@
     document.getElementById('janela-extra').textContent = p.extra.join(' ');
     const c = document.getElementById('janela-contem');
     c.innerHTML = p.contem.length ? '<strong style="font-size:14px">Esta box contém</strong><ul class="etiquetas" style="margin-top:10px">' + p.contem.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
-    document.getElementById('janela-loja').href = `https://vieiradecastro.pt/products/${encodeURIComponent(p.id)}`;
     if (typeof janela.showModal === 'function') janela.showModal();
   });
   document.getElementById('janela-fechar').addEventListener('click', () => janela.close());
   janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
+}
+</script><script>
+{
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const hoje = new Date().toISOString().slice(0, 10);
+  /* barras animadas quando entram no ecrã */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visivel'); io.unobserve(e.target); } }), { threshold: 0.3 });
+  document.querySelectorAll('.pt-voto, .pt-painel').forEach((b) => io.observe(b));
+
+  /* galeria de demonstração: votos 1 por dia por foto, guardados só neste telemóvel */
+  const gal = document.getElementById('galeria');
+  if (gal) {
+  let votos = {};
+  try { votos = JSON.parse(localStorage.getItem('vieira-galeria-votos') || '{}'); } catch (e) {}
+  const itens = [{ id: 'ex', src: 'img/bolacha-personalizada.webp', nome: 'Exemplo' }];
+  const pinta = () => {
+    gal.innerHTML = itens.map((i) => {
+      const v = votos[i.id] || { n: 0, d: '' };
+      return `<li><img src="${esc(i.src)}" alt="Criação ${esc(i.nome)}" loading="lazy"><div class="linha"><span>${esc(i.nome)} · <b>${v.n}</b> voto${v.n === 1 ? '' : 's'}</span><button type="button" data-v="${i.id}" ${v.d === hoje ? 'disabled' : ''}>${v.d === hoje ? 'Votado' : 'Votar'}</button></div></li>`;
+    }).join('');
+  };
+  pinta();
+  gal.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return;
+    const id = b.dataset.v, v = votos[id] || { n: 0, d: '' };
+    votos[id] = { n: v.n + 1, d: hoje };
+    try { localStorage.setItem('vieira-galeria-votos', JSON.stringify(votos)); } catch (err) {}
+    pinta();
+  });
+  const fg = document.getElementById('form-galeria'), gm = document.getElementById('gal-msg');
+  fg.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = document.getElementById('galeria-foto').files[0];
+    gm.hidden = false;
+    if (!f) { gm.textContent = 'Escolhe primeiro a foto da tua criação.'; return; }
+    itens.push({ id: 'u' + Date.now(), src: URL.createObjectURL(f), nome: 'A tua Maria' });
+    pinta(); gm.textContent = 'Demonstração: a tua foto aparece na galeria só neste telemóvel. Nada foi enviado.'; fg.reset();
+  });
+  }
+
+  /* candidatura Maria Ideias (simulação) */
+  const fi = document.getElementById('form-ideias'), im = document.getElementById('id-msg');
+  if (fi) fi.addEventListener('submit', (e) => {
+    e.preventDefault(); im.hidden = false;
+    const nome = document.getElementById('id-nome').value.trim(), f = document.getElementById('id-freq').value, s = document.getElementById('id-seg').value, p = document.getElementById('id-porque').value.trim();
+    if (!nome || !f || !s || !p) { im.textContent = 'Preenche todos os campos para a candidatura ficar completa.'; return; }
+    im.textContent = `Obrigada, ${nome}. Demonstração: a tua candidatura como ${s.toLowerCase()} não foi enviada, mas é assim que seria registada.`; fi.reset();
+  });
 }
 </script>
 </body>

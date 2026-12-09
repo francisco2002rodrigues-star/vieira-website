@@ -85,12 +85,13 @@
     contactos: () => `Aqui estão os contactos da Vieira:${lista([
       '<strong>Sede:</strong> Rua do Paço, 514 – Gavião, Apartado 45, 4761-921 V. N. Famalicão · +351 252 309 680 · geral@vieiradecastro.pt',
       '<strong>Loja:</strong> Rua do Paço, 389 – Gavião, 4760-212 V. N. Famalicão · +351 252 309 696 · loja@vieiradecastro.pt'])}Também há um formulário em ${lig('contactos.html', 'Contactos')}.`,
-    comprar: () => `Este site é institucional, por isso não vende diretamente. Podes comprar na <a href="https://vieiradecastro.pt">loja online oficial da Vieira</a> (entregas em Portugal Continental e Ilhas) ou na Loja Vieira, na Rua do Paço, 389, em Vila Nova de Famalicão. Os preços estão na loja oficial.`,
+    comprar: () => `Podes experimentar a ${lig('loja.html', 'Loja solidária')} deste site: escolhes os produtos, vês o carrinho e o Natal Solidário. É uma simulação do projeto, por isso não há pagamentos. Também lá encontras o pacote pequeno com a tua Maria personalizada.`,
+    mimosa: () => `Leite com Bolacha Maria! A proposta <strong>Lanche Português</strong> junta a Vieira e a Mimosa, duas marcas portuguesas: expositor conjunto nos supermercados, desconto cruzado, uma Dupla Sem Lactose e comunicação conjunta. Vê tudo em ${lig('lanche.html', 'Lanche Português')}.`,
     personalizar: () => `Podes criar a tua própria <strong>Bolacha Maria</strong> em ${lig('personalizar.html', 'Personalizar')}: desenhas à mão (ou carregas uma fotografia, ou usas carimbos de Natal), gravas um título até 13 letras, escreves uma dedicatória e escolhes a embalagem. No fim, descarregas a imagem da tua bolacha. É um conceito deste projeto, por isso as encomendas não estão ativas.`,
-    emprego: () => `Para trabalhar na Vieira, vê a secção ${lig('contactos.html#trabalhe-connosco', 'Trabalhe connosco')} — tem a ligação para enviares a tua candidatura.`,
-    gluten: () => 'Toda a gama de <strong>Chocolates e Amêndoas</strong> é isenta de glúten. Para as bolachas, consulta a lista de ingredientes na página de cada produto, na loja oficial.',
-    alergenios: () => 'Os produtos Vieira podem conter alergénios. A lista completa de ingredientes e alergénios está na página de cada produto, na loja oficial. Se tiveres uma alergia, confirma sempre no rótulo.',
-    vegan: () => 'Grande parte dos produtos é adaptada a vegetarianos, e alguns são veganos — por exemplo, a Bolacha Maria Sem Açúcar e a nova Água e Sal de Natal. A informação de cada produto está na loja oficial.',
+    emprego: () => `Para falares com a Vieira sobre trabalho, usa o formulário em ${lig('contactos.html', 'Contactos')}.`,
+    gluten: () => 'Toda a gama de <strong>Chocolates e Amêndoas</strong> é isenta de glúten. Para as bolachas, consulta a lista de ingredientes no rótulo de cada embalagem.',
+    alergenios: () => 'Os produtos Vieira podem conter alergénios. A lista completa de ingredientes e alergénios está no rótulo de cada embalagem. Se tiveres uma alergia, confirma sempre no rótulo.',
+    vegan: () => 'Grande parte dos produtos é adaptada a vegetarianos, e alguns são veganos — por exemplo, a Bolacha Maria Sem Açúcar e a nova Água e Sal de Natal. A informação de cada produto está no rótulo da embalagem.',
     conservar: () => 'Guarda os produtos Vieira em local seco e fresco, ao abrigo da luz solar direta. Assim ficam estaladiços até à última bolacha!',
     ogm: () => 'Todos os produtos Vieira são livres de organismos geneticamente modificados (OGM).',
     reciclar: () => 'Todas as embalagens Vieira são recicláveis. Separa bem os materiais para a reciclagem correr bem — e algumas, como as latas e os tubos, merecem uma segunda vida!',
@@ -119,6 +120,7 @@
     ['natal', ['natal', 'campanha', 'aproxima', 'festas', 'consoada', 'mae natal', 'pai natal', 'dezembro']],
     ['receitas', ['receita', 'receitas', 'sobremesa', 'sobremesas', 'cozinhar', 'doce', 'doces', 'bolo', 'tarte', 'vieira chef', 'chef', 'fazer em casa']],
     ['contactos', ['contacto', 'contactos', 'contato', 'telefone', 'telemovel', 'email', 'mail', 'morada', 'endereco', 'onde ficam', 'localizacao', 'sede', 'ligar', 'falar com', 'fabrica', 'onde fica', 'visitar']],
+    ['mimosa', ['mimosa', 'leite', 'lanche', 'lanche portugues', 'lactogal', 'sem lactose', 'parceria', 'parcerias', 'molhar']],
     ['comprar', ['comprar', 'compra', 'encomendar', 'encomenda', 'preco', 'precos', 'custa', 'custam', 'loja online', 'loja', 'vender', 'vende', 'onde encontro', 'supermercado', 'entregas', 'envio']],
     ['personalizar', ['personalizar', 'personalizada', 'personalizadas', 'personalizacao', 'criar bolacha', 'criar a minha', 'minha bolacha', 'desenhar', 'desenho', 'foto na bolacha', 'nome na bolacha', 'gravar', 'dedicatoria', 'customizar']],
     ['emprego', ['emprego', 'trabalhar', 'trabalho', 'candidatura', 'candidatar', 'vaga', 'vagas', 'recrutamento', 'estagio', 'carreira']],
@@ -187,7 +189,7 @@
       for (const c of chaves) if (contem(txt, palavras, c)) s += c.includes(' ') ? 2.2 : 1;
       if (s > pi) { pi = s; melhorI = nome; }
     }
-    const fortes = ['personalizar', 'sentimento', 'adeus', 'quem', 'contactos', 'comprar', 'emprego', 'gluten', 'alergenios', 'vegan', 'conservar', 'ogm', 'box', 'advento', 'piada', 'fundador', 'sust', 'valores'];
+    const fortes = ['mimosa', 'personalizar', 'sentimento', 'adeus', 'quem', 'contactos', 'comprar', 'emprego', 'gluten', 'alergenios', 'vegan', 'conservar', 'ogm', 'box', 'advento', 'piada', 'fundador', 'sust', 'valores'];
 
     /* 4. Marca */
     let marcaId = null;
@@ -211,7 +213,7 @@
         ola: ['A história da Vieira', 'Box Natal', 'Uma receita'], quem: ['A história da Vieira', 'Receitas', 'Contactos'],
         historia: ['Quem foi o fundador?', 'Valores', 'Galeria de Memórias'], natal: ['Box Natal', 'Calendário do Advento', 'Receitas de Natal'],
         box: ['Calendário do Advento', 'Onde comprar'], receitas: ['Receitas com Maria', 'Receitas com Milenium', 'Receitas com Digestive'],
-        contactos: ['Onde comprar', 'Trabalhar na Vieira'], comprar: ['Contactos', 'Box Natal'],
+        contactos: ['Onde comprar', 'Lanche Português'], comprar: ['Lanche Português', 'Box Natal'], mimosa: ['Onde comprar', 'Receitas com Maria'],
       };
       return { html: T[melhorI](), chips: chipsPor[melhorI] || ['Box Natal', 'Uma receita', 'Contactos'] };
     }
