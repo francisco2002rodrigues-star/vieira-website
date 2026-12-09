@@ -53,3 +53,17 @@
 .mg-cegas .mg-medidor span, .mg-cegas .mg-agulha { opacity: 0; transition: opacity .35s; }
 .mg-cegas .mg-medidor { background: repeating-linear-gradient(45deg, #DCE6F3 0 8px, #EEF4FA 8px 16px); }
 .mg-cegas .mg-escala li { color: transparent; }
+.mg-recorde { flex-wrap: wrap; gap: 8px 18px !important; }
+.mg-recorde span { display: inline-flex; align-items: baseline; gap: 6px; }
+.mg-vidas { gap: 4px !important; align-items: center !important; }
+.mg-vida { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: url(../img/bolacha-maria.webp) center / cover; transition: transform .3s, opacity .3s, filter .3s; }
+.mg-vida.perdida { opacity: .25; filter: grayscale(1); transform: scale(.7) rotate(-30deg); }
+.mg-cena { cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.mg-bolacha { translate: var(--tremor, 0px) 0; }
+.mg-pop { position: absolute; left: 50%; top: 22%; z-index: 5; translate: -50% 0; font: 700 clamp(20px, 5vw, 30px)/1 var(--serif); color: var(--vermelho); text-shadow: 0 2px 0 #fff, 0 0 12px #fff; white-space: nowrap; pointer-events: none; animation: mg-pop 1.1s cubic-bezier(.3,1.4,.5,1) forwards; }
+.mg-pop.bom { color: #3E8A1E; }
+@keyframes mg-pop { 0% { opacity: 0; transform: scale(.4); } 20% { opacity: 1; transform: scale(1.15); } 70% { opacity: 1; transform: translateY(-20px); } 100% { opacity: 0; transform: translateY(-46px); } }
+.mg-abana .mg-cena { animation: mg-abana .4s ease; }
+@keyframes mg-abana { 20% { transform: translateX(-8px) rotate(-1deg); } 40% { transform: translateX(8px) rotate(1deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .mg-abana .mg-cena, .mg-pop { animation: none; } }
+.mg-pop { top: 5%; padding: 8px 14px; background: #fff; border: 2px solid currentColor; text-shadow: none; box-shadow: 0 8px 20px rgba(31, 45, 107, .18); }
