@@ -13,22 +13,40 @@
 .dm-fim .dm-estado { color: var(--vermelho); animation: dm-pulsa 1.2s ease-in-out 3; }
 @keyframes dm-pulsa { 50% { transform: scale(1.04); } }
 
-.dm-mesa { padding: clamp(10px, 1.6vw, 18px); background: #F3E9D8; border: 1px solid rgba(37, 80, 168, .3); box-shadow: 0 30px 60px -30px rgba(31, 45, 107, .45); }
-.dm-tab { --t: min(100%, 560px); position: relative; display: grid; grid-template-columns: repeat(8, 1fr); width: 100%; aspect-ratio: 1; margin-inline: auto; border: 2px solid #2550A8; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-.dm-casa { background: #FBF7EF; border: 0; padding: 0; position: relative; }
-.dm-casa--az { background: linear-gradient(rgba(255, 255, 255, .45), rgba(255, 255, 255, .45)), url(../img/azulejo.svg) center / 100% 100% #fff; cursor: pointer; }
-.dm-casa--az.dm-pode::after { content: ""; position: absolute; inset: 6%; border: 2px dashed rgba(225, 29, 36, .55); border-radius: 50%; }
-.dm-casa--az.dm-sel { box-shadow: inset 0 0 0 3px var(--vermelho); }
-.dm-casa--az.dm-alvo::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: var(--vermelho); opacity: .75; animation: dm-alvo 1s ease-in-out infinite; }
+.dm-ic-leite { width: auto !important; height: 34px !important; }
+/* Mesa e tabuleiro em perspetiva */
+.dm-mesa { position: relative; padding: clamp(12px, 2vw, 22px) clamp(10px, 2vw, 24px); background: radial-gradient(ellipse 80% 70% at 50% 45%, #FBF6EC 0%, #EFE4D0 70%, #E6D7BD 100%); border: 1px solid rgba(37, 80, 168, .18); overflow: hidden; }
+.dm-cena { perspective: 1300px; perspective-origin: 50% 30%; margin: -11% 0 2%; }
+.dm-tab { --inc: 36deg; position: relative; display: grid; grid-template-columns: repeat(8, 1fr); width: 94%; aspect-ratio: 1; margin-inline: auto; transform: rotateX(var(--inc)); transform-origin: 50% 100%; transform-style: preserve-3d; border: 6px solid #FBF7EF; outline: 1.5px solid #2550A8; box-shadow: 0 3px 0 #D8C9AE, 0 8px 0 #C8B796, 0 40px 40px -16px rgba(70, 45, 15, .4); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.dm-casa { background: #F6EEDF; border: 0; padding: 0; position: relative; }
+.dm-casa--az { background: linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .3)), url(../img/azulejo.svg) center / 100% 100% #fff; cursor: pointer; box-shadow: inset 0 0 0 .5px rgba(37, 80, 168, .35); }
+.dm-casa--az.dm-pode::after { content: ""; position: absolute; inset: 8%; border: 2.5px dashed rgba(225, 29, 36, .7); border-radius: 50%; }
+.dm-casa--az.dm-sel { box-shadow: inset 0 0 0 4px var(--vermelho); }
+.dm-casa--az.dm-alvo::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--vermelho); opacity: .8; animation: dm-alvo 1s ease-in-out infinite; }
 @keyframes dm-alvo { 50% { transform: scale(.75); opacity: .45; } }
 
-.dm-peca { position: absolute; width: 12.5%; height: 12.5%; left: calc(var(--c) * 12.5%); top: calc(var(--r) * 12.5%); display: grid; place-items: center; pointer-events: none; transition: left .25s cubic-bezier(.3,.7,.3,1), top .25s cubic-bezier(.3,.7,.3,1); z-index: 2; }
-.dm-peca img { width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(60, 35, 10, .35)); }
-.dm-peca svg { width: 96%; height: 96%; filter: drop-shadow(0 3px 3px rgba(20, 40, 90, .25)); }
-.dm-dama::after { content: "♛"; position: absolute; top: 2%; right: 4%; width: 34%; height: 34%; display: grid; place-items: center; border-radius: 50%; background: var(--espiga); color: var(--cacau); font-size: clamp(9px, 1.6vw, 14px); box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.dm-peca { position: absolute; width: 12.5%; height: 12.5%; left: calc(var(--c) * 12.5%); top: calc(var(--r) * 12.5%); display: grid; place-items: center; pointer-events: none; transform-style: preserve-3d; transition: left .25s cubic-bezier(.3,.7,.3,1), top .25s cubic-bezier(.3,.7,.3,1); z-index: 2; }
+/* Bolacha Maria deitada, com espessura */
+.dm-peca--m img { width: 84%; height: 84%; object-fit: contain; filter: drop-shadow(0 2px 0 #B4762F) drop-shadow(0 3px 0 #9C6226) drop-shadow(0 7px 5px rgba(60, 35, 10, .35)); }
+.dm-peca--m.dm-dama::before { content: ""; position: absolute; inset: 8%; background: url(../img/bolacha-maria.webp) center / contain no-repeat; transform: translate(4%, -16%) rotate(18deg); filter: drop-shadow(0 2px 0 #B4762F) drop-shadow(0 3px 0 #9C6226) drop-shadow(0 5px 4px rgba(60, 35, 10, .3)); }
+/* Pacote de leite Mimosa de pé */
+.dm-peca--l::before { content: ""; position: absolute; left: 22%; right: 22%; top: 44%; height: 22%; border-radius: 50%; background: radial-gradient(rgba(20, 35, 80, .38), transparent 70%); }
+.dm-pe { position: absolute; left: 50%; bottom: 42%; height: 158%; transform-origin: 50% 100%; transform: translateX(-50%) rotateX(calc(-1 * var(--inc, 36deg))); }
+.dm-pe img { display: block; height: 100%; width: auto; filter: drop-shadow(2px 3px 2px rgba(20, 35, 80, .25)); }
+.dm-tab .dm-pe { --inc: 36deg; }
+.dm-peca--l.dm-dama .dm-pe::after { content: "♛"; position: absolute; left: 50%; top: -14%; translate: -50% 0; width: 70%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--espiga); color: var(--cacau); font-size: clamp(8px, 1.4vw, 13px); box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.dm-peca--m.dm-dama::after { content: "♛"; position: absolute; top: -18%; right: 0; width: 34%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--espiga); color: var(--cacau); font-size: clamp(8px, 1.4vw, 13px); box-shadow: 0 2px 4px rgba(0,0,0,.25); transform: rotateX(calc(-1 * 36deg)); }
 .dm-coroa-anim::after { animation: dm-coroa .6s ease-out; }
-@keyframes dm-coroa { from { transform: scale(0) rotate(-90deg); } }
+@keyframes dm-coroa { from { scale: 0; } }
 .dm-sai { animation: dm-sai .38s ease-in forwards; }
-@keyframes dm-sai { to { transform: scale(.2) rotate(40deg); opacity: 0; } }
+@keyframes dm-sai { to { scale: .2; opacity: 0; } }
+
+/* Peças comidas, pousadas na mesa */
+.dm-ganhos { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2px; min-height: clamp(30px, 5vw, 46px); padding-inline: 4%; }
+.dm-ganhos--l { justify-content: flex-end; }
+.dm-ganhos img { height: clamp(28px, 4.4vw, 44px); width: auto; filter: drop-shadow(0 4px 3px rgba(60, 35, 10, .3)); animation: dm-entra .4s cubic-bezier(.3,1.4,.5,1); }
+.dm-ganhos--l img { margin-left: -8px; transform: rotate(-8deg); }
+.dm-ganhos--m img { height: clamp(40px, 6vw, 62px); margin-right: -2px; }
+@keyframes dm-entra { from { transform: translateY(-20px) scale(.6); opacity: 0; } }
 @media (max-width: 860px) { .dm { grid-template-columns: 1fr; } .dm-mesa { order: -1; } }
 @media (prefers-reduced-motion: reduce) { .dm-peca { transition: none; } .dm-casa--az.dm-alvo::after { animation: none; } }

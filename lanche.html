@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091707">
+<link rel="stylesheet" href="css/vieira.css?v=202612091718">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -175,14 +175,14 @@
     <div class="dm__txt revela">
       <span class="lp-sobre">Para jogar ao lanche</span>
       <h2 id="damas-titulo" class="lp-tit">Damas <em>do lanche</em></h2>
-      <p>Bolacha Maria contra leite Mimosa. Tu jogas com as bolachas; quem ficar sem jogadas perde o lanche.</p>
+      <p>Bolacha Maria contra leite Mimosa, num tabuleiro de azulejo. Tu jogas com as bolachas; quem ficar sem jogadas perde o lanche.</p>
       <ul class="dm__regras"><li>Move na diagonal, uma casa para a frente.</li><li>Se puderes comer, tens de comer, e podes saltar várias vezes.</li><li>Ao chegar ao outro lado, a peça passa a dama ♛ e anda para trás também.</li></ul>
       <div class="dm__modos" role="group" aria-label="Modo de jogo"><button type="button" data-modo="pc" aria-pressed="true">Contra o computador</button><button type="button" data-modo="2j" aria-pressed="false">Dois jogadores</button></div>
-      <div class="dm__placar"><span><img src="img/bolacha-maria.webp" alt="Bolachas Maria"> <b data-dm="m">12</b></span><span>×</span><span><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M24 6h12v5c0 3 6 6 6 13v25c0 3-2 5-5 5H23c-3 0-5-2-5-5V24c0-7 6-10 6-13z" fill="#fff" stroke="#9FB3D6" stroke-width="2"/><rect x="23" y="2.5" width="14" height="6" rx="1.6" fill="#1F4FA0"/><path d="M18 32h24v12H18z" fill="#1F4FA0"/></svg><span class="sr-only">Garrafas de leite Mimosa</span> <b data-dm="l">12</b></span></div>
+      <div class="dm__placar"><span><img src="img/bolacha-maria.webp" alt="Bolachas Maria"> <b data-dm="m">12</b></span><span>×</span><span><img class="dm-ic-leite" src="img/mimosa-leite.webp" alt="Pacotes de leite Mimosa"> <b data-dm="l">12</b></span></div>
       <p class="dm-estado" aria-live="polite"></p>
       <button type="button" class="dm__novo" data-novo>Novo jogo</button>
     </div>
-    <div class="dm-mesa revela"><div class="dm-tab" role="grid" aria-label="Tabuleiro de damas"></div></div>
+    <div class="dm-mesa revela"><div class="dm-ganhos dm-ganhos--l" data-g="l" aria-hidden="true"></div><div class="dm-cena"><div class="dm-tab" role="grid" aria-label="Tabuleiro de damas"></div></div><div class="dm-ganhos dm-ganhos--m" data-g="m" aria-hidden="true"></div></div>
   </div>
 </section>
 
@@ -229,7 +229,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091707"></script>
-<link rel="stylesheet" href="css/damas.css?v=202612091707"><script src="js/damas.js?v=202612091707"></script>
+<script src="js/vieira.js?v=202612091718"></script>
+<link rel="stylesheet" href="css/damas.css?v=202612091718"><script src="js/damas.js?v=202612091718"></script>
 </body>
 </html>

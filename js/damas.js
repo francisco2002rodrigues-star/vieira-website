@@ -88,7 +88,7 @@
         let el = pecas.get(id);
         if (!el) { el = document.createElement('span'); el.className = 'dm-peca'; tab.appendChild(el); pecas.set(id, el); }
         el.className = 'dm-peca ' + (b[i] > 0 ? 'dm-peca--m' : 'dm-peca--l') + (Math.abs(b[i]) === 2 ? ' dm-dama' : '');
-        if (!el.innerHTML) el.innerHTML = b[i] > 0 ? '<img src="img/bolacha-maria.webp" alt="" draggable="false">' : GARRAFA;
+        if (!el.innerHTML) el.innerHTML = b[i] > 0 ? '<img src="img/bolacha-maria.webp" alt="" draggable="false">' : '<span class="dm-pe"><img src="img/mimosa-leite.webp" alt="" draggable="false"></span>';
         pos(el, i);
       }
       pecas.forEach((el, id) => { if (!vivos.has(id)) { el.classList.add('dm-sai'); setTimeout(() => el.remove(), 380); pecas.delete(id); } });
@@ -101,6 +101,9 @@
       });
       const n = (s) => b.filter((v) => lado(v) === s).length;
       contaM.textContent = n(MARIA); contaL.textContent = n(LEITE);
+      const g = (sel2, k, html) => { const el = raiz.querySelector(sel2); if (el && el.children.length !== k) el.innerHTML = Array.from({ length: k }, () => html).join(''); };
+      g('[data-g="l"]', 12 - n(MARIA), '<img src="img/bolacha-maria.webp" alt="">');
+      g('[data-g="m"]', 12 - n(LEITE), '<img src="img/mimosa-leite.webp" alt="">');
     };
     const fala = (t) => {
       if (t) { estado.textContent = t; return; }
