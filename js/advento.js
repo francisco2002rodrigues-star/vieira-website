@@ -100,7 +100,7 @@
       <p class="sp-nota">Experiência demonstrativa: no protótipo não há prémios reais. Na campanha, os prémios seriam limitados e nem todos os participantes ganhariam.</p>`,
     final: (d) => `<div class="sp-final"><div class="sp-final__neve" aria-hidden="true"></div><span class="script">Feliz Natal</span>
       <p>${esc(d.texto)}</p><small>${esc(d.assinatura)}</small>
-      <div class="sp-acoes"><button class="btn btn--primario" type="button" data-partilha>Partilhar a mensagem</button><a class="btn btn--secundario" href="natal.html#box-natal" data-cta>Ver a Box Natal</a></div></div>`,
+      <div class="sp-acoes"><button class="btn btn--primario" type="button" data-partilha>Partilhar a mensagem</button><a class="btn btn--secundario" href="index.html#box-natal" data-cta>Ver a Box Natal</a></div></div>`,
   };
 
   /* jogos */
@@ -196,7 +196,7 @@
     }
   });
 
-  /* QR Code único da embalagem: natal.html?qr=1#calendario abre a janela de hoje */
+  /* QR Code único da embalagem: index.html?qr=1#calendario abre a janela de hoje */
   const q = new URLSearchParams(location.search);
   const pedido = Number(q.get('dia'));
   if (q.get('qr') || pedido) {

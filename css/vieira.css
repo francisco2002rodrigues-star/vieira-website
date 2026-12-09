@@ -476,3 +476,10 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
 .azulejo-fundo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/azulejo.svg) repeat center / 56px 56px; opacity: .05; }
 .azulejo-cantos { position: relative; isolation: isolate; }
 .azulejo-cantos::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/azulejo.svg) repeat center / 48px 48px; opacity: .14; -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); }
+
+/* Friso do menu ao estilo do azulejo do saco de Natal */
+.cabecalho { background-color: rgba(247, 239, 225, .96); padding-bottom: calc(12px + 18px); }
+.cabecalho::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 0 0 4px 4px; background: #FBF7EF url(../img/azulejo.svg) repeat-x left center / 18px 18px; opacity: .8; pointer-events: none; }
+.cabecalho.is-sobre-vermelho::after { display: none; }
+.cabecalho.is-sobre-vermelho { padding-bottom: 22px; }
+@media (max-width: 1080px) { .cabecalho { padding-bottom: calc(7px + 14px); } .cabecalho::after { height: 14px; background-size: 14px 14px; } }

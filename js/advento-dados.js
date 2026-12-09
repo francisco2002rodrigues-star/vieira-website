@@ -266,7 +266,7 @@ window.ADVENTO = {
    "texto": "Uma bolacha sabe sempre melhor a dois. Hoje, guarda um momento para quem é da tua família, de sangue ou de coração. Neste Natal, a Vieira aproxima.",
    "cta": {
     "texto": "Escolher uma Box Natal",
-    "href": "natal.html#box-natal"
+    "href": "index.html#box-natal"
    },
    "n": 11,
    "mini": "Digestive Aveia Pepitas de Chocolate",
@@ -665,5 +665,5 @@ window.ADVENTO = {
    "gesto": "Senta-te à mesa. Estamos mais perto."
   }
  ],
- "qr": "natal.html?qr=1#calendario"
+ "qr": "index.html?qr=1#calendario"
 };
