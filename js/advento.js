@@ -26,11 +26,13 @@
   if (modo !== 'demo') modo = 'campanha';
   let abertas = ls.get('vieira-advento', []);
   const premios = ls.get('vieira-advento-premios', {});
-  const limite = () => modo === 'demo' ? 24 : (mes === 11 ? Math.min(diaMes, 24) : 0);
+  const ATE = 10; modo = 'campanha';
+  const limite = () => ATE;
   const lista = $('#janelas'), estado = $('#cal-estado');
   const guarda = () => { ls.set('vieira-advento', abertas); ls.set('vieira-advento-modo', modo); };
 
   const texto = () => {
+    if (!estado) return;
     const l = limite(), n = abertas.filter((x) => x <= l).length;
     if (modo === 'demo') estado.textContent = `Modo demonstração: todas as janelas podem ser abertas. ${n} de 24 abertas.`;
     else if (!l) estado.textContent = 'Modo campanha: as janelas abrem uma por dia, de 1 a 24 de dezembro.';
@@ -39,7 +41,7 @@
   const desenha = () => {
     const l = limite();
     lista.innerHTML = DIAS.map((d) => {
-      const n = d.n, bloq = n > l, hojeE = modo === 'campanha' && mes === 11 && n === diaMes;
+      const n = d.n, bloq = n > l, hojeE = n === ATE;
       const cls = ['jan', 'cat-' + d.cat, bloq ? 'is-bloq' : '', abertas.includes(n) && !bloq ? 'is-aberta' : '', hojeE ? 'is-hoje' : ''].join(' ');
       return `<li><button type="button" class="${cls}" data-n="${n}" aria-label="${bloq ? `Dia ${n}, abre a ${n} de dezembro` : `Abrir o dia ${n}: ${CURTO[d.cat]}`}"><span class="jan__dentro">${ic(d.cat)}<i>${CURTO[d.cat]}</i></span><span class="jan__f" aria-hidden="true">${n}</span></button></li>`;
     }).join('');
@@ -85,21 +87,21 @@
       <p class="sp-texto sp-texto--curto">${esc(d.texto)}</p>
       <div class="sp-receita"><div><h4>Ingredientes</h4><ul>${d.ings.map((x) => `<li>${esc(x)}</li>`).join('')}${d.mais_ings ? `<li class="mais">e mais ${d.mais_ings}</li>` : ''}</ul></div>
       <div><h4>Preparação</h4><ol>${d.passos.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${d.mais_passos ? `<p class="mais">e mais ${d.mais_passos} passo${d.mais_passos > 1 ? 's' : ''}</p>` : ''}</div></div>
-      ${d.sugestao ? '<p class="sp-nota">Sugestão da campanha, não é uma receita oficial Vieira Chef.</p>' : ''}${cta(d)}`,
+${cta(d)}`,
     mensagem: (d) => `<blockquote class="sp-mensagem"><span class="script">${esc(d.titulo)}</span><p>${esc(d.texto)}</p></blockquote>${cta(d)}`,
     combinacoes: (d) => `<p class="sp-texto">${esc(d.texto)}</p><ul class="sp-combos">${d.combos.map((c) => `<li><span class="sp-bebida" aria-hidden="true">${c.ic}</span><img src="${esc(c.bolacha.img)}" alt=""><div><strong>${esc(c.bebida)} + ${esc(c.bolacha.nome)}</strong><span>${esc(c.txt)}</span></div></li>`).join('')}</ul>${cta(d)}`,
     galeria: (d) => `<p class="sp-texto">${esc(d.texto)}</p><div class="sp-galeria" tabindex="0" aria-label="Fotografias do arquivo">${d.fotos.map((f) => `<figure><img src="${esc(f.img)}" alt="" loading="lazy"><figcaption>${esc(f.txt)}</figcaption></figure>`).join('')}</div>
       <p class="sp-desliza">Desliza para ver mais →</p>${cta(d)}`,
     desconto: (d) => `<p class="sp-texto">${esc(d.texto)}</p>
       <div class="sp-cupao"><div class="sp-cupao__esq">${ic('desconto')}<b>Oferta</b><small>${esc(d.selo)}</small></div>
-        <div class="sp-cupao__dir"><small>Código demonstrativo</small><code>${esc(d.codigo)}</code><button type="button" data-copia="${esc(d.codigo)}">Copiar código</button></div></div>
+        <div class="sp-cupao__dir"><small>Código</small><code>${esc(d.codigo)}</code><button type="button" data-copia="${esc(d.codigo)}">Copiar código</button></div></div>
       <ul class="sp-produtos">${d.produtos.map((p) => `<li><img src="${esc(p.img)}" alt=""><span>${esc(p.nome)}</span></li>`).join('')}</ul>
-      <p class="sp-nota">Exemplo demonstrativo: o valor e as condições da oferta seriam definidos pela Vieira.</p>${cta(d)}`,
+${cta(d)}`,
     jogo: (d) => `<p class="sp-texto">${esc(d.texto)}</p><div class="sp-jogo" data-jogo></div>`,
     premio: (d) => `<p class="sp-texto">${esc(d.texto)}</p>
       <div class="sp-premio" data-premio><button type="button" class="parte" data-abre-premio aria-label="Partir a bolacha e descobrir o prémio"><span class="parte__m parte__m--e"><img src="img/bolacha-maria.webp" alt=""></span><span class="parte__m parte__m--d"><img src="img/bolacha-maria.webp" alt=""></span></button>
       <p class="sp-dica">Clica na bolacha para a partir e descobrir o prémio</p></div>
-      ${d.certo ? '' : '<p class="sp-nota">Experiência demonstrativa: no protótipo não há prémios reais. Na campanha, os prémios seriam limitados e nem todos os participantes ganhariam.</p>'}`,
+`,
     final: (d) => `<div class="sp-final"><div class="sp-final__neve" aria-hidden="true"></div><span class="script">Feliz Natal</span>
       <p>${esc(d.texto)}</p><small>${esc(d.assinatura)}</small>
       <div class="sp-acoes"><button class="btn btn--primario" type="button" data-partilha>Partilhar a mensagem</button><a class="btn btn--secundario" href="index.html#box-natal" data-cta>Ver a Box Natal</a></div></div>`,
@@ -140,11 +142,11 @@
     const mostra = (ganhou) => {
       el.innerHTML = ganhou
         ? (d.certo ? `<div class="sp-ganhou"><img class="sp-tote" src="${esc(d.img)}" alt="Tote bag Vieira Bolacha Maria, edição especial de Natal"><span class="script">É tua!</span><p>Ganhaste <strong>${esc(d.premio)}</strong>.</p></div>`
-          : `<div class="sp-ganhou"><img src="${esc(d.img)}" alt=""><span class="script">Parabéns!</span><p>Neste exemplo, ganhaste <strong>${esc(d.premio)}</strong>.</p></div>`)
+          : `<div class="sp-ganhou"><img src="${esc(d.img)}" alt=""><span class="script">Parabéns!</span><p>Ganhaste <strong>${esc(d.premio)}</strong>.</p></div>`)
         : `<div class="sp-perdeu"><span class="sp-perdeu__ic" aria-hidden="true">✦</span><strong>Desta vez não foi…</strong><p>Mas amanhã há uma nova janela à tua espera.</p></div>`;
-      if (!d.certo) el.insertAdjacentHTML('beforeend', `<button type="button" class="sp-outro" data-outro>Ver o resultado ${ganhou ? 'não vencedor' : 'vencedor'} (demonstração)</button>`);
+      if (false) el.insertAdjacentHTML('beforeend', `<button type="button" class="sp-outro" data-outro>Ver o resultado ${ganhou ? 'não vencedor' : 'vencedor'} (demonstração)</button>`);
       if (ganhou) celebra(cor, true);
-      if (!d.certo) el.querySelector('[data-outro]').addEventListener('click', () => mostra(!ganhou));
+      if (false) el.querySelector('[data-outro]').addEventListener('click', () => mostra(!ganhou));
     };
     if (!d.certo && premios[d.n] !== undefined) { mostra(premios[d.n]); return; }
     el.querySelector('[data-abre-premio]').addEventListener('click', (e) => {
@@ -176,7 +178,7 @@
     const n = Number(b.dataset.n);
     if (b.classList.contains('is-bloq')) {
       b.classList.remove('is-treme'); void b.offsetWidth; b.classList.add('is-treme');
-      estado.textContent = modo === 'campanha' ? `A janela ${n} só abre a ${n} de dezembro. Para ver todas, usa o Modo demonstração.` : '';
+      if (estado) estado.textContent = `A janela ${n} só abre a ${n} de dezembro.`;
       return;
     }
     if (!abertas.includes(n)) { abertas.push(n); guarda(); b.classList.add('is-aberta'); texto(); setTimeout(() => abre(n), calmo ? 0 : 650); }
@@ -205,9 +207,9 @@
   if (q.get('qr') || pedido) {
     setTimeout(() => {
       $('#calendario').scrollIntoView();
-      const n = pedido || (modo === 'campanha' && mes === 11 && diaMes <= 24 ? diaMes : 0);
+      const n = pedido || ATE;
       if (n >= 1 && n <= limite()) { if (!abertas.includes(n)) { abertas.push(n); guarda(); desenha(); } abre(n); }
-      else if (n) estado.textContent = `A janela ${n} só abre a ${n} de dezembro.`;
+      else if (n && estado) estado.textContent = `A janela ${n} só abre a ${n} de dezembro.`;
     }, 500);
   } else if (location.hash === '#calendario') setTimeout(() => $('#calendario').scrollIntoView(), 300);
 }
