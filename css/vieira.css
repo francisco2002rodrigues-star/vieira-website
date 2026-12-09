@@ -547,3 +547,5 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
 }
 .cabecalho.is-sobre-vermelho .cabecalho__logo img { width: 56px; }
 .cabecalho.is-sobre-vermelho .menu-btn { background: var(--cacau); color: #fff; }
+.nsol__parceiro { display: inline-block; margin: 0 0 16px; padding: 8px 14px; border: 1.5px solid #2550A8; color: #2550A8; font-size: 15px; background: linear-gradient(rgba(251, 247, 239, .9), rgba(251, 247, 239, .9)), url(../img/azulejo.svg) 0 0 / 20px 20px; }
+.nsol__parceiro strong { color: var(--cacau); }
