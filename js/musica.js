@@ -3,7 +3,7 @@
 {
   const D = window.MUSICA || { geral: {}, receitas: {} };
   const LINK = 'https://open.spotify.com/playlist/1qEMcU1xfnM1zzW7yKkdEg';
-  const FAIXAS = [['All I Want for Christmas Is You', 'Mariah Carey', '04:01'], ['Santa Tell Me', 'Ariana Grande', '03:24'], ['Jingle Bell Rock', 'Bobby Helms', '02:10'], ['Snowman', 'Sia', '02:45'], ["Rockin' Around The Christmas Tree", 'Brenda Lee', '02:06']];
+  const FAIXAS = [["All I Want for Christmas Is You", "Mariah Carey", "04:01"], ["Santa Tell Me", "Ariana Grande", "03:24"], ["Jingle Bell Rock", "Bobby Helms", "02:10"], ["Snowman", "Sia", "02:45"], ["Rockin' Around The Christmas Tree", "Brenda Lee", "02:06"], ["Holly Jolly Christmas", "Michael Bublé", "02:01"], ["Underneath the Tree", "Kelly Clarkson", "03:49"], ["Feliz Navidad", "José Feliciano", "03:02"], ["Let It Snow! Let It Snow! Let It Snow!", "Dean Martin", "01:57"], ["Sleigh Ride", "The Ronettes", "03:06"], ["Winter Wonderland - Spotify Singles Holiday", "Laufey", "02:12"], ["The Christmas Song (Merry Christmas To You)", "Nat King Cole", "03:12"], ["Christmas (Baby Please Come Home)", "Darlene Love", "02:46"]];
   const semSpotify = /claudeusercontent\.com$|claude\.ai$/.test(location.hostname) || /[?&]cartao=1/.test(location.search);
   const embed = (url) => {
     const m = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|track|album)\/([A-Za-z0-9]+)/.exec(url || '');
@@ -14,7 +14,7 @@
     <div class="spc${compacto ? ' spc--c' : ''}">
       <div class="spc__topo">
         <img class="spc__capa" src="img/playlist-natal.webp" alt="" width="360" height="360">
-        <div class="spc__info"><strong>Playlist de Natal - Vieira</strong><span>Playlists de Natal</span></div>
+        <div class="spc__info"><strong>Playlist de Natal - Vieira</strong><span>Playlists de Natal · ${FAIXAS.length} músicas</span></div>
         <span class="spc__logo">${LOGO}</span>
         <a class="spc__play" href="${LINK}" target="_blank" rel="noopener" aria-label="Ouvir a playlist no Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
       </div>

@@ -17,7 +17,7 @@
 .spc__play { position: absolute; right: 22px; bottom: 22px; width: 54px; height: 54px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .2s; }
 .spc__play:hover { transform: scale(1.06); }
 .spc__play svg { width: 24px; height: 24px; fill: #2E211B; margin-left: 3px; }
-.spc__lista { list-style: none; margin: 0; padding: 6px 0; background: #5A1608; }
+.spc__lista { list-style: none; margin: 0; padding: 6px 0; background: #5A1608; max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; }
 .spc__lista a { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 10px 22px; color: #fff; text-decoration: none; }
 .spc__lista a:hover { background: rgba(255,255,255,.06); }
 .spc__n { color: #F2B9A8; font-size: 14px; text-align: center; }
