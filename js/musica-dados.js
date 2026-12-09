@@ -4,7 +4,7 @@
    O que ficar vazio ('') não aparece no site. */
 window.MUSICA = {
   /* Playlist para quando se fazem os doces e sobremesas de Natal (aparece na página Natal e em todas as receitas) */
-  geral: { titulo: 'Doces de Natal', url: '' },
+  geral: { titulo: 'Doces de Natal', url: 'https://open.spotify.com/playlist/1qEMcU1xfnM1zzW7yKkdEg' },
 
   /* Uma playlist ou música para cada tempo de cozinha (em minutos) */
   tempos: { 20: '', 30: '', 45: '', 60: '' },
