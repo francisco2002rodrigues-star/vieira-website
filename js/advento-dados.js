@@ -173,34 +173,6 @@ window.ADVENTO = {
    "gesto": "Pergunta aos avós como era o Natal deles."
   },
   {
-   "tipo": "premio",
-   "cat": "premio",
-   "etiqueta": "Prémio instantâneo",
-   "titulo": "Abre a caixa do dia 7",
-   "texto": "Hoje podes ganhar uma caixa de bolachas Vieira. Abre a caixa e descobre o resultado.",
-   "premio": "uma caixa de bolachas Vieira",
-   "img": "img/produtos/bolachas-maria-300g-natal.webp",
-   "n": 7,
-   "mini": "Wafers Chocolate",
-   "gesto": "Faz uma videochamada com quem está longe."
-  },
-  {
-   "tipo": "curiosidade",
-   "cat": "conteudo",
-   "etiqueta": "Conhece as bolachas",
-   "titulo": "Digestive Thins",
-   "texto": "As Digestivas da Vieira em versão extra fina: crocantes, estaladiças e com cereais integrais.",
-   "img": "img/produtos/bolachas-digestive-thins-tradicional-174g.webp",
-   "img_produto": true,
-   "cta": {
-    "texto": "Ver produtos",
-    "href": "produtos.html"
-   },
-   "n": 8,
-   "mini": "Milenium Nata",
-   "gesto": "Deixa um bilhete simpático a alguém de casa."
-  },
-  {
    "tipo": "receita",
    "cat": "conteudo",
    "etiqueta": "Para partilhar em família",
@@ -226,6 +198,35 @@ window.ADVENTO = {
     "texto": "Ver receita completa",
     "href": "receitas.html?r=pudim-de-bolacha-maria"
    },
+   "n": 7,
+   "mini": "Wafers Chocolate",
+   "gesto": "Faz uma videochamada com quem está longe."
+  },
+  {
+   "tipo": "curiosidade",
+   "cat": "conteudo",
+   "etiqueta": "Conhece as bolachas",
+   "titulo": "Digestive Thins",
+   "texto": "As Digestivas da Vieira em versão extra fina: crocantes, estaladiças e com cereais integrais.",
+   "img": "img/produtos/bolachas-digestive-thins-tradicional-174g.webp",
+   "img_produto": true,
+   "cta": {
+    "texto": "Ver produtos",
+    "href": "produtos.html"
+   },
+   "n": 8,
+   "mini": "Milenium Nata",
+   "gesto": "Deixa um bilhete simpático a alguém de casa."
+  },
+  {
+   "tipo": "premio",
+   "cat": "premio",
+   "etiqueta": "Prémio do dia",
+   "titulo": "Hoje há prémio garantido",
+   "texto": "A porta 9 traz um presente a sério: a tote bag Vieira, edição especial de Natal. Abre a caixa e vê que é tua.",
+   "premio": "a tote bag Vieira, edição especial de Natal",
+   "img": "img/tote-vieira.svg",
+   "certo": true,
    "n": 9,
    "mini": "Maria Sem Açúcar",
    "gesto": "Prepara uma receita Vieira Chef a quatro mãos."
