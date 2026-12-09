@@ -5,3 +5,28 @@
 @keyframes nota { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -3px; rotate: 8deg; } }
 .cm__player { display: block; width: 100%; border: 0; border-radius: 12px; background: #6E1E0E; }
 @media (prefers-reduced-motion: reduce) { .cm__nota { animation: none; } }
+/* Cartão ao estilo Spotify (quando o leitor oficial não carrega) */
+.spc { background: #7A2412; color: #fff; border-radius: 14px; overflow: hidden; }
+.spc__topo { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; padding: 22px; }
+.spc__capa { width: clamp(96px, 16vw, 150px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.spc__info { display: grid; gap: 6px; padding-right: 40px; }
+.spc__info strong { font: 800 clamp(19px, 2.4vw, 30px)/1.1 var(--sans); letter-spacing: -.01em; }
+.spc__info span { color: #F2B9A8; font-size: 15px; }
+.spc__logo { position: absolute; top: 18px; right: 18px; width: 26px; height: 26px; }
+.spc__logo svg { width: 100%; height: 100%; display: block; }
+.spc__play { position: absolute; right: 22px; bottom: 22px; width: 54px; height: 54px; border-radius: 50%; background: #fff; display: grid; place-items: center; transition: transform .2s; }
+.spc__play:hover { transform: scale(1.06); }
+.spc__play svg { width: 24px; height: 24px; fill: #2E211B; margin-left: 3px; }
+.spc__lista { list-style: none; margin: 0; padding: 6px 0; background: #5A1608; }
+.spc__lista a { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 10px 22px; color: #fff; text-decoration: none; }
+.spc__lista a:hover { background: rgba(255,255,255,.06); }
+.spc__n { color: #F2B9A8; font-size: 14px; text-align: center; }
+.spc__f { display: grid; min-width: 0; }
+.spc__f b { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spc__f small { color: #F2B9A8; font-size: 13px; }
+.spc__d { font-size: 14px; font-variant-numeric: tabular-nums; }
+.spc--c .spc__topo { padding: 14px; gap: 14px; }
+.spc--c .spc__capa { width: 88px; }
+.spc--c .spc__info strong { font-size: 18px; }
+.spc--c .spc__play { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+@media (max-width: 560px) { .spc__topo { padding: 16px; gap: 14px; } .spc__capa { width: 96px; } .spc__play { width: 48px; height: 48px; right: 16px; bottom: 16px; } .spc__lista a { padding: 10px 16px; } }
