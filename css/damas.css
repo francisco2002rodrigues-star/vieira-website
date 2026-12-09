@@ -50,3 +50,5 @@
 @keyframes dm-entra { from { transform: translateY(-20px) scale(.6); opacity: 0; } }
 @media (max-width: 860px) { .dm { grid-template-columns: 1fr; } .dm-mesa { order: -1; } }
 @media (prefers-reduced-motion: reduce) { .dm-peca { transition: none; } .dm-casa--az.dm-alvo::after { animation: none; } }
+.dm__frase { font: 500 clamp(19px, 1.9vw, 23px)/1.4 var(--serif) !important; color: var(--marinho) !important; }
+.dm-mesa { position: relative; }

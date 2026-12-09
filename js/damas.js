@@ -108,8 +108,11 @@
     const fala = (t) => {
       if (t) { estado.textContent = t; return; }
       const quem = vez === MARIA ? 'Bolacha Maria' : 'Leite Mimosa';
-      const obrig = jogadas(b, vez).some((j) => j.caps.length) ? ' Tens de comer!' : '';
-      estado.textContent = modo === 'pc' ? (vez === MARIA ? 'É a tua vez (Bolacha Maria).' + obrig : 'O leite Mimosa está a pensar…') : `Vez de: ${quem}.${obrig}`;
+      const obrig = jogadas(b, vez).some((j) => j.caps.length) ? ' Tens de comer! Nham.' : '';
+      const sorte = (l) => l[Math.floor(Math.random() * l.length)];
+      estado.textContent = modo === 'pc'
+        ? (vez === MARIA ? sorte(['É a tua vez, bolacha!', 'Vai, Maria! A tua vez.', 'Molha a coragem e joga.']) + obrig : sorte(['O leite está a pensar… 🥛', 'O leite está a fazer espuma de tanto pensar…', 'Hmm… o leite não tem pressa.']))
+        : `Vez de: ${quem}.${obrig}`;
     };
 
     const joga = (j) => {
@@ -122,12 +125,19 @@
         const nb = aplica(b, j), d = j.caminho[j.caminho.length - 1];
         ids[d] = id; ids[j.de] = 0; j.caps.forEach((c) => { ids[c] = 0; });
         if (Math.abs(b[j.de]) === 1 && Math.abs(nb[d]) === 2) { el.classList.add('dm-coroa-anim'); }
+        if (j.caps.length) {
+          const bolha = document.createElement('span');
+          bolha.className = 'dm-nham' + (b[j.de] < 0 ? ' dm-nham--l' : '');
+          const frases = b[j.de] > 0 ? ['Nham!', 'Crunch!', 'Molhado e comido!'] : ['Glup!', 'Splash!', 'Ups, foi-se a bolacha!'];
+          bolha.textContent = (j.caps.length > 1 ? `${j.caps.length}× ` : '') + frases[Math.floor(Math.random() * frases.length)];
+          raiz.querySelector('.dm-mesa').appendChild(bolha); setTimeout(() => bolha.remove(), 1150);
+        }
         b = nb; sel = null; vez = -vez; ocupado = false;
         const resto = jogadas(b, vez);
         if (!resto.length) {
           fim = true; desenha();
           const ganhou = -vez;
-          fala(modo === 'pc' ? (ganhou === MARIA ? 'Ganhaste! A Bolacha Maria ficou com o lanche. 🍪' : 'O leite Mimosa ganhou desta vez. Mais uma?') : (ganhou === MARIA ? 'A Bolacha Maria ganhou!' : 'O leite Mimosa ganhou!'));
+          fala(modo === 'pc' ? (ganhou === MARIA ? 'Ganhaste! A Bolacha Maria ficou com o lanche todo. 🍪' : 'O leite ganhou desta vez… Desforra?') : (ganhou === MARIA ? 'A Bolacha Maria ganhou!' : 'O leite Mimosa ganhou!'));
           raiz.classList.add('dm-fim');
           return;
         }

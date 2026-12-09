@@ -257,6 +257,14 @@
     document.body.appendChild(dados);
   }
 
+  /* Mimos: pequenos detalhes engraçados em todas as páginas */
+  {
+    const c = document.createElement('link');
+    c.rel = 'stylesheet'; c.href = 'css/mimo.css?v=' + VERSAO;
+    c.onload = () => { const m = document.createElement('script'); m.src = 'js/mimo.js?v=' + VERSAO; document.body.appendChild(m); };
+    document.head.appendChild(c);
+  }
+
   /* Ano no rodapé */
   for (const el of document.querySelectorAll('[data-ano]')) el.textContent = String(new Date().getFullYear());
 }

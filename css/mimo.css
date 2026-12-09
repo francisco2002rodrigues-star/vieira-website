@@ -1,0 +1,28 @@
+/* Migalhas */
+.migalha { position: fixed; z-index: 200; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 40% 60% 55% 45%; background: #D9A35B; box-shadow: inset -1px -1px 0 #B07A36; pointer-events: none; animation: migalha .75s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes migalha { to { transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(var(--r)); opacity: 0; } }
+
+/* Bolacha «voltar ao topo» */
+.bolacha-topo { position: fixed; left: clamp(12px, 2vw, 24px); bottom: clamp(14px, 2.4vw, 26px); z-index: 60; width: 58px; height: 58px; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none; transition: opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+.bolacha-topo.visivel { opacity: 1; transform: none; pointer-events: auto; }
+.bolacha-topo img { width: 100%; height: 100%; display: block; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(0 2px 0 #B4762F) drop-shadow(0 8px 10px rgba(60, 35, 10, .3)); }
+.bolacha-topo span { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 0; padding: 3px 8px; border-radius: 3px; background: var(--cacau); color: var(--farinha); font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.bolacha-topo:hover span, .bolacha-topo:focus-visible span { opacity: 1; }
+.bolacha-topo:hover img { animation: trinca .5s ease; }
+@keyframes trinca { 40% { transform: rotate(var(--rot, 0deg)) scale(1.1); } }
+body:has(.lj-barra.is-ativa) .bolacha-topo { display: none; }
+@media (max-width: 560px) { .bolacha-topo { width: 48px; height: 48px; } }
+
+/* Rodapé: logótipo que salta e bolachinhas */
+.rodape__marca img { cursor: pointer; transition: transform .25s; }
+.rodape__marca img:hover { transform: rotate(-6deg) scale(1.04); }
+.rodape__marca img.salta { animation: salta .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes salta { 30% { transform: translateY(-14px) rotate(8deg) scale(1.08); } 60% { transform: translateY(0) rotate(-4deg); } }
+.bolachinha { position: fixed; z-index: 200; width: 34px; height: 34px; margin: -17px; pointer-events: none; animation: bolachinha 1.25s cubic-bezier(.25,.6,.4,1) forwards; filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); }
+@keyframes bolachinha { 0% { transform: translate(0, 0) scale(.4); } 45% { transform: translate(calc(var(--dx) * .6), var(--dy)) rotate(calc(var(--r) * .5)) scale(1); } 100% { transform: translate(var(--dx), 220px) rotate(var(--r)) scale(.9); opacity: 0; } }
+.rodape__mimo { margin: 4px 0 0; font-size: 14px; color: #CDBBA4; }
+
+/* Bolha «Nham!» no jogo */
+.dm-nham { position: absolute; z-index: 5; left: 50%; top: 40%; translate: -50% -50%; padding: 8px 16px; border-radius: 999px; background: var(--vermelho); color: #fff; font: 800 clamp(16px, 2.4vw, 22px) var(--sans); box-shadow: 0 10px 24px rgba(0,0,0,.25); pointer-events: none; animation: nham 1.1s cubic-bezier(.3,1.5,.5,1) forwards; }
+.dm-nham--l { background: #2550A8; }
+@keyframes nham { 0% { scale: .3; opacity: 0; } 20% { scale: 1.1; opacity: 1; } 70% { scale: 1; opacity: 1; } 100% { scale: .9; opacity: 0; translate: -50% -90%; } }
