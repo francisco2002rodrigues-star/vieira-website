@@ -539,3 +539,11 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
   .banner-mimosa { grid-template-columns: 1fr auto; grid-template-areas: "img img" "duo duo" "txt seta"; row-gap: 16px; }
   .banner-mimosa__img { width: 100%; max-width: 360px; }
 }
+
+/* barra do menu em azulejo */
+.cabecalho, .cabecalho.is-sobre-vermelho {
+  background: linear-gradient(rgba(244, 240, 228, .9), rgba(244, 240, 228, .9)), url(../img/azulejo.svg) 0 0 / 30px 30px #f4f0e4;
+  border-bottom: 3px solid #2550A8; color: var(--cacau); padding-block: 12px; box-shadow: 0 10px 30px rgba(46, 33, 27, .12);
+}
+.cabecalho.is-sobre-vermelho .cabecalho__logo img { width: 56px; }
+.cabecalho.is-sobre-vermelho .menu-btn { background: var(--cacau); color: #fff; }
