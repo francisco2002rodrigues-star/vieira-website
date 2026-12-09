@@ -67,3 +67,11 @@
 @keyframes mg-abana { 20% { transform: translateX(-8px) rotate(-1deg); } 40% { transform: translateX(8px) rotate(1deg); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .mg-abana .mg-cena, .mg-pop { animation: none; } }
 .mg-pop { top: 5%; padding: 8px 14px; background: #fff; border: 2px solid currentColor; text-shadow: none; box-shadow: 0 8px 20px rgba(31, 45, 107, .18); }
+/* o copo foge */
+.mg-cena { --cx: 0%; --bx: 0%; }
+.mg-copo { left: calc(16% + var(--cx)); right: calc(16% - var(--cx)); }
+.mg-bolacha, .mg-pedaco { left: calc(28% + var(--bx)); }
+.mg-gota { left: calc(50% + var(--bx)); }
+.mg-cena.molha.fora .mg-bolacha { top: 12%; }
+.mg-cena.fora .mg-bolacha img { filter: drop-shadow(0 18px 14px rgba(225, 29, 36, .35)); }
+.mg-cena { width: 100%; }

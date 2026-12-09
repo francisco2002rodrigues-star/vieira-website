@@ -22,6 +22,14 @@
 
     let estado = 'pronto', t0 = 0, raf = 0, nivel = 1, vidas = 3, pontos = 0, combo = 0, melhor = 0;
     let base = 900, w = 900, foge = 0, fase = 0, vel = 1, onda = 0, cegas = false, LIM = [900, 1800, FUNDO];
+    /* o copo foge: a bolacha segue o dedo e só molha quando está por cima do copo */
+    let cx = 0, alvo = 0, bx = 0, proxSalto = 0, corre = 0, tol = 14, acc = 0, ultimo = 0, fora = 0, mente = false;
+    const poe = () => { cena.style.setProperty('--cx', cx.toFixed(2) + '%'); cena.style.setProperty('--bx', bx.toFixed(2) + '%'); };
+    const segue = (e) => {
+      if (estado !== 'molhar') return;
+      const r = cena.getBoundingClientRect();
+      bx = Math.max(-30, Math.min(30, ((e.clientX - r.left) / r.width - .5) * 100));
+    };
     try { melhor = +localStorage.getItem('vieira-mergulho-pontos') || 0; } catch (e) {}
 
     const placar = () => {
@@ -47,6 +55,10 @@
       vel = 1.05 + Math.min(nivel - 1, 8) * .14;
       onda = nivel >= 2 ? 160 + nivel * 35 : 0;
       cegas = nivel >= 4;
+      corre = nivel >= 2 ? Math.min(.11, .035 + nivel * .012) : 0;   /* rapidez do copo */
+      tol = Math.max(8, 15 - nivel);                               /* folga para acertar no copo */
+      mente = nivel >= 5;                                          /* o copo foge da bolacha */
+      cx = alvo = bx = 0; poe();
       LIM = zonaEm(0); desenhaZona(); placar();
     };
     const efetivo = (ms) => ms * vel + (onda ? onda * Math.sin(ms / 230) + onda * .5 * Math.sin(ms / 97) : 0);
@@ -66,7 +78,20 @@
     };
 
     const passo = () => {
-      const real = performance.now() - t0, ms = efetivo(real);
+      const agora = performance.now(), dt = Math.min(50, agora - ultimo); ultimo = agora;
+      const real = agora - t0;
+      if (corre) {
+        if (agora > proxSalto) {
+          proxSalto = agora + 500 + Math.random() * (1300 - nivel * 70);
+          alvo = mente ? (bx > 0 ? -1 : 1) * (10 + Math.random() * 16) : (Math.random() - .5) * 52;
+        }
+        cx += (alvo - cx) * corre * (dt / 16);
+      }
+      const dentro = Math.abs(bx - cx) < tol;
+      cena.classList.toggle('fora', !dentro);
+      if (dentro) { acc += dt; fora = 0; } else { fora += dt; if (fora > 1100) { acaba(false, true); return; } }
+      poe();
+      const ms = efetivo(acc);
       LIM = zonaEm(real); desenhaZona();
       agulha.style.left = (Math.min(1, ms / MAX) * 100) + '%';
       cena.style.setProperty('--m', Math.min(1, ms / FUNDO).toFixed(3));
@@ -78,19 +103,20 @@
     };
     const comeca = () => {
       if (estado !== 'pronto') return;
-      estado = 'molhar'; t0 = performance.now();
+      estado = 'molhar'; t0 = ultimo = performance.now(); acc = 0; fora = 0; proxSalto = t0 + 350;
       cena.classList.remove('trincada', 'partida', 'nova'); cena.classList.add('molha');
-      res.textContent = cegas ? 'Às cegas… confia na bolacha!' : 'A molhar… larga na zona verde!';
+      res.textContent = corre ? (cegas ? 'Às cegas e o copo a fugir… boa sorte!' : 'Persegue o copo com o dedo e larga na zona verde!') : 'A molhar… larga na zona verde!';
       bot.lastChild.textContent = 'Larga para tirar';
       setTimeout(() => gotas(), 260);
       raf = requestAnimationFrame(passo);
     };
-    const acaba = (afundou) => {
+    const acaba = (afundou, fugiu) => {
       if (estado !== 'molhar') return;
       cancelAnimationFrame(raf);
-      const real = performance.now() - t0, ms = efetivo(real);
+      const real = performance.now() - t0, ms = efetivo(acc);
       LIM = zonaEm(real); desenhaZona();
-      const z = afundou ? 3 : zona(ms);
+      cena.classList.remove('fora');
+      const z = afundou ? 3 : fugiu ? 0 : zona(ms);
       estado = 'fim';
       raiz.classList.remove('mg-cegas'); cena.style.setProperty('--tremor', '0px');
       agulha.style.left = (Math.min(1, ms / MAX) * 100) + '%';
@@ -107,11 +133,11 @@
         cena.classList.add('trincada'); vibra(30);
         pop(`${nota} +${ganho}${combo > 1 ? ` ×${(1 + (combo - 1) * .5).toFixed(1)}` : ''}`, true);
         if (window.migalhas) { const r = cena.getBoundingClientRect(); window.migalhas(r.left + r.width * .62, r.top + r.height * .12, 10 + combo * 3); }
-        extra = ` Nível ${nivel}${nivel === 2 ? ': agora a zona foge!' : nivel === 4 ? ': agora é às cegas!' : '.'}`;
+        extra = ` Nível ${nivel}${nivel === 2 ? ': agora o copo foge, persegue-o!' : nivel === 4 ? ': agora é às cegas!' : nivel === 5 ? ': o copo agora foge de ti!' : '.'}`;
       } else {
         combo = 0; vidas--; vibra([60, 40, 60]);
         raiz.classList.remove('mg-abana'); void raiz.offsetWidth; raiz.classList.add('mg-abana');
-        pop(z === 3 ? 'SPLASH!' : z === 0 ? 'Crua!' : 'Mole!', false);
+        pop(fugiu ? 'O copo fugiu!' : z === 3 ? 'SPLASH!' : z === 0 ? 'Crua!' : 'Mole!', false);
         extra = vidas > 1 ? ` Restam ${vidas} bolachas.` : vidas === 1 ? " Resta 1 bolacha. Última!" : "";
       }
       if (pontos > melhor) { melhor = pontos; try { localStorage.setItem('vieira-mergulho-pontos', melhor); } catch (e) {} }
@@ -120,7 +146,7 @@
         bot.lastChild.textContent = 'Abrir pacote novo';
         estado = 'gameover';
       } else {
-        res.textContent = sorte(FRASES[z]) + extra;
+        res.textContent = (fugiu ? sorte(['O copo fugiu e a Maria ficou a ver navios.', 'Perdeste o copo de vista! A Maria ficou seca.', 'Esse copo é mais rápido que tu. Por agora.']) : sorte(FRASES[z])) + extra;
         bot.lastChild.textContent = 'Carrega para a próxima';
       }
       raiz.classList.toggle('mg-ganhou', z === 1);
@@ -145,7 +171,8 @@
     };
     const solta = () => { carregado = false; acaba(false); };
     [bot, cena].forEach((el) => {
-      el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) {} prime(); });
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (er) {} prime(); setTimeout(() => segue(e), 0); });
+      el.addEventListener('pointermove', segue);
       ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => el.addEventListener(ev, solta));
       el.addEventListener('contextmenu', (e) => e.preventDefault());
     });
