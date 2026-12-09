@@ -86,7 +86,8 @@
       '<strong>Sede:</strong> Rua do Paço, 514 – Gavião, Apartado 45, 4761-921 V. N. Famalicão · +351 252 309 680 · geral@vieiradecastro.pt',
       '<strong>Loja:</strong> Rua do Paço, 389 – Gavião, 4760-212 V. N. Famalicão · +351 252 309 696 · loja@vieiradecastro.pt'])}Também há um formulário em ${lig('contactos.html', 'Contactos')}.`,
     comprar: () => `Podes experimentar a ${lig('loja.html', 'Loja solidária')} deste site: escolhes os produtos, vês o carrinho e o Natal Solidário. É uma simulação do projeto, por isso não há pagamentos. Também lá encontras o pacote pequeno com a tua Maria personalizada.`,
-    mimosa: () => `Leite com Bolacha Maria! A proposta <strong>Lanche Português</strong> junta a Vieira e a Mimosa, duas marcas portuguesas: expositor conjunto nos supermercados, desconto cruzado, uma Dupla Sem Lactose e comunicação conjunta. Vê tudo em ${lig('lanche.html', 'Lanche Português')}.`,
+    mimosa: () => `Leite com Bolacha Maria: o par mais antigo da cozinha portuguesa! No <strong>Lanche Português</strong>, a Vieira e a Mimosa ficam lado a lado no supermercado, levar os dois dá desconto e há leite Mimosa Sem Lactose para ninguém ficar de fora. Vê tudo em ${lig('lanche.html', 'Lanche Português')}.`,
+    jogo: () => `Gostas de jogar? Em ${lig('lanche.html#damas', 'Lanche Português')} há <strong>Damas do lanche</strong>, Bolacha Maria contra leite Mimosa, e o <strong>Mergulho perfeito</strong>: tens de molhar a Maria no leite sem a deixar afundar. Aviso: é viciante.`,
     personalizar: () => `Podes criar a tua própria <strong>Bolacha Maria</strong> em ${lig('personalizar.html', 'Personalizar')}: desenhas à mão (ou carregas uma fotografia, ou usas carimbos de Natal), gravas um título até 13 letras, escreves uma dedicatória e escolhes a embalagem. No fim, descarregas a imagem da tua bolacha. É um conceito deste projeto, por isso as encomendas não estão ativas.`,
     emprego: () => `Para falares com a Vieira sobre trabalho, usa o formulário em ${lig('contactos.html', 'Contactos')}.`,
     gluten: () => 'Toda a gama de <strong>Chocolates e Amêndoas</strong> é isenta de glúten. Para as bolachas, consulta a lista de ingredientes no rótulo de cada embalagem.',
@@ -99,6 +100,10 @@
       'Sabes porque é que a Bolacha Maria nunca se zanga? Porque é sempre muito… <em>bem-disposta ao pequeno-almoço</em>!',
       'O que disse a Bolacha Maria ao copo de leite? «Contigo até me desfaço!»',
       'Porque é que os Flocos de Neve vão sempre embrulhados? Para não se constiparem no inverno!',
+      'Qual é o desporto preferido da Bolacha Maria? Mergulho. Em leite, claro.',
+      'O que disse a Água e Sal à Cream Cracker? «Contigo, tudo fica mais crocante.»',
+      'Porque é que a Bolacha Maria não vai ao ginásio? Porque já está sempre em forma… redonda!',
+      'Sabes qual é a bolacha mais organizada? A Princesa: tem tudo em sortido!',
     ]),
     obrigado: () => escolhe(['De nada! Se precisares, estou aqui ao lado, a tostar devagarinho.', 'Foi um prazer! Boas festas e um Natal cheio de sabor.']),
     adeus: () => 'Até já! Boas festas — e não te esqueças de deixar uma bolacha ao lado do leite para o Pai Natal.',
@@ -130,7 +135,8 @@
     ['conservar', ['conservar', 'guardar', 'validade', 'humidade']],
     ['ogm', ['ogm', 'transgenico', 'geneticamente']],
     ['reciclar', ['reciclar', 'reciclavel', 'reciclaveis', 'reciclagem', 'ecoponto']],
-    ['piada', ['piada', 'anedota', 'graca', 'engracada', 'rir']],
+    ['piada', ['piada', 'anedota', 'graca', 'engracada', 'rir', 'diverte', 'aborrecido']],
+    ['jogo', ['jogo', 'jogar', 'jogos', 'damas', 'mergulho', 'brincar']],
     ['obrigado', ['obrigado', 'obrigada', 'obg', 'agradeco', 'fixe', 'top', 'perfeito', 'otimo']],
     ['adeus', ['adeus', 'tchau', 'xau', 'ate logo', 'ate ja', 'bye']],
   ];
@@ -210,10 +216,11 @@
 
     if (melhorI && pi >= 1) {
       const chipsPor = {
-        ola: ['A história da Vieira', 'Box Natal', 'Uma receita'], quem: ['A história da Vieira', 'Receitas', 'Contactos'],
+        ola: ['A história da Vieira', 'Box Natal', 'Conta uma piada'], quem: ['A história da Vieira', 'Receitas', 'Contactos'],
         historia: ['Quem foi o fundador?', 'Valores', 'Galeria de Memórias'], natal: ['Box Natal', 'Calendário do Advento', 'Receitas de Natal'],
         box: ['Calendário do Advento', 'Onde comprar'], receitas: ['Receitas com Maria', 'Receitas com Milenium', 'Receitas com Digestive'],
-        contactos: ['Onde comprar', 'Lanche Português'], comprar: ['Lanche Português', 'Box Natal'], mimosa: ['Onde comprar', 'Receitas com Maria'],
+        contactos: ['Onde comprar', 'Lanche Português'], comprar: ['Lanche Português', 'Box Natal'], mimosa: ['Quero jogar', 'Receitas com Maria'],
+        piada: ['Outra piada!', 'Quero jogar'], jogo: ['Conta uma piada', 'Lanche Português'],
       };
       return { html: T[melhorI](), chips: chipsPor[melhorI] || ['Box Natal', 'Uma receita', 'Contactos'] };
     }
@@ -324,7 +331,7 @@
     if (aberta && !iniciada) {
       iniciada = true;
       msgMaria('Olá! Sou a <strong>Maria</strong>, a Mãe Natal da Vieira — tenho a forma da bolacha mais querida de Portugal. Pergunta-me o que quiseres sobre a Vieira, os produtos, as receitas ou o Natal.');
-      mostraChips(['Criar a minha bolacha', 'A história da Vieira', 'Box Natal', 'Uma receita']);
+      mostraChips(['Criar a minha bolacha', 'A história da Vieira', 'Box Natal', 'Conta uma piada']);
     }
     if (aberta) setTimeout(() => input.focus(), 50); else abrir.focus();
   };
