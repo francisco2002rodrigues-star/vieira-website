@@ -477,10 +477,19 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
 .azulejo-cantos { position: relative; isolation: isolate; }
 .azulejo-cantos::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/azulejo.svg) repeat center / 48px 48px; opacity: .14; -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); }
 
-/* Friso do menu ao estilo do azulejo do saco de Natal */
-.cabecalho { background-color: rgba(247, 239, 225, .96); padding-bottom: calc(12px + 18px); }
-.cabecalho::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18px; border-radius: 0 0 4px 4px; background: #FBF7EF url(../img/azulejo.svg) repeat-x left center / 18px 18px; opacity: .8; pointer-events: none; }
-.cabecalho.is-sobre-vermelho::after { display: none; }
-.cabecalho.is-sobre-vermelho { padding-bottom: 22px; }
-@media (max-width: 1080px) { .cabecalho { padding-bottom: calc(7px + 14px); } .cabecalho::after { height: 14px; background-size: 14px 14px; } }
+/* Botões do menu em azulejo (estilo do saco de Natal) */
+.cabecalho { background-color: rgba(247, 239, 225, .96); }
+.cabecalho__nav { gap: 8px; align-items: center; }
+.cabecalho__nav a, .cabecalho.is-sobre-vermelho .cabecalho__nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: 2px; color: var(--cacau);
+  border: 1px solid rgba(37, 80, 168, .32);
+  background: linear-gradient(rgba(251, 247, 239, .84), rgba(251, 247, 239, .84)), url(../img/azulejo.svg) 0 0 / 20px 20px;
+  transition: background .25s, color .25s, border-color .25s;
+}
+.cabecalho__nav a::after { display: none; }
+.cabecalho__nav a:hover { background: linear-gradient(rgba(251, 247, 239, .66), rgba(251, 247, 239, .66)), url(../img/azulejo.svg) 0 0 / 20px 20px; border-color: rgba(37, 80, 168, .6); }
+.cabecalho__nav a[aria-current="page"], .cabecalho.is-sobre-vermelho .cabecalho__nav a[aria-current="page"] {
+  color: #fff; border-color: #2550A8;
+  background: linear-gradient(rgba(37, 80, 168, .86), rgba(37, 80, 168, .86)), url(../img/azulejo.svg) 0 0 / 20px 20px #fff;
+}
 .cabecalho__acoes { min-width: 56px; justify-content: flex-end; }

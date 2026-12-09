@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091648">
+<link rel="stylesheet" href="css/vieira.css?v=202612091706">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -169,6 +169,7 @@
 .solidario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 24px 32px; border-radius: 4px; background: var(--creme); }
 .solidario p { font-size: 16px; max-width: 46em; }
 .nsol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.nsol { align-items: end; } .nsol .lead { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.55; border-top: 1.5px solid var(--cacau); padding-top: 18px; }
 .nsol__num { font: 500 clamp(120px, 18vw, 240px)/.85 var(--serif); color: var(--pinheiro); letter-spacing: -.04em; }
 .nsol__num small { font: 700 14px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--canela); display: block; margin-top: 12px; letter-spacing: .14em; }
 .nsol__lista { list-style: none; margin: 24px 0 0; padding: 0; border-bottom: 1px solid var(--massa); }
@@ -329,13 +330,6 @@
     </div>
     <div class="revela">
       <p class="lead">A Vieira paga refeições de Natal a pessoas com necessidades, em parceria com uma instituição de apoio social. Não custa nada a mais a quem compra.</p>
-      <ol class="nsol__lista">
-        <li><b>Início de dezembro</b><span>A Vieira anuncia o compromisso nas embalagens, no site e nas redes sociais.</span></li>
-        <li><b>Antes do Natal</b><span>Como as refeições são no dia de Natal, a Vieira adianta à instituição o valor estimado e acerta a diferença em janeiro.</span></li>
-        <li><b>24 e 25 de dezembro</b><span>A instituição prepara e entrega as refeições.</span></li>
-        <li><b>Em janeiro</b><span>A Vieira publica no site o valor final doado e o número de refeições entregues.</span></li>
-      </ol>
-      <p class="nsol__h2h"><strong>Tudo às claras.</strong> Em janeiro ficas a saber quanto foi doado, a quem e quantas refeições chegaram à mesa.</p>
     </div>
   </div>
 </section>
@@ -389,7 +383,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091648"></script>
-<link rel="stylesheet" href="css/advento.css?v=202612091648"><script src="js/advento-dados.js?v=202612091648"></script><script src="js/advento.js?v=202612091648"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
+<script src="js/vieira.js?v=202612091706"></script>
+<link rel="stylesheet" href="css/advento.css?v=202612091706"><script src="js/advento-dados.js?v=202612091706"></script><script src="js/advento.js?v=202612091706"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
 </body>
 </html>

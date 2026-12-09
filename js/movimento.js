@@ -5,10 +5,6 @@
   if (!calmo && 'IntersectionObserver' in window) {
     doc.classList.add('js-mov');
 
-    /* 1. Barra de progresso */
-    const barra = document.createElement('div');
-    barra.className = 'progresso'; barra.setAttribute('aria-hidden', 'true'); barra.innerHTML = '<i></i>';
-    document.body.prepend(barra);
 
     /* 2. Entradas: etiquetar blocos e dar índice dentro de cada grupo */
     const grupos = [
@@ -71,8 +67,6 @@
     let agendado = false;
     const frame = () => {
       agendado = false;
-      const h = doc.scrollHeight - innerHeight;
-      barra.firstChild.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h).toFixed(4) : 0);
       const vh = innerHeight;
       for (const [el, f] of alvosPx) {
         const r = el.getBoundingClientRect();
