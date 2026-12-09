@@ -79,7 +79,7 @@
     advento: () => `O <strong>Calendário do Advento Vieira</strong> tem 24 mini bolachas e 24 surpresas digitais. No site, cada porta guarda também um pequeno gesto para aproximar quem gostamos — abre-se uma por dia até ao Natal, em ${lig('index.html#advento', 'Calendário do Advento')}.`,
     box: () => {
       const bs = D.produtos.filter((p) => p.cat === 'box-natal');
-      return `Há quatro <strong>Box Natal</strong> solidárias:${lista(bs.map((b) => `<strong>${esc(b.nome.replace('Box Natal ', ''))}</strong>: ${esc(b.contem.join(', '))}`))}Por cada box, <strong>1 € é destinado à Operação Nariz Vermelho</strong>. Vê-as em ${lig('index.html#box-natal', 'Box Natal')}.`;
+      return `Há quatro <strong>Box Natal</strong> solidárias:${lista(bs.map((b) => `<strong>${esc(b.nome.replace('Box Natal ', ''))}</strong>: ${esc(b.contem.join(', '))}`))}Por cada box, <strong>1 € reverte para o Banco Alimentar</strong>. Vê-as em ${lig('index.html#box-natal', 'Box Natal')}.`;
     },
     receitas: () => `Tenho ${D.receitas.length} receitas Vieira Chef. Algumas: ${D.receitas.slice(0, 5).map((r) => esc(r.titulo)).join(', ')}… Diz-me o nome de uma, ou a bolacha que tens em casa (Maria, Milenium ou Digestive), e eu dou-te os ingredientes. Todas estão em ${lig('receitas.html', 'Receitas')}.`,
     contactos: () => `Aqui estão os contactos da Vieira:${lista([
@@ -121,7 +121,7 @@
     ['sust', ['sustentabilidade', 'sustentavel', 'ambiente', 'ambiental', 'plastico', 'planeta', 'corantes', 'natural', 'upcycling', 'reutilizavel', 'futuro']],
     ['memorias', ['memorias', 'galeria', 'fotografias', 'fotos', 'arquivo', 'livro', '75 anos']],
     ['advento', ['calendario', 'advento', 'porta', 'portas', 'gesto']],
-    ['box', ['box', 'boxes', 'cabaz', 'cabazes', 'prenda', 'prendas', 'presente', 'presentes', 'oferecer', 'solidaria', 'solidarias', 'nariz vermelho', 'magia', 'amizade']],
+    ['box', ['box', 'boxes', 'cabaz', 'cabazes', 'prenda', 'prendas', 'presente', 'presentes', 'oferecer', 'solidaria', 'solidarias', 'nariz vermelho', 'banco alimentar', 'magia', 'amizade']],
     ['natal', ['natal', 'campanha', 'aproxima', 'festas', 'consoada', 'mae natal', 'pai natal', 'dezembro']],
     ['receitas', ['receita', 'receitas', 'sobremesa', 'sobremesas', 'cozinhar', 'doce', 'doces', 'bolo', 'tarte', 'vieira chef', 'chef', 'fazer em casa']],
     ['contactos', ['contacto', 'contactos', 'contato', 'telefone', 'telemovel', 'email', 'mail', 'morada', 'endereco', 'onde ficam', 'localizacao', 'sede', 'ligar', 'falar com', 'fabrica', 'onde fica', 'visitar']],
