@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082224">
+<link rel="stylesheet" href="css/vieira.css?v=202612090912">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -122,6 +122,8 @@
 .campo-cria textarea { min-height: 120px; resize: vertical; }
 .campo-cria input:focus, .campo-cria textarea:focus { outline: none; border-color: var(--cacau); background: var(--branco); }
 .contador { font-size: 13px; color: var(--canela); text-align: right; }
+.pacote-cv { display: block; width: 100%; height: auto; margin-top: 8px; }
+.final__cena { display: flex; flex-direction: column; align-items: center; }
 .embalagens { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
 .emb { position: relative; border-radius: 4px; border: 1.5px solid var(--massa); background: var(--farinha); padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left; font: inherit; color: inherit; }
 .emb strong { font: 500 19px/1.2 var(--serif); }
@@ -155,7 +157,7 @@
 <dialog class="ajuste" id="ajuste" aria-labelledby="ajuste-t">
   <div class="ajuste__corpo">
     <h2 id="ajuste-t">Encaixa o desenho no círculo</h2>
-    <p class="ajuste__dica">Arrasta a foto e usa o zoom até a linha da folha ficar em cima do círculo tracejado.</p>
+    <p class="ajuste__dica" id="aj-msg">Arrasta a foto e usa o zoom até a linha da folha ficar em cima do círculo tracejado.</p>
     <div class="ajuste__telas">
       <canvas id="ajuste-tela" width="720" height="720" aria-label="Foto da folha para ajustar"></canvas>
       <figure><canvas id="ajuste-prev" width="240" height="240" aria-hidden="true"></canvas><figcaption>Traços encontrados</figcaption></figure>
@@ -252,7 +254,7 @@
   </div>
 
   <div class="final" id="vista-final" hidden>
-    <div class="final__cena"><img id="final-img" alt="A tua Bolacha Maria personalizada"></div>
+    <div class="final__cena"><img id="final-img" alt="A tua Bolacha Maria personalizada"><canvas id="final-pacote" class="pacote-cv" role="img" aria-label="Pacote pequeno de Bolacha Maria com o teu desenho"></canvas></div>
     <div style="display:flex;flex-direction:column;gap:22px">
       <div>
         <span class="sobretitulo">A tua criação</span>
@@ -264,11 +266,11 @@
         <li><span>Embalagem</span><strong id="final-emb"></strong></li>
       </ul>
       <div class="acoes">
-        <a class="btn btn--primario" id="descarregar" href="#" download="a-minha-bolacha-maria.png">Descarregar imagem</a>
+        <a class="btn btn--secundario" id="descarregar" href="#" download="a-minha-bolacha-maria.png">Descarregar imagem</a>
         <button class="btn btn--secundario" type="button" id="voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Voltar ao desenho</button>
-        <button class="btn btn--secundario" type="button" id="completar">Completar pedido</button>
+        <button class="btn btn--primario" type="button" id="completar">Juntar ao carrinho · 2,49 €</button>
       </div>
-      <p class="aviso-cria" id="aviso-pedido" hidden role="status">Este é um conceito do projeto académico: as encomendas de bolachas personalizadas não estão ativas. Podes descarregar a imagem e partilhá-la.</p>
+      <p class="aviso-cria" id="aviso-pedido" hidden role="status"></p>
     </div>
   </div>
 </section>
@@ -293,7 +295,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082224"></script>
-<script src="js/bolacha.js?v=202612082224"></script>
+<script src="js/vieira.js?v=202612090912"></script>
+<script src="js/pacote.js"></script><script src="js/bolacha.js?v=202612090912"></script>
 </body>
 </html>

@@ -314,9 +314,9 @@
 
   /* embalagens (conceito) */
   const EMB = [
-    ['Pacote clássico', '6 bolachas, em papel como o da Maria de sempre', '<rect x="6" y="12" width="88" height="56" rx="8" fill="#E11D24"/><rect x="6" y="12" width="14" height="56" fill="#A3121A"/><rect x="80" y="12" width="14" height="56" fill="#A3121A"/><circle cx="50" cy="40" r="16" fill="#EBC889"/>'],
-    ['Caixa de oferta', '12 bolachas e o postal, com laço', '<rect x="10" y="24" width="80" height="50" rx="4" fill="#F6EFE4" stroke="#C98B3C" stroke-width="3"/><rect x="45" y="24" width="10" height="50" fill="#E11D24"/><path d="M50 24c-10-14-24-10-18-2 3 4 12 2 18 2 6 0 15 2 18-2 6-8-8-12-18 2z" fill="#E11D24"/>'],
-    ['Lata de Natal', '24 bolachas numa lata para guardar', '<rect x="20" y="10" width="60" height="64" rx="6" fill="#1D5A3D"/><rect x="18" y="8" width="64" height="12" rx="4" fill="#D9B36A"/><circle cx="50" cy="46" r="15" fill="#EBC889" stroke="#D9B36A" stroke-width="3"/>'],
+    ['Pacote pequeno', 'Bolachas Maria com o teu desenho · 2,49 € na loja', '<rect x="6" y="12" width="88" height="56" rx="8" fill="#E11D24"/><rect x="6" y="12" width="14" height="56" fill="#A3121A"/><rect x="80" y="12" width="14" height="56" fill="#A3121A"/><circle cx="50" cy="40" r="16" fill="#EBC889"/>'],
+    ['Caixa de oferta', 'Conceito: 12 bolachas e o postal, com laço', '<rect x="10" y="24" width="80" height="50" rx="4" fill="#F6EFE4" stroke="#C98B3C" stroke-width="3"/><rect x="45" y="24" width="10" height="50" fill="#E11D24"/><path d="M50 24c-10-14-24-10-18-2 3 4 12 2 18 2 6 0 15 2 18-2 6-8-8-12-18 2z" fill="#E11D24"/>'],
+    ['Lata de Natal', 'Conceito: 24 bolachas numa lata para guardar', '<rect x="20" y="10" width="60" height="64" rx="6" fill="#1D5A3D"/><rect x="18" y="8" width="64" height="12" rx="4" fill="#D9B36A"/><circle cx="50" cy="46" r="15" fill="#EBC889" stroke="#D9B36A" stroke-width="3"/>'],
   ];
   let emb = 0;
   const embEl = document.getElementById('embalagens');
@@ -339,11 +339,25 @@
     document.getElementById('postal').hidden = !d;
     document.getElementById('final-dedicatoria').textContent = d;
     document.getElementById('aviso-pedido').hidden = true;
+    const pc = document.getElementById('final-pacote'), bJ = document.getElementById('completar');
+    pc.hidden = emb !== 0; bJ.hidden = emb !== 0;
+    if (emb === 0 && window.desenhaPacote) window.desenhaPacote(pc, url);
+    if (emb !== 0) { document.getElementById('aviso-pedido').hidden = false; document.getElementById('aviso-pedido').textContent = 'A caixa e a lata são conceitos do projeto. Para comprar, escolhe o pacote pequeno.'; }
     vEd.hidden = true; vFi.hidden = false;
     document.getElementById('editor').scrollIntoView({ behavior: 'smooth' });
   });
   document.getElementById('voltar').addEventListener('click', () => { vFi.hidden = true; vEd.hidden = false; document.getElementById('editor').scrollIntoView({ behavior: 'smooth' }); });
-  document.getElementById('completar').addEventListener('click', () => { document.getElementById('aviso-pedido').hidden = false; });
+  document.getElementById('completar').addEventListener('click', () => {
+    const p = document.createElement('canvas'); p.width = p.height = 360;
+    p.getContext('2d').drawImage(saida, 0, 0, 360, 360);
+    try {
+      localStorage.setItem('vieira-pers', JSON.stringify({ img: p.toDataURL('image/png'), titulo: titulo.value.trim(), acab: acabamento }));
+      const c = JSON.parse(localStorage.getItem('vieira-cesto') || '{}'); c.personalizada = (c.personalizada || 0) + 1;
+      localStorage.setItem('vieira-cesto', JSON.stringify(c));
+    } catch (e) {}
+    const a = document.getElementById('aviso-pedido'); a.hidden = false;
+    a.innerHTML = 'Pacote juntado ao carrinho. <a href="loja.html#pedido" style="text-decoration:underline;font-weight:700">Ver o carrinho na Loja</a>';
+  });
 
   /* ---------- folha impressa: fotografia do desenho em papel ---------- */
   {
@@ -390,14 +404,38 @@
           const m = (R_DESENHO + 6) * 2; px2.drawImage(tinta, C - m / 2, C - m / 2, m, m, 0, 0, 240, 240);
         }, 140);
       };
+      /* encontra o círculo impresso da folha: o anel escuro mais nítido da foto */
+      const detecta = (img) => {
+        const M = 320, k = M / Math.max(img.width, img.height);
+        const w = Math.round(img.width * k), h = Math.round(img.height * k);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, w, h);
+        const d = g.getImageData(0, 0, w, h).data, E = new Float32Array(w * h);
+        for (let i = 0; i < w * h; i++) E[i] = 1 - (d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11) / 255;
+        const at = (x, y) => { x |= 0; y |= 0; return x < 0 || y < 0 || x >= w || y >= h ? 0 : E[y * w + x]; };
+        const A = 72, cs = Array.from({ length: A }, (_, i) => Math.cos(i * 2 * Math.PI / A)), sn = Array.from({ length: A }, (_, i) => Math.sin(i * 2 * Math.PI / A));
+        const nota = (x, y, r) => { let on = 0, fora = 0, min = 9; for (let i = 0; i < A; i++) { const v = at(x + cs[i] * r, y + sn[i] * r); on += v; if (v < min) min = v; fora += at(x + cs[i] * (r - 3), y + sn[i] * (r - 3)) + at(x + cs[i] * (r + 3), y + sn[i] * (r + 3)); } return (on - fora / 2) / A + min * .5; };
+        const m = Math.min(w, h); let best = { s: -1 };
+        for (let r = m * .16; r < m * .48; r += 2) for (let y = h * .2; y < h * .8; y += 3) for (let x = w * .2; x < w * .8; x += 3) {
+          const sc = nota(x, y, r); if (sc > best.s) best = { s: sc, x, y, r };
+        }
+        for (let pass = 0; pass < 2; pass++) { const b = best; for (let r = b.r - 2; r <= b.r + 2; r += .5) for (let y = b.y - 3; y <= b.y + 3; y += .5) for (let x = b.x - 3; x <= b.x + 3; x += .5) { const sc = nota(x, y, r); if (sc > best.s) best = { s: sc, x, y, r }; } }
+        return best.s > .12 ? { x: best.x / k, y: best.y / k, r: best.r / k } : null;
+      };
+      const msg = document.getElementById('aj-msg');
       inp.addEventListener('change', (e) => {
         const f = e.target.files && e.target.files[0]; if (!f) return;
         const url = URL.createObjectURL(f); const nova = new Image();
         nova.onload = () => {
           im = nova; ox = oy = 0; zoom.value = 1; rod.value = 0; forca.value = 5;
-          const prop = im.height / im.width;
-          if (prop > 1.25 && prop < 1.6) { base = (R_DESENHO * 2) / (im.width * .5); oy = -(0.45 - .5) * im.height * base; }   /* folha A4 inteira */
-          else base = (R_DESENHO * 2) / (Math.min(im.width, im.height) * .78);
+          const o = detecta(im);
+          if (o) { base = R_DESENHO / o.r; ox = -(o.x - im.width / 2) * base; oy = -(o.y - im.height / 2) * base; msg.textContent = 'Encontrámos o círculo da folha. Ajusta só se for preciso.'; }
+          else {
+            const prop = im.height / im.width;
+            if (prop > 1.25 && prop < 1.6) { base = (R_DESENHO * 2) / (im.width * .535); oy = -(0.47 - .5) * im.height * base; }
+            else base = (R_DESENHO * 2) / (Math.min(im.width, im.height) * .78);
+            msg.textContent = 'Arrasta a foto e usa o zoom até a linha da folha ficar em cima do círculo tracejado.';
+          }
           desenha(); dlg.showModal();
         };
         nova.src = url; e.target.value = '';

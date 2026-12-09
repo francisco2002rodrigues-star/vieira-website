@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612082224">
+<link rel="stylesheet" href="css/vieira.css?v=202612090912">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -62,6 +62,14 @@
 .lj-colagem { position: relative; height: 100%; min-height: 280px; }
 .lj-colagem img { position: absolute; filter: var(--shadow-produto); }
 .lj-nota-proj { max-width: 720px; margin: 18px auto 0; padding: 0 24px; font-size: 13.5px; color: var(--canela); text-align: center; }
+.lj-pers { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; background: var(--creme); padding: clamp(20px, 3vw, 36px); margin: 0 0 clamp(32px, 4vw, 52px); border-left: 3px solid var(--vermelho); }
+.lj-pers canvas { width: 100%; height: auto; display: block; }
+.lj-pers h3 { font: 500 clamp(26px, 2.8vw, 36px)/1.1 var(--serif); margin: 6px 0 10px; }
+.lj-pers p { margin: 0 0 16px; color: var(--canela); line-height: 1.55; }
+.lj-pers .lj-linha { justify-content: flex-start; gap: 18px; padding-top: 0; }
+.lj-pers .lj-preco { font-size: 28px; }
+.lj-pers .ligacao { display: inline-block; margin-top: 14px; font-weight: 700; text-decoration: underline; }
+@media (max-width: 760px) { .lj-pers { grid-template-columns: 1fr; } }
 .lj-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px,100%),1fr)); gap: 72px 22px; padding: 64px 0 0; list-style: none; margin: 0; }
 .lj-cartao { height: 100%; }
 .lj-cartao .cartao-produto__img { height: 180px; }
@@ -147,6 +155,7 @@
 
 <section class="seccao wrap" id="loja" aria-labelledby="loja-titulo" style="padding-top:clamp(40px,6vw,80px)">
   <div class="cabeca-seccao revela"><h2 id="loja-titulo" class="t-h2">Produtos</h2></div>
+  <div class="lj-pers" id="lj-pers"></div>
   <div class="filtros" role="group" aria-label="Categorias" id="filtros-loja"><button class="filtro" type="button" data-cat="todos" aria-pressed="true">Todos</button><button class="filtro" type="button" data-cat="bolachas" aria-pressed="false">Bolachas</button><button class="filtro" type="button" data-cat="chocolates-e-amendoas" aria-pressed="false">Chocolates e Amêndoas</button><button class="filtro" type="button" data-cat="rebucados" aria-pressed="false">Rebuçados</button><button class="filtro" type="button" data-cat="snacks" aria-pressed="false">Snacks</button><button class="filtro" type="button" data-cat="box-natal" aria-pressed="false">Box Natal</button></div>
   <ul class="lj-grelha" id="grelha-loja"><li data-cat="bolachas" data-n="maria"><article class="cartao-produto lj-cartao">
   <div class="cartao-produto__img"><img src="img/produtos/bolachas-maria-200g-1.webp" alt="" loading="lazy" width="400" height="400"></div>
@@ -397,14 +406,35 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612082224"></script>
-<script>
+<script src="js/vieira.js?v=202612090912"></script>
+<script src="js/pacote.js"></script><script>
 {
   const ITENS = {"bolachas-maria-200g-1": {"id": "bolachas-maria-200g-1", "cat": "bolachas", "nome": "Maria", "peso": "200g", "cent": 99}, "bolachas-maria-sem-acucar-300g-1": {"id": "bolachas-maria-sem-acucar-300g-1", "cat": "bolachas", "nome": "Maria Sem Açúcar", "peso": "150g", "cent": 189}, "bolacha-agua-e-sal-125g": {"id": "bolacha-agua-e-sal-125g", "cat": "bolachas", "nome": "Água e Sal", "peso": "125g", "cent": 99}, "bolachas-agua-e-sal-integral": {"id": "bolachas-agua-e-sal-integral", "cat": "bolachas", "nome": "Água e Sal Integral", "peso": "102g", "cent": 179}, "bolachas-torrada-200g": {"id": "bolachas-torrada-200g", "cat": "bolachas", "nome": "Torrada", "peso": "200g", "cent": 104}, "bolachas-cream-cracker-200g": {"id": "bolachas-cream-cracker-200g", "cat": "bolachas", "nome": "Cream Cracker", "peso": "200g", "cent": 137}, "bolachas-cream-cracker-sesamo-preto-225g": {"id": "bolachas-cream-cracker-sesamo-preto-225g", "cat": "bolachas", "nome": "Cream Cracker Sésamo Preto", "peso": "225g", "cent": 168}, "bolachas-digestive-thins-tradicional-174g": {"id": "bolachas-digestive-thins-tradicional-174g", "cat": "bolachas", "nome": "Digestive Thins Tradicional", "peso": "174g", "cent": 259}, "bolachas-digestive-aveia-pepitas-de-chocolate-270g": {"id": "bolachas-digestive-aveia-pepitas-de-chocolate-270g", "cat": "bolachas", "nome": "Digestive Aveia Pepitas de Chocolate", "peso": "270g", "cent": 339}, "bolachas-circus-mel-300g": {"id": "bolachas-circus-mel-300g", "cat": "bolachas", "nome": "Circus Mel", "peso": "300g", "cent": 318}, "bolachas-sortido-princesa-crocante-de-framboesa-200g": {"id": "bolachas-sortido-princesa-crocante-de-framboesa-200g", "cat": "bolachas", "nome": "Sortido Princesa Crocante de Framboesa", "peso": "200g", "cent": 369}, "bolachas-goodies-chocolate-leite-150g": {"id": "bolachas-goodies-chocolate-leite-150g", "cat": "bolachas", "nome": "Goodies Chocolate Leite", "peso": "150g", "cent": 249}, "wafers-chocolate-125g": {"id": "wafers-chocolate-125g", "cat": "bolachas", "nome": "Wafers Chocolate", "peso": "125g", "cent": 187}, "bolachas-milenium-nata-163g": {"id": "bolachas-milenium-nata-163g", "cat": "bolachas", "nome": "Milenium Nata", "peso": "163g", "cent": 157}, "bolachas-principe-chocolate-145g": {"id": "bolachas-principe-chocolate-145g", "cat": "bolachas", "nome": "Príncipe Chocolate", "peso": "145g", "cent": 176}, "amendoas-claudias-180g": {"id": "amendoas-claudias-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias", "peso": "180g", "cent": 467}, "amendoas-napolitanas-180g": {"id": "amendoas-napolitanas-180g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Napolitanas", "peso": "180g", "cent": 429}, "tubo-amendoas-claudias": {"id": "tubo-amendoas-claudias", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Cláudias Tubo", "peso": "180g", "cent": 761}, "amendoa-premium-chocolate-gold-160g": {"id": "amendoa-premium-chocolate-gold-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Gold", "peso": "160g", "cent": 772}, "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g": {"id": "amendoa-premium-com-chocolate-negro-72-cacau-e-pistacio-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium com Chocolate Negro 72% Cacau e Pistácio", "peso": "160g", "cent": 772}, "amendoa-premium-chocolate-ruby-com-ginja-160g": {"id": "amendoa-premium-chocolate-ruby-com-ginja-160g", "cat": "chocolates-e-amendoas", "nome": "Amêndoas Premium Chocolate Ruby com Ginja", "peso": "160g", "cent": 772}, "rebucados-flocos-de-neve-250g": {"id": "rebucados-flocos-de-neve-250g", "cat": "rebucados", "nome": "Flocos De Neve", "peso": "250g", "cent": 245}, "rebucados-mentolis-250g": {"id": "rebucados-mentolis-250g", "cat": "rebucados", "nome": "Mentolis", "peso": "250g", "cent": 245}, "picks-classic-180g": {"id": "picks-classic-180g", "cat": "snacks", "nome": "Picks Classic", "peso": "180g", "cent": 299}, "picks-country-150g": {"id": "picks-country-150g", "cat": "snacks", "nome": "Picks Country", "peso": "150g", "cent": 299}, "picks-hot-spicy-150g": {"id": "picks-hot-spicy-150g", "cat": "snacks", "nome": "Picks Hot & Spicy", "peso": "150g", "cent": 299}, "box-magia": {"id": "box-magia", "cat": "box-natal", "nome": "Box Natal Magia", "peso": "", "cent": 830}, "box-familia": {"id": "box-familia", "cat": "box-natal", "nome": "Box Natal Família", "peso": "", "cent": 890}, "box-amizade": {"id": "box-amizade", "cat": "box-natal", "nome": "Box Natal Amizade", "peso": "", "cent": 1430}, "box-sabor": {"id": "box-sabor", "cat": "box-natal", "nome": "Box Natal Sabor", "peso": "", "cent": 1430}};
   const eur = (c) => (c / 100).toFixed(2).replace('.', ',') + ' €';
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let cesto = {};
   try { cesto = JSON.parse(localStorage.getItem('vieira-cesto') || '{}'); } catch (e) {}
+  let pers = null;
+  try { pers = JSON.parse(localStorage.getItem('vieira-pers') || 'null'); } catch (e) {}
+  if (pers && pers.img) ITENS.personalizada = { id: 'personalizada', cat: 'pers', nome: 'Pacote Maria personalizado', peso: 'Pacote pequeno com o teu desenho', cent: 249 };
+  const blocoP = document.getElementById('lj-pers');
+  if (ITENS.personalizada) {
+    blocoP.innerHTML = `<canvas id="pers-cv" role="img" aria-label="Pacote pequeno de Bolacha Maria com o teu desenho"></canvas>
+      <div><span class="sobretitulo">Novo · desenhada por ti</span><h3>A tua Maria, num pacote pequeno</h3>
+      <p>Bolachas Maria com o teu desenho${pers.titulo ? ` e o título «${esc(pers.titulo)}»` : ''}. Preço proposto pelo grupo.</p>
+      <div class="lj-linha"><strong class="lj-preco" data-c="249">${eur(249)}</strong><div class="lj-acao" data-id="personalizada"></div></div>
+      <a class="ligacao" href="personalizar.html">Mudar o desenho</a></div>`;
+    if (window.desenhaPacote) window.desenhaPacote(document.getElementById('pers-cv'), pers.img);
+  } else {
+    blocoP.innerHTML = `<div><img src="img/bolacha-personalizada.webp" alt="" style="width:min(320px,100%);display:block;margin:auto"></div>
+      <div><span class="sobretitulo">Novo · desenhada por ti</span><h3>Cria a tua Maria e compra-a aqui</h3>
+      <p>Desenha na folha ou no site, vê o desenho numa Bolacha Maria e junta o pacote pequeno personalizado ao carrinho, por 2,49 €.</p>
+      <a class="btn btn--primario" href="personalizar.html">Criar a minha Maria</a></div>`;
+  }
+  blocoP.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.add) muda(b.dataset.add, 1); else if (b.dataset.mais) muda(b.dataset.mais, 1); else if (b.dataset.menos) muda(b.dataset.menos, -1);
+  });
   for (const k of Object.keys(cesto)) if (!ITENS[k] || !(cesto[k] > 0)) delete cesto[k];
   const guarda = () => { try { localStorage.setItem('vieira-cesto', JSON.stringify(cesto)); } catch (e) {} };
   const totais = () => {
@@ -467,6 +497,7 @@
     cesto = {}; guarda(); pinta();
   };
   document.getElementById('abrir-carrinho').addEventListener('click', () => { desenha(); car.showModal(); });
+  if (location.hash === '#pedido' && totais().q) setTimeout(() => { desenha(); car.showModal(); }, 400);
   car.addEventListener('click', (e) => {
     if (e.target === car) return car.close();
     const b = e.target.closest('button'); if (!b) return;
