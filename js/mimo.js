@@ -20,21 +20,6 @@
   });
   window.migalhas = migalhas;
 
-  /* 2. Bolacha «voltar ao topo», que rola enquanto desces */
-  const topo = document.createElement('button');
-  topo.type = 'button'; topo.className = 'bolacha-topo'; topo.setAttribute('aria-label', 'Voltar ao topo');
-  topo.innerHTML = '<img src="img/bolacha-maria.webp" alt=""><span>Topo</span>';
-  document.body.appendChild(topo);
-  let ag = false;
-  const roda = () => {
-    ag = false;
-    topo.classList.toggle('visivel', scrollY > innerHeight * 1.2);
-    topo.style.setProperty('--rot', (scrollY / 3) + 'deg');
-  };
-  addEventListener('scroll', () => { if (!ag) { ag = true; requestAnimationFrame(roda); } }, { passive: true });
-  topo.addEventListener('click', () => { scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); });
-  roda();
-
   /* 3. Logótipo do rodapé: um toque e saltam bolachinhas */
   const logo = document.querySelector('.rodape__marca img');
   if (logo) {
