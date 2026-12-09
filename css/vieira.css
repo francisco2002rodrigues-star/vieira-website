@@ -448,20 +448,20 @@ html body .valor:hover, html body .cartao-produto:hover { box-shadow: none; tran
 
 /* ===== Banner da parceria Vieira × Mimosa (minimalista, leite) ===== */
 .banner-mimosa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "duo img seta" "txt img seta"; align-items: center; column-gap: clamp(16px, 3vw, 40px); padding: clamp(26px, 3.4vw, 44px) clamp(24px, 4vw, 56px); overflow: hidden;
-  background: #EEF4FA; color: #1F2D6B; border-radius: 28px; transition: transform .3s var(--ease); }
-.banner-mimosa:hover { transform: translateY(-3px); }
+  background: #EEF4FA; color: #1F2D6B; border-radius: 0; border-top: 2px solid #1F2D6B; transition: background-color .3s var(--ease); }
+.banner-mimosa:hover { background: #E4EDF7; }
 .banner-mimosa__duo { grid-area: duo; display: inline-flex; align-items: center; gap: 10px; font: 700 12px var(--sans); letter-spacing: .24em; text-transform: uppercase; align-self: end; }
-.banner-mimosa__duo i { width: 6px; height: 6px; border-radius: 50%; background: #6AB43E; }
+.banner-mimosa__duo i { width: 28px; height: 1.5px; background: #1F2D6B; }
 .banner-mimosa__txt { grid-area: txt; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
 .banner-mimosa__txt .sobretitulo { display: none; }
-.banner-mimosa__txt strong { font: 400 clamp(32px, 4vw, 56px)/1 var(--serif); letter-spacing: -.02em; } .banner-mimosa__txt em { font-style: italic; color: var(--vermelho); }
+.banner-mimosa__txt strong { font: 400 clamp(32px, 4vw, 56px)/1 var(--serif); letter-spacing: -.02em; } .banner-mimosa__txt em { font-style: normal; color: var(--vermelho); }
 .banner-mimosa__txt > span:last-child { color: #5B6787; font-size: 15.5px; max-width: 36em; line-height: 1.55; }
 .banner-mimosa__img { grid-area: img; position: relative; width: clamp(150px, 19vw, 240px); height: clamp(130px, 15vw, 190px); }
 .banner-mimosa__img img { position: absolute; filter: drop-shadow(0 16px 16px rgba(31,45,107,.16)); }
-.bm-leite { height: 112%; right: 4%; bottom: -6%; animation: banner-flutua 5s ease-in-out infinite; }
-.bm-maria { width: 74%; left: 0; bottom: 6%; rotate: -8deg; animation: banner-flutua 5s ease-in-out -1.6s infinite; }
+.bm-leite { height: 112%; right: 4%; bottom: -6%; }
+.bm-maria { width: 74%; left: 0; bottom: 6%; }
 @keyframes banner-flutua { 50% { translate: 0 -6px; } }
-.banner-mimosa__seta { grid-area: seta; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #1F2D6B; display: grid; place-items: center; }
+.banner-mimosa__seta { grid-area: seta; width: 48px; height: 48px; border-radius: 0; border: 1.5px solid #1F2D6B; display: grid; place-items: center; }
 .banner-mimosa__seta svg { width: 20px; height: 20px; }
 @media (max-width: 760px) {
   .banner-mimosa { grid-template-columns: 1fr auto; grid-template-areas: "duo duo" "txt txt" "img seta"; row-gap: 18px; }
