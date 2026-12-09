@@ -95,8 +95,8 @@
       <p class="sp-nota">Exemplo demonstrativo: o valor e as condições da oferta seriam definidos pela Vieira.</p>${cta(d)}`,
     jogo: (d) => `<p class="sp-texto">${esc(d.texto)}</p><div class="sp-jogo" data-jogo></div>`,
     premio: (d) => `<p class="sp-texto">${esc(d.texto)}</p>
-      <div class="sp-premio" data-premio><button type="button" class="presente" data-abre-premio aria-label="Abrir a caixa do prémio"><span class="presente__tampa"></span><span class="presente__caixa"></span><span class="presente__laco"></span></button>
-      <p class="sp-dica">Toca na caixa para abrir</p></div>
+      <div class="sp-premio" data-premio><button type="button" class="parte" data-abre-premio aria-label="Partir a bolacha e descobrir o prémio"><span class="parte__m parte__m--e"><img src="img/bolacha-maria.webp" alt=""></span><span class="parte__m parte__m--d"><img src="img/bolacha-maria.webp" alt=""></span></button>
+      <p class="sp-dica">Clica na bolacha para a partir e descobrir o prémio</p></div>
       ${d.certo ? '' : '<p class="sp-nota">Experiência demonstrativa: no protótipo não há prémios reais. Na campanha, os prémios seriam limitados e nem todos os participantes ganhariam.</p>'}`,
     final: (d) => `<div class="sp-final"><div class="sp-final__neve" aria-hidden="true"></div><span class="script">Feliz Natal</span>
       <p>${esc(d.texto)}</p><small>${esc(d.assinatura)}</small>
@@ -137,7 +137,7 @@
   const premio = (d, el) => {
     const mostra = (ganhou) => {
       el.innerHTML = ganhou
-        ? (d.certo ? `<div class="sp-ganhou"><img src="${esc(d.img)}" alt="Tote bag Vieira"><span class="script">É tua!</span><p>Ganhaste <strong>${esc(d.premio)}</strong>. Levanta-a junto do grupo Vieira (e usa-a com orgulho).</p></div>`
+        ? (d.certo ? `<div class="sp-ganhou"><img class="sp-tote" src="${esc(d.img)}" alt="Tote bag Vieira Bolacha Maria, edição especial de Natal"><span class="script">É tua!</span><p>Ganhaste <strong>${esc(d.premio)}</strong>.</p></div>`
           : `<div class="sp-ganhou"><img src="${esc(d.img)}" alt=""><span class="script">Parabéns!</span><p>Neste exemplo, ganhaste <strong>${esc(d.premio)}</strong>.</p></div>`)
         : `<div class="sp-perdeu"><span class="sp-perdeu__ic" aria-hidden="true">✦</span><strong>Desta vez não foi…</strong><p>Mas amanhã há uma nova janela à tua espera.</p></div>`;
       if (!d.certo) el.insertAdjacentHTML('beforeend', `<button type="button" class="sp-outro" data-outro>Ver o resultado ${ganhou ? 'não vencedor' : 'vencedor'} (demonstração)</button>`);
@@ -146,8 +146,8 @@
     };
     if (!d.certo && premios[d.n] !== undefined) { mostra(premios[d.n]); return; }
     el.querySelector('[data-abre-premio]').addEventListener('click', (e) => {
-      const caixa = e.currentTarget; caixa.classList.add('abana'); el.querySelector('.sp-dica').textContent = '…';
-      setTimeout(() => { caixa.classList.add('abre'); }, calmo ? 0 : 900);
+      const caixa = e.currentTarget; caixa.classList.add('abana'); el.querySelector('.sp-dica').textContent = 'Crac…';
+      setTimeout(() => { caixa.classList.add('abre'); const r = caixa.getBoundingClientRect(); if (window.migalhas && !calmo) window.migalhas(r.left + r.width / 2, r.top + r.height / 2, 16); }, calmo ? 0 : 900);
       setTimeout(() => { const g = d.certo ? true : Math.random() < .4; premios[d.n] = g; ls.set('vieira-advento-premios', premios); mostra(g); }, calmo ? 0 : 1500);
     }, { once: true });
   };

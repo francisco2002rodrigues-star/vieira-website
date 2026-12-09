@@ -166,3 +166,16 @@
 }
 @media (prefers-reduced-motion: reduce) { .sp-final__neve, .presente.abana { animation: none; } }
 .janelas { max-width: 880px; }
+
+/* bolacha que se parte (prémios) */
+.parte { position: relative; width: 150px; height: 150px; border: 0; padding: 0; background: none; cursor: pointer; filter: drop-shadow(0 14px 16px rgba(80, 40, 0, .28)); transition: transform .2s; }
+.parte:hover { transform: scale(1.04) rotate(-3deg); }
+.parte__m { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.3,1.4,.5,1), opacity .5s .35s; }
+.parte__m img { width: 100%; height: 100%; display: block; }
+.parte__m--e { clip-path: polygon(0 0, 52% 0, 46% 18%, 56% 34%, 44% 52%, 55% 68%, 45% 84%, 50% 100%, 0 100%); }
+.parte__m--d { clip-path: polygon(52% 0, 100% 0, 100% 100%, 50% 100%, 45% 84%, 55% 68%, 44% 52%, 56% 34%, 46% 18%); }
+.parte.abana { animation: abana .22s ease-in-out 4; }
+.parte.abre .parte__m--e { transform: translate(-38px, 14px) rotate(-22deg); opacity: 0; }
+.parte.abre .parte__m--d { transform: translate(38px, 14px) rotate(22deg); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .parte.abana { animation: none; } }
+.sp-ganhou img.sp-tote { width: min(280px, 86%); height: auto; aspect-ratio: 1312 / 1199; object-fit: cover; border-radius: 14px; filter: none; box-shadow: 0 14px 30px rgba(80, 40, 0, .22); }
