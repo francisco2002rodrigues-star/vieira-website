@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091420">
+<link rel="stylesheet" href="css/vieira.css?v=202612091424">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -98,6 +98,13 @@
 .cal-demo input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: translate .2s var(--ease); }
 .cal-demo input:checked { background: var(--pinheiro); } .cal-demo input:checked::after { translate: 18px 0; }
 .janelas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; perspective: 1100px; }
+.ouvir { border-top: 1.5px solid var(--cacau); border-bottom: 1.5px solid var(--cacau); padding-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 48px); }
+.ouvir__t { font: 400 clamp(44px, 8vw, 104px)/.95 var(--sans, Manrope, sans-serif); letter-spacing: -.02em; text-transform: uppercase; margin: 0; }
+.ouvir__p { font-size: 17px; line-height: 1.6; color: var(--canela); max-width: 40em; margin: 20px 0 clamp(28px, 4vw, 44px); }
+.ouvir__leitor iframe { display: block; border: 0; border-radius: 14px; }
+.ouvir__nota { font-size: 13px; color: var(--canela); margin: 18px 0 0; }
+.ouvir__nota a { color: inherit; }
+@media (max-width: 560px) { .ouvir__leitor iframe { height: 380px; } }
 .janelas li { display: block; min-width: 0; }
 .jan { display: block; width: 100%; position: relative; aspect-ratio: 1; border: 1px solid var(--cacau); background: var(--creme); color: var(--cacau); cursor: pointer; padding: 0; font: inherit; overflow: visible; }
 .jan__dentro { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--canela); background: var(--branco); text-align: center; }
@@ -153,17 +160,6 @@
 .box .etiquetas li { font-size: 12px; }
 .solidario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 24px 32px; border-radius: 4px; background: var(--creme); }
 .solidario p { font-size: 16px; max-width: 46em; }
-.pl-natal { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; padding: clamp(28px, 4.4vw, 64px); background: var(--pinheiro); color: #fff; border-top: 3px solid var(--ouro); }
-.pl-natal::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff 98%, transparent), radial-gradient(1px 1px at 28% 70%, #fff 98%, transparent), radial-gradient(2px 2px at 44% 30%, #fff 98%, transparent), radial-gradient(1px 1px at 8% 86%, #fff 98%, transparent), radial-gradient(1.5px 1.5px at 36% 52%, #fff 98%, transparent); background-size: 100% 220px; animation: pl-neve 9s linear infinite; }
-@keyframes pl-neve { to { background-position: 8px 220px; } }
-.pl-natal > * { position: relative; }
-.pl-natal__txt p { color: #DCEBE2; font-size: 17px; line-height: 1.6; margin: 16px 0 0; max-width: 30em; }
-.pl-natal__usos { list-style: none; margin: 22px 0 26px; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.2); }
-.pl-natal__usos li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.2); font: 500 18px var(--serif); }
-.pl-natal__nota { font-size: 13px !important; color: #A9C7B6 !important; }
-.pl-natal__leitor iframe { display: block; border: 0; border-radius: 12px; background: rgba(0,0,0,.2); box-shadow: 0 30px 50px -20px rgba(0,0,0,.5); }
-@media (max-width: 860px) { .pl-natal { grid-template-columns: 1fr; } .pl-natal__leitor iframe { height: 380px; } }
-@media (prefers-reduced-motion: reduce) { .pl-natal::before { animation: none; } }
 .nsol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .nsol__num { font: 500 clamp(120px, 18vw, 240px)/.85 var(--serif); color: var(--pinheiro); letter-spacing: -.04em; }
 .nsol__num small { font: 700 14px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--canela); display: block; margin-top: 12px; letter-spacing: .14em; }
@@ -256,21 +252,14 @@
 
 <dialog class="dia-janela" id="dia-janela" aria-labelledby="dia-titulo"><div class="dia" id="dia"></div></dialog>
 
-<section class="wrap" id="playlist" aria-labelledby="musica-titulo" style="margin-block:clamp(56px,7vw,100px)">
-  <div class="pl-natal revela">
-    <div class="pl-natal__txt">
-      <span class="sobretitulo" style="color:#F2DDB0">Playlist de Natal Vieira</span>
-      <h2 id="musica-titulo" class="t-h2" style="color:#fff">A banda sonora <span style="color:var(--espiga)">do nosso Natal</span></h2>
-      <p>As músicas para pôr a tocar enquanto se faz a árvore, se põe a mesa ou se cozinham os doces de Natal.</p>
-      <ul class="pl-natal__usos"><li>🎄 Enfeitar a casa</li><li>🍪 Fazer os doces</li><li>🕯️ A consoada em família</li></ul>
-      <a class="btn btn--branco" href="receitas.html">Cozinhar com música <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <p class="pl-natal__nota">No Spotify. Para ouvir as músicas inteiras, entra na tua conta.</p>
-    </div>
-    <div class="pl-natal__leitor">
-      <iframe src="https://open.spotify.com/embed/playlist/1qEMcU1xfnM1zzW7yKkdEg?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist de Natal Vieira no Spotify"></iframe>
-    </div>
+<section class="wrap" id="playlist" aria-labelledby="musica-titulo" style="margin-block:clamp(56px,7vw,100px)"><div class="ouvir">
+  <h2 id="musica-titulo" class="ouvir__t revela">Ouvir na cozinha</h2>
+  <p class="ouvir__p revela">No Natal, as famílias passam horas na cozinha a fazer os doces, as sobremesas e os bolos da consoada. Fizemos uma playlist para tocar enquanto isso acontece.</p>
+  <div class="ouvir__leitor revela">
+    <iframe src="https://open.spotify.com/embed/playlist/1qEMcU1xfnM1zzW7yKkdEg?utm_source=generator" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist de Natal Vieira no Spotify"></iframe>
   </div>
-</section>
+  <p class="ouvir__nota">Playlist de Natal Vieira, no Spotify. Também toca dentro de cada <a href="receitas.html">receita</a>.</p>
+</div></section>
 
 <section class="seccao wrap" id="box-natal" aria-labelledby="box-titulo">
   <div class="cabeca-seccao revela">
@@ -369,7 +358,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091420"></script>
-<link rel="stylesheet" href="css/advento.css?v=202612091420"><script src="js/advento-dados.js?v=202612091420"></script><script src="js/advento.js?v=202612091420"></script>
+<script src="js/vieira.js?v=202612091424"></script>
+<link rel="stylesheet" href="css/advento.css?v=202612091424"><script src="js/advento-dados.js?v=202612091424"></script><script src="js/advento.js?v=202612091424"></script>
 </body>
 </html>
