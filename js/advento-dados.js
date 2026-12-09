@@ -207,25 +207,12 @@ window.ADVENTO = {
    "gesto": "Deixa um bilhete simpático a alguém de casa."
   },
   {
-   "tipo": "premio",
-   "cat": "premio",
-   "etiqueta": "Prémio do dia",
-   "titulo": "Hoje há prémio garantido",
-   "texto": "A porta 9 traz um presente a sério: a tote bag Vieira, edição especial de Natal. Parte a bolacha e descobre o que está lá dentro.",
-   "premio": "a tote bag Vieira, edição especial de Natal",
-   "img": "img/tote-vieira.webp",
-   "certo": true,
-   "n": 9,
-   "mini": "Maria Sem Açúcar",
-   "gesto": "Prepara uma receita Vieira Chef a quatro mãos."
-  },
-  {
    "tipo": "desconto",
    "cat": "desconto",
    "etiqueta": "Desconto e oferta",
    "titulo": "Oferta para os mais doces",
    "texto": "Oferta promocional demonstrativa numa seleção de amêndoas Vieira.",
-   "codigo": "ADVENTO-10",
+   "codigo": "ADVENTO-09",
    "selo": "Seleção de amêndoas",
    "produtos": [
     {
@@ -243,6 +230,19 @@ window.ADVENTO = {
     "texto": "Usar oferta",
     "href": "loja.html"
    },
+   "n": 9,
+   "mini": "Maria Sem Açúcar",
+   "gesto": "Prepara uma receita Vieira Chef a quatro mãos."
+  },
+  {
+   "tipo": "premio",
+   "cat": "premio",
+   "etiqueta": "Prémio do dia",
+   "titulo": "Hoje há prémio garantido",
+   "texto": "A porta 10 traz um presente a sério: a tote bag Vieira, edição especial de Natal. Parte a bolacha e descobre o que está lá dentro.",
+   "premio": "a tote bag Vieira, edição especial de Natal",
+   "img": "img/tote-vieira.webp",
+   "certo": true,
    "n": 10,
    "mini": "Goodies Chocolate Leite",
    "gesto": "Agradece a quem te ajudou este ano."
