@@ -67,44 +67,16 @@ window.ADVENTO = {
    "gesto": "Convida um vizinho para um café."
   },
   {
-   "tipo": "jogo",
+   "tipo": "damas",
    "cat": "jogo",
    "etiqueta": "Jogo",
-   "modo": "quiz",
-   "titulo": "Quanto conheces os produtos Vieira?",
-   "texto": "Três perguntas rápidas. Vê quantas acertas.",
-   "perguntas": [
-    {
-     "p": "Que tipo de produto são os Flocos de Neve?",
-     "ops": [
-      "Bolachas",
-      "Rebuçados",
-      "Amêndoas"
-     ],
-     "certa": 1,
-     "sabe": "São os icónicos rebuçados da Vieira."
-    },
-    {
-     "p": "As Amêndoas Cláudias são cobertas com…",
-     "ops": [
-      "Chocolate de leite",
-      "Caramelo",
-      "Açúcar colorido"
-     ],
-     "certa": 0,
-     "sabe": "São as icónicas amêndoas de chocolate de leite Vieira."
-    },
-    {
-     "p": "Que bolacha Vieira tem recheio de nata?",
-     "ops": [
-      "Torrada",
-      "Água e Sal",
-      "Milenium Nata"
-     ],
-     "certa": 2,
-     "sabe": "Milenium Nata: bolachas de chocolate com recheio."
-    }
-   ],
+   "titulo": "Damas: Maria contra Mimosa",
+   "texto": "Hoje o desafio é à mesa: chama um adversário (amigo, família, quem estiver por perto) e joga às damas, bolachas Maria contra pacotes de leite Mimosa, num tabuleiro de azulejo. Quem perde, molha a próxima bolacha.",
+   "img": "img/advento-damas.webp",
+   "cta": {
+    "texto": "Jogar às damas",
+    "href": "lanche.html#damas"
+   },
    "n": 4,
    "mini": "Cream Cracker",
    "gesto": "Partilha uma bolacha com quem está ao teu lado."
@@ -173,30 +145,46 @@ window.ADVENTO = {
    "gesto": "Pergunta aos avós como era o Natal deles."
   },
   {
-   "tipo": "receita",
+   "tipo": "combinacoes",
    "cat": "conteudo",
-   "etiqueta": "Para partilhar em família",
-   "titulo": "Pudim de Bolacha Maria",
-   "texto": "Deixe-se surpreender por esta receita ideal para os amantes e apreciadores de pudins. A Bolacha Maria Vieira Chef tem um sabor inconfundível que se mistura na perfeição com os restantes ingredientes e resulta numa experiência sensorial completa de sabores e texturas.",
-   "img": "img/receitas/pudim-de-bolacha-maria.webp",
-   "ings": [
-    "750 ml bebida vegetal ou leite",
-    "2 cascas de limão",
-    "170g Açúcar",
-    "8 ovos",
-    "200g Bolacha Maria Vieira Chef",
-    "Caramelo líquido"
+   "etiqueta": "Curiosidade",
+   "titulo": "Bolacha com café, chá ou leite?",
+   "texto": "Sugestões para combinar bolachas Vieira com a tua bebida preferida.",
+   "combos": [
+    {
+     "bebida": "Leite",
+     "ic": "🥛",
+     "bolacha": {
+      "id": "bolachas-maria-200g-1",
+      "nome": "Maria",
+      "img": "img/produtos/bolachas-maria-200g-1.webp"
+     },
+     "txt": "O lanche de sempre: Maria molhada no leite."
+    },
+    {
+     "bebida": "Chá",
+     "ic": "🫖",
+     "bolacha": {
+      "id": "bolachas-digestive-thins-tradicional-174g",
+      "nome": "Digestive Thins Tradicional",
+      "img": "img/produtos/bolachas-digestive-thins-tradicional-174g.webp"
+     },
+     "txt": "Digestive Thins, finas e estaladiças, com uma chávena de chá."
+    },
+    {
+     "bebida": "Café",
+     "ic": "☕",
+     "bolacha": {
+      "id": "bolachas-torrada-200g",
+      "nome": "Torrada",
+      "img": "img/produtos/bolachas-torrada-200g.webp"
+     },
+     "txt": "Torrada, de sabor tradicional, ao lado do café."
+    }
    ],
-   "mais_ings": 0,
-   "passos": [
-    "Comece por verter o leite, juntamente com a casca de limão num tacho e leve ao lume brando até ficar morno.",
-    "Num liquidificador, disponha o Açúcar, os ovos e a Bolacha Maria Vieira Chef. Triture muito bem.",
-    "Acrescente o leite e volte a triturar."
-   ],
-   "mais_passos": 3,
    "cta": {
-    "texto": "Ver receita completa",
-    "href": "receitas.html?r=pudim-de-bolacha-maria"
+    "texto": "Ver todas as bolachas",
+    "href": "produtos.html"
    },
    "n": 7,
    "mini": "Wafers Chocolate",
@@ -378,46 +366,30 @@ window.ADVENTO = {
    "gesto": "Faz um lanche ao serão, com a mesa cheia."
   },
   {
-   "tipo": "combinacoes",
+   "tipo": "receita",
    "cat": "conteudo",
-   "etiqueta": "Curiosidade",
-   "titulo": "Bolacha com café, chá ou leite?",
-   "texto": "Sugestões para combinar bolachas Vieira com a tua bebida preferida.",
-   "combos": [
-    {
-     "bebida": "Leite",
-     "ic": "🥛",
-     "bolacha": {
-      "id": "bolachas-maria-200g-1",
-      "nome": "Maria",
-      "img": "img/produtos/bolachas-maria-200g-1.webp"
-     },
-     "txt": "O lanche de sempre: Maria molhada no leite."
-    },
-    {
-     "bebida": "Chá",
-     "ic": "🫖",
-     "bolacha": {
-      "id": "bolachas-digestive-thins-tradicional-174g",
-      "nome": "Digestive Thins Tradicional",
-      "img": "img/produtos/bolachas-digestive-thins-tradicional-174g.webp"
-     },
-     "txt": "Digestive Thins, finas e estaladiças, com uma chávena de chá."
-    },
-    {
-     "bebida": "Café",
-     "ic": "☕",
-     "bolacha": {
-      "id": "bolachas-torrada-200g",
-      "nome": "Torrada",
-      "img": "img/produtos/bolachas-torrada-200g.webp"
-     },
-     "txt": "Torrada, de sabor tradicional, ao lado do café."
-    }
+   "etiqueta": "Para partilhar em família",
+   "titulo": "Pudim de Bolacha Maria",
+   "texto": "Deixe-se surpreender por esta receita ideal para os amantes e apreciadores de pudins. A Bolacha Maria Vieira Chef tem um sabor inconfundível que se mistura na perfeição com os restantes ingredientes e resulta numa experiência sensorial completa de sabores e texturas.",
+   "img": "img/receitas/pudim-de-bolacha-maria.webp",
+   "ings": [
+    "750 ml bebida vegetal ou leite",
+    "2 cascas de limão",
+    "170g Açúcar",
+    "8 ovos",
+    "200g Bolacha Maria Vieira Chef",
+    "Caramelo líquido"
    ],
+   "mais_ings": 0,
+   "passos": [
+    "Comece por verter o leite, juntamente com a casca de limão num tacho e leve ao lume brando até ficar morno.",
+    "Num liquidificador, disponha o Açúcar, os ovos e a Bolacha Maria Vieira Chef. Triture muito bem.",
+    "Acrescente o leite e volte a triturar."
+   ],
+   "mais_passos": 3,
    "cta": {
-    "texto": "Ver todas as bolachas",
-    "href": "produtos.html"
+    "texto": "Ver receita completa",
+    "href": "receitas.html?r=pudim-de-bolacha-maria"
    },
    "n": 15,
    "mini": "Cream Cracker Sésamo Preto",

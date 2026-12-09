@@ -79,6 +79,8 @@
       <ol class="sp-passos">${d.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>${cta(d)}`,
     curiosidade: (d) => `<figure class="sp-foto${d.img_produto ? ' sp-foto--produto' : ''}"><img src="${esc(d.img)}" alt="">${d.legenda ? `<figcaption>${esc(d.legenda)}</figcaption>` : ''}</figure>
       <p class="sp-texto">${esc(d.texto)}</p>${cta(d)}`,
+    damas: (d) => `<figure class="sp-foto"><img src="${esc(d.img)}" alt="Tabuleiro de damas em azulejo, bolachas Maria contra leite Mimosa"></figure>
+      <p class="sp-texto">${esc(d.texto)}</p>${cta(d)}`,
     receita: (d) => `<figure class="sp-foto${d.img_produto ? ' sp-foto--produto' : ''}"><img src="${esc(d.img)}" alt=""></figure>
       <p class="sp-texto sp-texto--curto">${esc(d.texto)}</p>
       <div class="sp-receita"><div><h4>Ingredientes</h4><ul>${d.ings.map((x) => `<li>${esc(x)}</li>`).join('')}${d.mais_ings ? `<li class="mais">e mais ${d.mais_ings}</li>` : ''}</ul></div>
