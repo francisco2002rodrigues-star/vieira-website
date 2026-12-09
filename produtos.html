@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091730">
+<link rel="stylesheet" href="css/vieira.css?v=202612091747">
 </head>
 <body class="tem-subnav">
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -17,15 +17,15 @@
 <header class="cabecalho">
   <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
   <nav class="cabecalho__nav" aria-label="Principal">
-    <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
-    <a href="produtos.html" aria-current="page">Produtos</a>
-    <a href="lanche.html">Lanche Português</a>
-    <a href="receitas.html">Receitas</a>
-    <a href="personalizar.html">Personalizar</a>
+    <a href="index.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+    <a href="a-vieira.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6-4-8-7-9 0-4 3-7 7-7s7 3 7 7c-3 1-7 3-7 9z"/><path d="M12 21V11"/></svg><span>A Vieira</span></a>
+    <a href="produtos.html" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 11h16M9 7V4h6v3"/></svg><span>Produtos</span></a>
+    <a href="lanche.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg><span>Lanche Português</span></a>
+    <a href="receitas.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Receitas</span></a>
+    <a href="personalizar.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg><span>Personalizar</span></a>
   </nav>
   <div class="cabecalho__acoes">
-    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel"><span class="menu-btn__aqui"><small>Estás em</small>Produtos</span><span class="menu-btn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span></button>
   </div>
 </header>
 
@@ -34,13 +34,14 @@
     <img src="img/logo.webp" alt="Vieira">
     <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <nav aria-label="Menu">
-    <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
-    <a href="produtos.html" aria-current="page">Produtos</a>
-    <a href="lanche.html">Lanche Português</a>
-    <a href="receitas.html">Receitas</a>
-    <a href="personalizar.html">Personalizar</a>
+  <p class="mm-titulo">Para onde vamos?</p>
+  <nav class="mm-grelha" aria-label="Menu">
+    <div class="mm-item"><a class="mm-tile" href="index.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span><b>Início</b><small>Natal Vieira: calendário, filme e playlist</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="a-vieira.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6-4-8-7-9 0-4 3-7 7-7s7 3 7 7c-3 1-7 3-7 9z"/><path d="M12 21V11"/></svg><span><b>A Vieira</b><small>A nossa história e as marcas</small></span></a><a class="mm-sub" href="marcas.html">Marcas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mm-item"><a class="mm-tile" href="produtos.html" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 11h16M9 7V4h6v3"/></svg><span><b>Produtos</b><small>Catálogo e loja solidária</small></span></a><a class="mm-sub" href="loja.html">Loja solidária <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mm-item"><a class="mm-tile" href="lanche.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg><span><b>Lanche Português</b><small>Vieira × Mimosa e as damas do lanche</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="receitas.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span><b>Receitas</b><small>Doces para fazer em família</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="personalizar.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg><span><b>Personalizar</b><small>Desenha a tua Bolacha Maria</small></span></a></div>
   </nav>
 </div>
 
@@ -220,7 +221,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091730"></script>
+<script src="js/vieira.js?v=202612091747"></script>
 <script>
 {
   const CATS = {"bolachas": "Bolachas", "chocolates-e-amendoas": "Chocolates e Amêndoas", "rebucados": "Rebuçados", "snacks": "Snacks", "box-natal": "Box Natal"};

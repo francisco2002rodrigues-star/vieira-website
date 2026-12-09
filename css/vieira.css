@@ -166,7 +166,7 @@ p { margin: 0; text-wrap: pretty; }
 .menu-movel nav a[aria-current="page"] { color: var(--vermelho); }
 
 /* Menu sempre visível: em ecrãs estreitos fica numa só linha que desliza */
-.menu-btn, .menu-movel { display: none !important; }
+@media (min-width: 1021px) { .menu-btn, .menu-movel { display: none !important; } }
 @media (max-width: 1020px) {
   html { scroll-padding-top: 86px; }
   .cabecalho { top: 8px; left: 8px; right: 8px; gap: 6px; padding: 7px 7px 7px 9px; border-radius: 4px; }
@@ -493,3 +493,37 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
   background: linear-gradient(rgba(37, 80, 168, .86), rgba(37, 80, 168, .86)), url(../img/azulejo.svg) 0 0 / 20px 20px #fff;
 }
 .cabecalho__acoes { min-width: 56px; justify-content: flex-end; }
+
+/* ---------- Menu mais claro: ícones no computador; botão «Menu» e mosaico de azulejos no telemóvel ---------- */
+.cabecalho__nav a { gap: 7px; }
+.nav-ic { width: 17px; height: 17px; flex: none; opacity: .8; }
+.cabecalho__nav a[aria-current="page"] .nav-ic { opacity: 1; }
+@media (max-width: 1240px) and (min-width: 1021px) { .cabecalho__nav { gap: 5px; } .cabecalho__nav a { padding: 0 10px; font-size: 14px; } .nav-ic { display: none; } }
+@media (max-width: 1020px) {
+  .cabecalho__nav, .menu-seta, .menu-dica { display: none !important; }
+  .cabecalho { padding: 7px 7px 7px 10px; }
+  .cabecalho__acoes { flex: 1; min-width: 0; }
+  .menu-btn, .cabecalho.is-sobre-vermelho .menu-btn { display: flex; align-items: stretch; width: 100%; height: 50px; border-radius: 2px; padding: 0; overflow: hidden; background: transparent; color: var(--cacau); border: 1px solid rgba(37, 80, 168, .35); }
+  .menu-btn__aqui { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 12px; font: 700 15px/1.15 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: linear-gradient(rgba(251, 247, 239, .86), rgba(251, 247, 239, .86)), url(../img/azulejo.svg) 0 0 / 20px 20px; }
+  .menu-btn__aqui small { font: 600 10.5px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #2550A8; }
+  .menu-btn__ic { display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #2550A8; color: #fff; font: 700 14px var(--sans); }
+  .menu-btn__ic svg { width: 20px; height: 20px; }
+  .menu-movel { gap: 18px; background: #F7EFE1; }
+  .mm-titulo { margin: 4px 0 0; font: 500 clamp(28px, 8vw, 38px)/1.1 var(--serif); }
+  .menu-movel nav.mm-grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 10px; }
+  .mm-item { display: flex; flex-direction: column; }
+  .menu-movel nav.mm-grelha a { font: inherit; border-bottom-width: 1px; }
+  .menu-movel nav.mm-grelha a.mm-sub { font: 700 15px var(--sans); padding: 11px 16px 11px 56px; border-bottom: 1px solid rgba(37, 80, 168, .2); }
+  .menu-movel nav.mm-grelha a.mm-tile { padding: 14px 16px; border-bottom: 1px solid rgba(37, 80, 168, .35); }
+  .menu-movel nav.mm-grelha a.mm-tile[aria-current="page"] { color: #fff; }
+  .menu-movel nav.mm-grelha a.mm-sub[aria-current="page"] { color: #2550A8; }
+  .mm-tile { display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 72px; border: 1px solid rgba(37, 80, 168, .35); color: var(--cacau); background: linear-gradient(rgba(251, 247, 239, .86), rgba(251, 247, 239, .86)), url(../img/azulejo.svg) 0 0 / 24px 24px; }
+  .mm-tile .nav-ic { width: 26px; height: 26px; color: #2550A8; opacity: 1; }
+  .mm-tile b { display: block; font: 500 21px/1.15 var(--serif); }
+  .mm-tile small { display: block; font-size: 13.5px; color: var(--canela); margin-top: 2px; }
+  .mm-tile[aria-current="page"] { color: #fff; border-color: #2550A8; background: linear-gradient(rgba(37, 80, 168, .88), rgba(37, 80, 168, .88)), url(../img/azulejo.svg) 0 0 / 24px 24px #fff; }
+  .mm-tile[aria-current="page"] .nav-ic, .mm-tile[aria-current="page"] small { color: #DCE6F7; }
+  .mm-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 16px 11px 56px; border: 1px solid rgba(37, 80, 168, .2); border-top: 0; font-weight: 700; font-size: 15px; background: #FBF7EF; }
+  .mm-sub svg { width: 16px; height: 16px; }
+  .mm-sub[aria-current="page"] { color: #2550A8; }
+}

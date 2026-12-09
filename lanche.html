@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612091730">
+<link rel="stylesheet" href="css/vieira.css?v=202612091747">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -17,15 +17,15 @@
 <header class="cabecalho">
   <a class="cabecalho__logo" href="index.html" aria-label="Vieira — Início"><img src="img/logo.webp" alt="Vieira, desde 1943" width="333" height="298"></a>
   <nav class="cabecalho__nav" aria-label="Principal">
-    <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
-    <a href="produtos.html">Produtos</a>
-    <a href="lanche.html" aria-current="page">Lanche Português</a>
-    <a href="receitas.html">Receitas</a>
-    <a href="personalizar.html">Personalizar</a>
+    <a href="index.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+    <a href="a-vieira.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6-4-8-7-9 0-4 3-7 7-7s7 3 7 7c-3 1-7 3-7 9z"/><path d="M12 21V11"/></svg><span>A Vieira</span></a>
+    <a href="produtos.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 11h16M9 7V4h6v3"/></svg><span>Produtos</span></a>
+    <a href="lanche.html" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg><span>Lanche Português</span></a>
+    <a href="receitas.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Receitas</span></a>
+    <a href="personalizar.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg><span>Personalizar</span></a>
   </nav>
   <div class="cabecalho__acoes">
-    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <button class="menu-btn" type="button" data-abrir-menu aria-expanded="false" aria-controls="menu-movel"><span class="menu-btn__aqui"><small>Estás em</small>Lanche Português</span><span class="menu-btn__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</span></button>
   </div>
 </header>
 
@@ -34,13 +34,14 @@
     <img src="img/logo.webp" alt="Vieira">
     <button class="seta seta--cheia" type="button" data-fechar-menu aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <nav aria-label="Menu">
-    <a href="index.html">Início</a>
-    <a href="a-vieira.html">A Vieira</a>
-    <a href="produtos.html">Produtos</a>
-    <a href="lanche.html" aria-current="page">Lanche Português</a>
-    <a href="receitas.html">Receitas</a>
-    <a href="personalizar.html">Personalizar</a>
+  <p class="mm-titulo">Para onde vamos?</p>
+  <nav class="mm-grelha" aria-label="Menu">
+    <div class="mm-item"><a class="mm-tile" href="index.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg><span><b>Início</b><small>Natal Vieira: calendário, filme e playlist</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="a-vieira.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c0-6-4-8-7-9 0-4 3-7 7-7s7 3 7 7c-3 1-7 3-7 9z"/><path d="M12 21V11"/></svg><span><b>A Vieira</b><small>A nossa história e as marcas</small></span></a><a class="mm-sub" href="marcas.html">Marcas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mm-item"><a class="mm-tile" href="produtos.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M4 11h16M9 7V4h6v3"/></svg><span><b>Produtos</b><small>Catálogo e loja solidária</small></span></a><a class="mm-sub" href="loja.html">Loja solidária <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mm-item"><a class="mm-tile" href="lanche.html" aria-current="page"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg><span><b>Lanche Português</b><small>Vieira × Mimosa e as damas do lanche</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="receitas.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span><b>Receitas</b><small>Doces para fazer em família</small></span></a></div>
+    <div class="mm-item"><a class="mm-tile" href="personalizar.html"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></svg><span><b>Personalizar</b><small>Desenha a tua Bolacha Maria</small></span></a></div>
   </nav>
 </div>
 
@@ -48,8 +49,8 @@
 
 <style>
 .lp { --leite: #FCFDFE; --azul-leite: #EEF4FA; --marinho: #1F2D6B; --verde: #6AB43E; background: var(--leite); }
-.lp-hero { position: relative; padding: clamp(130px, 13vw, 170px) 0 clamp(70px, 8vw, 110px); }
-.lp-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.lp-hero { position: relative; padding: clamp(118px, 11vw, 150px) 0 clamp(56px, 7vw, 96px); }
+.lp-hero .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .lp-duo { display: inline-flex; align-items: center; gap: 10px; font: 700 12px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--marinho); }
 .lp-duo i { width: 28px; height: 1.5px; background: var(--marinho); }
 .lp-hero h1 { font: 400 clamp(52px, 7.4vw, 112px)/.95 var(--serif); letter-spacing: -.03em; color: var(--marinho); margin: 18px 0 22px; }
@@ -69,17 +70,17 @@
 .lp-foto img { display: block; width: 100%; height: auto; border-radius: 0; }
 .lp-foto figcaption { margin-top: 14px; color: #5B6787; font-size: 15px; line-height: 1.5; }
 .lp-foto figcaption b { display: block; font: 400 24px/1.2 var(--serif); color: var(--marinho); margin-bottom: 2px; }
-.lp-foto--hero { max-width: 520px; justify-self: center; width: 100%; }
+.lp-foto--hero { max-width: 680px; justify-self: end; width: 100%; }
 .lp-logo img { aspect-ratio: 1 !important; object-fit: cover; box-shadow: 0 40px 70px -40px rgba(120, 10, 15, .55); }
 .lp-foto--hero > img:first-child { aspect-ratio: 4 / 5; object-fit: cover; }
 .lp-foto__leite { display: none !important; }
 .lp-foto--caneca img { aspect-ratio: 1; object-fit: cover; }
 .lp-foto--caneca figcaption { font-size: 13px; color: #98A3BD; }
-.lp-camp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 56px); }
+.lp-camp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(20px, 3vw, 40px); margin-top: clamp(36px, 5vw, 56px); }
 .lp-camp { align-items: end; } .lp-camp__txt { border-top: 1px solid var(--marinho); padding-top: 16px; } .lp-camp__txt p { font: 400 clamp(22px, 2.4vw, 32px)/1.35 var(--serif); color: var(--marinho); margin: 0; }
 .lp-onda { display: block; width: 100%; height: clamp(40px, 6vw, 90px); background: var(--azul-leite); }
 .lp-azul { background: var(--azul-leite); border-top: 1px solid #DCE4EE; border-bottom: 1px solid #DCE4EE; }
-.lp-ritual { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(40px, 6vw, 90px) clamp(70px, 8vw, 120px); }
+.lp-ritual { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(48px, 7vw, 100px); }
 .lp-ritual p { font: 400 clamp(26px, 3vw, 40px)/1.3 var(--serif); color: var(--marinho); margin: 0; letter-spacing: -.01em; }
 .lp-ritual em { font-style: normal; color: var(--vermelho); }
 .molha { position: relative; width: min(260px, 70%); aspect-ratio: 200 / 300; margin: 0 auto; }
@@ -89,7 +90,7 @@
 @keyframes molha { 0%, 12% { transform: translateY(0); } 38%, 52% { transform: translateY(98%) rotate(-6deg); } 78%, 100% { transform: translateY(0); } }
 .molha__onda { transform-box: fill-box; transform-origin: center; animation: onda 4.4s ease-in-out infinite; }
 @keyframes onda { 0%, 30%, 100% { transform: none; } 40% { transform: scaleX(1.05) scaleY(1.6); } 60% { transform: none; } }
-.lp-sec { padding-block: clamp(70px, 9vw, 130px); }
+.lp-sec { padding-block: clamp(64px, 8vw, 112px); }
 .lp-tit { font: 400 clamp(34px, 4.4vw, 60px)/1.05 var(--serif); letter-spacing: -.02em; color: var(--marinho); margin: 10px 0 0; }
 .lp-tit em { font-style: normal; color: var(--vermelho); }
 .lp-sobre { display: block; font: 700 12px var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--verde); border-top: 1px solid var(--marinho); padding-top: 14px; }
@@ -100,12 +101,12 @@
 .lp-pilares svg { width: 28px; height: 28px; color: var(--marinho); margin-bottom: 18px; }
 .lp-pilares h3 { font: 500 22px/1.2 var(--serif); color: var(--marinho); margin: 0 0 8px; }
 .lp-pilares p { margin: 0; color: #5B6787; font-size: 15px; line-height: 1.6; }
-.lp-dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.lp-dupla { max-width: 860px; }
 .lp-dupla__img { position: relative; aspect-ratio: 5 / 4; background: var(--azul-leite); overflow: hidden; border: 1px solid #DCE4EE; }
 .lp-dupla__img img { position: absolute; }
 .lp-dupla__img .l { height: 84%; left: 50%; bottom: 0; translate: -10% 6%; }
 .lp-dupla__img .m { width: 58%; left: 8%; bottom: 8%; filter: drop-shadow(0 20px 20px rgba(31,45,107,.18)); }
-.lp-dupla p { color: #5B6787; line-height: 1.7; font-size: 17px; margin: 18px 0 0; }
+.lp-dupla p { color: #5B6787; line-height: 1.6; font-size: clamp(18px, 1.7vw, 22px); margin: 18px 0 0; max-width: 40em; }
 .lp-dupla small { display: block; margin-top: 16px; color: #98A3BD; font-size: 13px; }
 .lp-ganho { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); margin-top: clamp(36px, 5vw, 56px); }
 .lp-ganho h3 { font: 500 15px var(--sans); letter-spacing: .2em; text-transform: uppercase; margin: 0 0 6px; padding-bottom: 14px; border-bottom: 2px solid currentColor; }
@@ -120,7 +121,7 @@
 @media (max-width: 900px) {
   .lp-hero { padding-top: 104px; }
   .lp-hero .wrap, .lp-ritual, .lp-dupla { grid-template-columns: 1fr; }
-  .lp-foto--hero { max-width: 340px; } .lp-foto__leite { left: -3%; width: 26% !important; bottom: -4%; }
+  .lp-foto--hero { max-width: 560px; justify-self: center; } .lp-foto__leite { left: -3%; width: 26% !important; bottom: -4%; }
   .lp-camp { grid-template-columns: 1fr; } 
   .lp-pilares { grid-template-columns: 1fr 1fr; }
   .lp-pilares li, .lp-pilares li + li { padding: 24px 16px 20px 0; border-left: 0; border-bottom: 1px solid #DCE4EE; }
@@ -149,7 +150,7 @@
 
 <section class="lp-azul azulejo-fundo" aria-label="O ritual">
   <div class="wrap lp-ritual">
-    <figure class="lp-foto lp-foto--caneca revela"><img src="img/lanche-caneca-v2.webp" alt="Bolacha Maria desfeita em leite, numa caneca" width="1000" height="1000" loading="lazy"><figcaption>O lanche de verdade · fotografia do grupo</figcaption></figure>
+    <figure class="lp-foto lp-foto--caneca revela"><img src="img/lanche-caneca-v2.webp" alt="Bolacha Maria desfeita em leite, numa caneca" width="1000" height="1000" loading="lazy"></figure>
     <p class="revela">Quem não cresceu a <em>molhar a Maria no leite</em>? Um gesto que passa de avós para netos, e que a Vieira e a Mimosa querem pôr de novo à mesa.</p>
   </div>
 </section>
@@ -161,7 +162,6 @@
     <figure class="lp-foto revela"><img src="img/lanche-natal.webp" alt="Mão do Pai Natal a tirar uma Bolacha Maria, ao lado de leite Mimosa" width="1100" height="1375" loading="lazy"></figure>
     <div class="lp-camp__txt revela"><span class="lp-n">No Natal</span><p>Até o Pai Natal faz uma pausa para o lanche. Um copo de leite Mimosa e uma Bolacha Maria Vieira: o gesto mais simples, à mesa de toda a gente.</p></div>
   </div>
-  <p class="lp-nota" style="margin-top:18px">Imagens de conceito da campanha, criadas pelo grupo.</p>
 </section>
 
 <section class="wrap lp-sec" id="como" aria-labelledby="como-titulo">
@@ -187,12 +187,8 @@
   </div>
 </section>
 
-<section class="wrap" aria-labelledby="dupla-titulo" style="padding-bottom:clamp(70px,9vw,130px)">
+<section class="wrap" aria-labelledby="dupla-titulo" style="padding-bottom:clamp(64px,8vw,112px)">
   <div class="lp-dupla">
-    <div class="lp-dupla__img revela" aria-hidden="true">
-      <img class="l" src="img/mimosa-leite.webp" alt="">
-      <img class="m" src="img/produtos/bolachas-maria-200g-1.webp" alt="">
-    </div>
     <div class="revela">
       <span class="lp-sobre">No supermercado</span>
       <h2 id="dupla-titulo" class="lp-tit">Lado a lado, <em>na prateleira</em></h2>
@@ -231,7 +227,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612091730"></script>
-<link rel="stylesheet" href="css/damas.css?v=202612091730"><script src="js/damas.js?v=202612091730"></script>
+<script src="js/vieira.js?v=202612091747"></script>
+<link rel="stylesheet" href="css/damas.css?v=202612091747"><script src="js/damas.js?v=202612091747"></script>
 </body>
 </html>
