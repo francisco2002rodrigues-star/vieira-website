@@ -469,3 +469,10 @@ html body .valor:hover, html body .cartao-produto:hover { box-shadow: none; tran
   .banner-mimosa__seta { align-self: end; }
 }
 @media (prefers-reduced-motion: reduce) { .bm-leite, .bm-maria { animation: none; } }
+
+/* ---------- Azulejo (suave), inspirado nos sacos da edição de Natal ---------- */
+main::after { content: ""; display: block; max-width: var(--max); height: 28px; margin: clamp(40px, 5vw, 72px) auto 24px; width: calc(100% - 2 * var(--gutter)); background: url(../img/azulejo.svg) repeat-x center / 28px 28px; opacity: .3; }
+.azulejo-fundo { position: relative; isolation: isolate; }
+.azulejo-fundo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/azulejo.svg) repeat center / 56px 56px; opacity: .05; }
+.azulejo-cantos { position: relative; isolation: isolate; }
+.azulejo-cantos::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/azulejo.svg) repeat center / 48px 48px; opacity: .14; -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); mask: radial-gradient(closest-side, transparent 52%, #000 78%, transparent 100%); }
