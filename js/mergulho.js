@@ -39,7 +39,6 @@
     const desenhaZona = () => {
       const fl = [LIM[0], LIM[1] - LIM[0], FUNDO - LIM[1], MAX - FUNDO];
       spans.forEach((el, i) => { el.style.flex = fl[i]; });
-      zonas.forEach((el, i) => { el.style.flex = fl[i]; });
     };
     const zonaEm = (t) => {                     /* a zona verde pode fugir enquanto molhas */
       const a = foge ? base + foge * Math.sin(t / 420 + fase) : base;

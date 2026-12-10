@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612100057">
+<link rel="stylesheet" href="css/vieira.css?v=202612100105">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -302,6 +302,11 @@
 .pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
 .pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
 .pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pt-lab { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); margin-bottom: -6px; }
+.pt-form label.pt-ficheiro { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px dashed var(--cacau); background: var(--branco); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.pt-ficheiro__btn { flex: none; padding: 10px 14px; background: var(--cacau); color: #fff; font: 700 14px var(--sans); }
+.pt-ficheiro__nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px var(--sans); color: var(--canela); }
 .pt-form input[type=file] { padding: 10px; font-size: 14px; }
 .pt-form input[type=file]::file-selector-button { border: 0; background: var(--cacau); color: #fff; font: 700 13px var(--sans); padding: 10px 14px; margin-right: 12px; cursor: pointer; border-radius: 999px; }
 .pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
@@ -328,10 +333,10 @@
     <p class="pt-sub" style="margin-top:0">Percurso</p>
     <ol class="pt-lista"><li><strong>Online.</strong> Um vídeo curto mostra que se pode personalizar a Maria nos quiosques.</li><li><strong>No quiosque.</strong> Compras a Maria e desenhas ou escreves nela com canetas e coberturas comestíveis.</li><li><strong>Sentidos.</strong> O quiosque tem um cheiro ambiente a bolacha acabada de fazer.</li><li><strong>Comunidade.</strong> Um QR Code no quiosque leva a esta página, onde submetes a foto da tua criação.</li><li><strong>Galeria.</strong> Todas as fotos ficam visíveis e podem ser votadas, um voto por pessoa por dia.</li><li><strong>Prémio.</strong> As criações mais votadas ganham uma viagem a um mercado da saudade.</li></ol>
     <p class="pt-sub">O prémio: viagem a um mercado da saudade</p>
-    <p style="color:var(--canela);font-size:15px;margin:0">Mercados da saudade são países com grandes comunidades portuguesas, como França, Suíça ou Luxemburgo. Os vencedores viajam com a Vieira e entregam Bolacha Maria a uma associação portuguesa local. A viagem deixa de ser só um prémio e passa a ter significado. O formato exato está por definir pelo grupo.</p>
+    <p style="color:var(--canela);font-size:15px;margin:0">Mercados da saudade são países com grandes comunidades portuguesas, como França, Suíça ou Luxemburgo. Há 4 vencedores, um por quiosque (a criação mais votada de cada um), e o destino é Paris, pela facilidade de voos diretos: 3 dias e 2 noites, com data prevista para outubro de 2027. Os vencedores viajam com a Vieira e entregam Bolacha Maria a uma associação portuguesa local, o que dá à viagem um significado maior.</p>
     <p class="pt-sub">Galeria (demonstração)</p>
     <form class="pt-form" id="form-galeria" novalidate>
-      <label>A foto da tua Maria<input type="file" id="galeria-foto" accept="image/*"></label>
+      <span class="pt-lab">A foto da tua Maria</span><label class="pt-ficheiro"><input type="file" id="galeria-foto" accept="image/*" class="sr-only"><span class="pt-ficheiro__btn">📷 Escolher foto</span><span class="pt-ficheiro__nome" id="galeria-nome">Nenhuma foto escolhida</span></label>
       <button class="btn btn--primario" type="submit">Submeter na galeria</button>
       <p class="pt-ok" id="gal-msg" hidden></p>
     </form>
@@ -359,8 +364,10 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612100057"></script>
-<script src="js/pacote.js?v=202612100057"></script><script src="js/bolacha.js?v=202612100057"></script><script>
+<script src="js/vieira.js?v=202612100105"></script>
+<script src="js/pacote.js?v=202612100105"></script><script src="js/bolacha.js?v=202612100105"></script><script>
+{const gi=document.getElementById('galeria-foto');if(gi)gi.addEventListener('change',()=>{const n=document.getElementById('galeria-nome');if(n)n.textContent=gi.files[0]?gi.files[0].name:'Nenhuma foto escolhida';});}
+
 {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hoje = new Date().toISOString().slice(0, 10);

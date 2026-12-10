@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612100057">
+<link rel="stylesheet" href="css/vieira.css?v=202612100105">
 </head>
 <body class="tem-subnav">
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -158,6 +158,11 @@
 .pt-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); }
 .pt-form input, .pt-form select, .pt-form textarea { font: 500 16px var(--sans); padding: 13px 14px; border: 1px solid var(--cacau); background: var(--branco); border-radius: 0; color: var(--cacau); width: 100%; text-transform: none; letter-spacing: 0; }
 .pt-form textarea { min-height: 96px; resize: vertical; }
+.pt-form input.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pt-lab { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--canela); margin-bottom: -6px; }
+.pt-form label.pt-ficheiro { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px dashed var(--cacau); background: var(--branco); cursor: pointer; text-transform: none; letter-spacing: 0; }
+.pt-ficheiro__btn { flex: none; padding: 10px 14px; background: var(--cacau); color: #fff; font: 700 14px var(--sans); }
+.pt-ficheiro__nome { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px var(--sans); color: var(--canela); }
 .pt-form input[type=file] { padding: 10px; font-size: 14px; }
 .pt-form input[type=file]::file-selector-button { border: 0; background: var(--cacau); color: #fff; font: 700 13px var(--sans); padding: 10px 14px; margin-right: 12px; cursor: pointer; border-radius: 999px; }
 .pt-form input:focus-visible, .pt-form select:focus-visible, .pt-form textarea:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
@@ -221,7 +226,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612100057"></script>
+<script src="js/vieira.js?v=202612100105"></script>
 <script>
 {
   const CATS = {"bolachas": "Bolachas", "chocolates-e-amendoas": "Chocolates e Amêndoas", "rebucados": "Rebuçados", "snacks": "Snacks", "box-natal": "Box Natal"};
@@ -286,6 +291,8 @@
   janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
 }
 </script><script>
+{const gi=document.getElementById('galeria-foto');if(gi)gi.addEventListener('change',()=>{const n=document.getElementById('galeria-nome');if(n)n.textContent=gi.files[0]?gi.files[0].name:'Nenhuma foto escolhida';});}
+
 {
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const hoje = new Date().toISOString().slice(0, 10);

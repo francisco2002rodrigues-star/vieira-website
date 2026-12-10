@@ -52,3 +52,9 @@
 @media (prefers-reduced-motion: reduce) { .dm-peca { transition: none; } .dm-casa--az.dm-alvo::after { animation: none; } }
 .dm__frase { font: 500 clamp(19px, 1.9vw, 23px)/1.4 var(--serif) !important; color: var(--marinho) !important; }
 .dm-mesa { position: relative; }
+/* telemóvel: tabuleiro maior e menos inclinado, casas mais fáceis de tocar */
+@media (max-width: 480px) {
+  .dm-mesa { padding: 8px 2px; margin-inline: -8px; }
+  .dm-tab { --inc: 24deg; width: 100%; }
+  .dm-cena { margin: -6% 0 2%; }
+}

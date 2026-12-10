@@ -75,3 +75,9 @@
 .mg-cena.molha.fora .mg-bolacha { top: 12%; }
 .mg-cena.fora .mg-bolacha img { filter: drop-shadow(0 18px 14px rgba(225, 29, 36, .35)); }
 .mg-cena { width: 100%; }
+
+/* legenda das zonas: fixa, sempre legível */
+.mg-escala { justify-content: space-between; gap: 4px 8px; flex-wrap: wrap; font-size: 10.5px; letter-spacing: .03em; }
+.mg-escala li, .mg-escala li:nth-child(n) { flex: none !important; overflow: visible; text-align: left; display: inline-flex; align-items: center; gap: 5px; }
+.mg-escala li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #E9D9B5; }
+.mg-escala li:nth-child(2)::before { background: var(--verde, #6AB43E); } .mg-escala li:nth-child(3)::before { background: #F2C14E; } .mg-escala li:nth-child(4)::before { background: var(--vermelho); }
