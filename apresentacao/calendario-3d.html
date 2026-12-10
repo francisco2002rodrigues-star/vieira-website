@@ -347,7 +347,7 @@ header h1 em { font-style: normal; color: var(--espiga); }
     let extra = '';
     if (d.t === 'cupao') extra = `<div class="cod"><code>${esc(d.codigo)}</code></div>`;
     else if (d.t === 'desafio' && d.opcoes) extra = `<div class="ops">${d.opcoes.map((o, i) => `<button type="button" data-o="${i}">${esc(o)}</button>`).join('')}</div><p class="nota" id="fb"></p>`;
-    else if (d.t === 'premio') extra = `<div class="premio" id="pr">${esc(d.resultado)}</div><a class="ir-site" id="ir" href="${SITE}?dia=${n}#calendario" target="_blank" rel="noopener">Ver o prémio no site ↗</a>`;
+    else if (d.t === 'premio') extra = `<a class="ir-site" id="ir" href="${SITE}?dia=${n}#calendario" target="_blank" rel="noopener">Ver o prémio no site ↗</a>`;
     pc.innerHTML = `<div class="painel__topo"><span class="painel__n">${n}</span><span class="painel__tag">${TIPOS[d.t]}</span></div>
       <div class="guloseima">${GSVG[n]}<div><small>Na janela</small><strong>${esc(d.g)}</strong></div></div>
       <h2>${esc(d.titulo)}</h2><p>${esc(d.texto)}</p>${extra}
