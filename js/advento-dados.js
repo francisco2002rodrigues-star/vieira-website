@@ -7,11 +7,11 @@ window.ADVENTO = {
    "cat": "conteudo",
    "etiqueta": "Boas-vindas",
    "titulo": "Bem-vindo ao Calendário do Advento Vieira",
-   "texto": "Durante 24 dias, cada portinha esconde uma mini bolacha Vieira e cada janela deste calendário guarda uma surpresa. Volta todos os dias: há sempre algo novo à tua espera.",
+   "texto": "Durante 24 dias, cada portinha esconde um mini doce Vieira e cada janela deste calendário guarda uma surpresa. Volta todos os dias: há sempre algo novo à tua espera.",
    "img": "img/advento.webp",
    "passos": [
     "Abre a portinha do dia no teu calendário.",
-    "Prova a mini bolacha.",
+    "Prova o mini doce.",
     "Abre aqui a janela do mesmo dia."
    ],
    "cta": {

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612100050">
+<link rel="stylesheet" href="css/vieira.css?v=202612100057">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -85,8 +85,8 @@
 .manifesto strong { color: var(--vermelho); font-weight: 500; }
 .advento { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(40px, 6vw, 80px); align-items: center; }
 .advento__palco { background: var(--vermelho); aspect-ratio: 1; display: grid; place-items: center; position: relative; overflow: hidden; }
-.advento__palco img { width: 66%; filter: drop-shadow(0 30px 34px rgba(80,0,8,.45)); margin-top: -10%; }
-.advento__selo { position: absolute; left: 0; bottom: 0; background: var(--branco); color: var(--lacre); padding: 12px 20px; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.advento__palco img { height: 72%; width: auto; max-width: 84%; filter: drop-shadow(0 30px 34px rgba(80,0,8,.45)); margin-top: -12%; }
+.advento__selo { position: absolute; left: 0; right: 0; text-align: center; bottom: 0; background: var(--branco); color: var(--lacre); padding: 12px 20px; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
 .adv-passos { list-style: none; margin: 28px 0 0; padding: 0; border-bottom: 1px solid var(--massa); counter-reset: s; }
 .adv-passos li { display: grid; grid-template-columns: 54px 1fr; gap: 6px 12px; padding: 16px 0; border-top: 1px solid var(--massa); counter-increment: s; align-items: baseline; }
 .adv-passos li::before { content: counter(s, decimal-leading-zero); font: 500 28px/1 var(--serif); color: var(--vermelho); grid-row: span 2; }
@@ -228,7 +228,7 @@
     <h2 id="filme-titulo" class="t-h2">O sabor de <span class="destaque">estar em casa</span></h2>
   </div>
   <div class="filme__video">
-    <video controls playsinline preload="none" poster="img/filme-natal-capa.webp" width="1920" height="1080">
+    <video playsinline preload="none" poster="img/filme-natal-capa.webp" width="1920" height="1080">
       <source src="img/filme-natal.mp4" type="video/mp4">
     </video>
     <button type="button" class="filme__play" aria-label="Ver o filme de Natal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ver o filme · 0:27</span></button>
@@ -238,15 +238,15 @@
 <section class="wrap advento" id="advento" aria-labelledby="advento-titulo">
   <div class="advento__palco revela">
     <img src="img/advento.webp" alt="Calendário do Advento Vieira com 24 compartimentos" width="688" height="900" loading="lazy">
-    <span class="advento__selo">24 dias · 24 mini bolachas · 24 surpresas</span>
+    <span class="advento__selo">24 dias · 24 mini doces · 24 surpresas</span>
   </div>
   <div class="revela">
     <span class="sobretitulo">Calendário do Advento Vieira</span>
-    <h2 id="advento-titulo" class="t-h2">24 dias, 24 mini bolachas, <span class="destaque">24 surpresas</span></h2>
-    <p class="lead" style="margin:16px 0 0">Uma porta por dia, uma mini bolacha por porta e uma surpresa à espera no telemóvel. A parte mais difícil? Não abrir duas de uma vez. Neste Natal, a Vieira aproxima.</p>
+    <h2 id="advento-titulo" class="t-h2">24 dias, 24 mini doces, <span class="destaque">24 surpresas</span></h2>
+    <p class="lead" style="margin:16px 0 0">Uma porta por dia, um mini doce por porta e uma surpresa à espera no telemóvel. A parte mais difícil? Não abrir duas de uma vez. Neste Natal, a Vieira aproxima.</p>
     <ol class="adv-passos">
       <li><strong>Recebes o Calendário</strong><span>Compras ou recebes o Calendário do Advento Vieira, com 24 portinhas.</span></li>
-      <li><strong>Abres a portinha do dia</strong><span>De 1 a 24 de dezembro, encontras uma mini bolacha Vieira, de uma variedade diferente.</span></li>
+      <li><strong>Abres a portinha do dia</strong><span>De 1 a 24 de dezembro, encontras um mini doce Vieira, de uma variedade diferente.</span></li>
       <li><strong>Lês o QR Code da embalagem</strong><span>Um único QR Code leva-te ao calendário digital, no site da Vieira.</span></li>
       <li><strong>Abres a janela do mesmo dia</strong><span>E descobres a surpresa que a Vieira preparou.</span></li>
       <li><strong>Voltas amanhã</strong><span>Receitas, curiosidades, ofertas, jogos e prémios: todos os dias há algo novo. Vale a pena esperar por amanhã, prometemos.</span></li>
@@ -376,7 +376,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612100050"></script>
-<script>{const g=document.querySelector(".grinch");if(g){const F=["Ninguém vai dar pela falta de uma Maria…","Só uma. Para o leite. Prometo.","Shhh… é para a consoada.","O Natal até que tem coisas boas."],A=["Apanhado! Lá se foi a bolacha.","Eu volto… com fome.","Está bem, está bem. Fica com ela."];let i=0;const b=g.querySelector(".grinch__balao");setTimeout(()=>g.classList.add("fala"),3600);setInterval(()=>{if(!g.classList.contains("foge")){i=(i+1)%F.length;b.textContent=F[i];}},5200);g.addEventListener("click",()=>{if(g.classList.contains("foge"))return;b.textContent=A[Math.floor(Math.random()*A.length)];g.classList.add("fala");setTimeout(()=>g.classList.add("foge"),900);setTimeout(()=>{g.classList.remove("foge");b.textContent=F[0];},4200);if(window.migalhas){const r=g.getBoundingClientRect();window.migalhas(r.left+r.width*.3,r.top+r.height*.7,14);}});}}</script><link rel="stylesheet" href="css/advento.css?v=202612100050"><script src="js/advento-dados.js?v=202612100050"></script><script src="js/advento.js?v=202612100050"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
+<script src="js/vieira.js?v=202612100057"></script>
+<script>{const g=document.querySelector(".grinch");if(g){const F=["Ninguém vai dar pela falta de uma Maria…","Só uma. Para o leite. Prometo.","Shhh… é para a consoada.","O Natal até que tem coisas boas."],A=["Apanhado! Lá se foi a bolacha.","Eu volto… com fome.","Está bem, está bem. Fica com ela."];let i=0;const b=g.querySelector(".grinch__balao");setTimeout(()=>g.classList.add("fala"),3600);setInterval(()=>{if(!g.classList.contains("foge")){i=(i+1)%F.length;b.textContent=F[i];}},5200);g.addEventListener("click",()=>{if(g.classList.contains("foge"))return;b.textContent=A[Math.floor(Math.random()*A.length)];g.classList.add("fala");setTimeout(()=>g.classList.add("foge"),900);setTimeout(()=>{g.classList.remove("foge");b.textContent=F[0];},4200);if(window.migalhas){const r=g.getBoundingClientRect();window.migalhas(r.left+r.width*.3,r.top+r.height*.7,14);}});}}</script><link rel="stylesheet" href="css/advento.css?v=202612100057"><script src="js/advento-dados.js?v=202612100057"></script><script src="js/advento.js?v=202612100057"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.controls=true;v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
 </body>
 </html>
