@@ -140,7 +140,7 @@
       const z = Math.random();                         /* 0 = longe, 1 = perto */
       return {
         x: Math.random() * W, y: emCima ? -10 - Math.random() * H * .3 : Math.random() * H,
-        z, r: .7 + z * z * 3.4, a: .35 + z * .55,
+        z, r: .8 + z * z * 4.6, a: .3 + z * .5,
         vy: .25 + z * .9, fase: Math.random() * Math.PI * 2, osc: .3 + Math.random() * .7,
         sx: 0, sy: 0
       };
@@ -151,7 +151,7 @@
       W = r.width; H = r.height;
       tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const alvo = Math.min(260, Math.max(90, Math.round(W * H / 5200)));
+      const alvo = Math.min(460, Math.max(140, Math.round(W * H / 2600)));
       while (flocos.length < alvo) flocos.push(novoFloco(false));
       flocos.length = alvo;
     };
@@ -168,12 +168,12 @@
     const desenha = () => {
       ctx.clearRect(0, 0, W, H);
       for (const f of flocos) {
-        if (f.r > 2.6) {                                /* flocos perto: desfocados, como no vídeo */
-          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 1.8);
+        if (f.r > 2.2) {                                /* flocos perto: desfocados, como no vídeo */
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 2.4);
           g.addColorStop(0, `rgba(255,255,255,${f.a * .75})`);
           g.addColorStop(1, 'rgba(255,255,255,0)');
           ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2.4, 0, Math.PI * 2); ctx.fill();
         } else {
           ctx.fillStyle = `rgba(255,255,255,${f.a})`;
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
