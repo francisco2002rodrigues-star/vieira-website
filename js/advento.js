@@ -26,24 +26,24 @@
   if (modo !== 'demo') modo = 'campanha';
   let abertas = ls.get('vieira-advento', []);
   const premios = ls.get('vieira-advento-premios', {});
-  const ATE = 10; modo = 'campanha';
+  const ATE = 10, DE = 8; modo = 'campanha';
   const limite = () => ATE;
   const lista = $('#janelas'), estado = $('#cal-estado');
   const guarda = () => { ls.set('vieira-advento', abertas); ls.set('vieira-advento-modo', modo); };
 
   const texto = () => {
     if (!estado) return;
-    const l = limite(), n = abertas.filter((x) => x <= l).length;
+    const l = limite(), n = abertas.filter((x) => x >= DE && x <= l).length;
     if (modo === 'demo') estado.textContent = `Modo demonstração: todas as janelas podem ser abertas. ${n} de 24 abertas.`;
     else if (!l) estado.textContent = 'Modo campanha: as janelas abrem uma por dia, de 1 a 24 de dezembro.';
-    else estado.textContent = mes === 11 && diaMes <= 24 ? `Hoje é dia ${diaMes}. ${n} de ${l} janelas disponíveis abertas.` : `O Advento terminou: as 24 janelas estão abertas. ${n} de 24 abertas.`;
+    else estado.textContent = mes === 11 && diaMes <= 24 ? `Hoje é dia ${diaMes}. ${n} de ${l - DE + 1} janelas disponíveis abertas (dias ${DE} a ${l}).` : `O Advento terminou: as 24 janelas estão abertas. ${n} de 24 abertas.`;
   };
   const desenha = () => {
     const l = limite();
     lista.innerHTML = DIAS.map((d) => {
-      const n = d.n, bloq = n > l, hojeE = n === ATE;
+      const n = d.n, bloq = n > l || n < DE, hojeE = n === ATE;
       const cls = ['jan', 'cat-' + d.cat, bloq ? 'is-bloq' : '', abertas.includes(n) && !bloq ? 'is-aberta' : '', hojeE ? 'is-hoje' : ''].join(' ');
-      return `<li><button type="button" class="${cls}" data-n="${n}" aria-label="${bloq ? `Dia ${n}, abre a ${n} de dezembro` : `Abrir o dia ${n}: ${CURTO[d.cat]}`}"><span class="jan__dentro">${ic(d.cat)}<i>${CURTO[d.cat]}</i></span><span class="jan__f" aria-hidden="true">${n}</span></button></li>`;
+      return `<li><button type="button" class="${cls}" data-n="${n}" aria-label="${bloq ? (n < DE ? `Dia ${n}, fechado` : `Dia ${n}, abre a ${n} de dezembro`) : `Abrir o dia ${n}: ${CURTO[d.cat]}`}"><span class="jan__dentro">${ic(d.cat)}<i>${CURTO[d.cat]}</i></span><span class="jan__f" aria-hidden="true">${n}</span></button></li>`;
     }).join('');
     texto();
   };
@@ -178,7 +178,7 @@ ${cta(d)}`,
     const n = Number(b.dataset.n);
     if (b.classList.contains('is-bloq')) {
       b.classList.remove('is-treme'); void b.offsetWidth; b.classList.add('is-treme');
-      if (estado) estado.textContent = `A janela ${n} só abre a ${n} de dezembro.`;
+      if (estado) estado.textContent = n < DE ? `Só estão disponíveis os dias ${DE}, 9 e ${ATE}.` : `A janela ${n} só abre a ${n} de dezembro.`;
       return;
     }
     if (!abertas.includes(n)) { abertas.push(n); guarda(); b.classList.add('is-aberta'); texto(); setTimeout(() => abre(n), calmo ? 0 : 650); }
@@ -208,8 +208,8 @@ ${cta(d)}`,
     setTimeout(() => {
       $('#calendario').scrollIntoView();
       const n = pedido || ATE;
-      if (n >= 1 && n <= limite()) { if (!abertas.includes(n)) { abertas.push(n); guarda(); desenha(); } abre(n); }
-      else if (n && estado) estado.textContent = `A janela ${n} só abre a ${n} de dezembro.`;
+      if (n >= DE && n <= limite()) { if (!abertas.includes(n)) { abertas.push(n); guarda(); desenha(); } abre(n); }
+      else if (n && estado) estado.textContent = n < DE ? `Só estão disponíveis os dias ${DE}, 9 e ${ATE}.` : `A janela ${n} só abre a ${n} de dezembro.`;
     }, 500);
   } else if (location.hash === '#calendario') setTimeout(() => $('#calendario').scrollIntoView(), 300);
 }

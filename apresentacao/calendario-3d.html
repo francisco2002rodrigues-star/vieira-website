@@ -282,8 +282,8 @@ header h1 em { font-style: normal; color: var(--espiga); }
   const portas = [...document.querySelectorAll('.p3')];
   const hoje = new Date(), dez = hoje.getMonth() === 11;
   let demo = false; const ATE = 10;
-  const limite = () => demo ? 24 : ATE;
-  const estado = () => { const l = limite(); portas.forEach((p) => { const n = +p.dataset.n; p.classList.toggle('is-bloq', n > l); p.classList.toggle('is-hoje', !demo && n === ATE); if (n > l) p.classList.remove('is-aberta'); }); };
+  const DE = 8; const limite = () => demo ? 24 : ATE;
+  const estado = () => { const l = limite(); portas.forEach((p) => { const n = +p.dataset.n; p.classList.toggle('is-bloq', n > l || n < DE); p.classList.toggle('is-hoje', !demo && n === ATE); if (n > l || n < DE) p.classList.remove('is-aberta'); }); };
   estado();
 
   /* neve */
