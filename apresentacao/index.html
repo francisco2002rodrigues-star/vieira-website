@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vieira · Natal ao vivo — apresentação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+html, body { margin:0; height:100%; background:#0E1A3D; overflow:hidden; }
+#palco { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
+#palco > section { position:absolute; inset:0; width:1920px; height:1080px; box-sizing:border-box; overflow:hidden; visibility:hidden; opacity:0; transition:opacity .45s ease; }
+#palco > section.ativo { visibility:visible; opacity:1; z-index:2; }
+#palco > section:not(.ativo) * { animation-play-state:paused !important; }
+section p, section h1, section h2, section h3 { margin:0; }
+section a { color:inherit; }
+.nav { position:fixed; z-index:9; bottom:14px; right:14px; display:flex; gap:6px; align-items:center; font:600 13px 'DM Sans', Arial, sans-serif; color:#F6EFE1; opacity:.25; transition:opacity .3s; }
+.nav:hover, body.toque .nav { opacity:.9; }
+.nav button { width:38px; height:38px; border:0; border-radius:19px; background:rgba(246,239,225,.16); color:#F6EFE1; font:600 16px 'DM Sans', Arial, sans-serif; cursor:pointer; }
+.nav span { min-width:52px; text-align:center; }
+/* estilo partilhado dos diapositivos */
+
+:root { --azul:#203E8C; --creme:#F6EFE1; --verm:#D83A27; --ouro:#F3B53F; --tinta:#1A2B5B; --suave:#4D5679; --suave-escuro:#D3DCF2; --papel:#FFFBF3; }
+body { font-family:'DM Sans', Arial, sans-serif; color:var(--tinta); }
+section { padding:128px 128px 160px; background:var(--creme); color:var(--tinta); counter-increment:page; }
+section::after { content:counter(page, decimal-leading-zero); position:absolute; right:128px; bottom:60px; width:80px; text-align:right; font:700 24px/1 'DM Sans', Arial, sans-serif; letter-spacing:.12em; color:var(--suave); }
+section.azul { background:var(--azul); color:var(--creme); }
+section.azul::after { color:var(--suave-escuro); }
+section.verm { background:var(--verm); color:var(--creme); }
+section.verm::after { color:#FBE3D6; }
+section.sem-num::after { content:''; }
+
+/* tipografia: 260 / 128 / 72 / 44 / 28 */
+.d { font-family:'Bagel Fat One', 'Arial Black', Arial, sans-serif; font-weight:400; line-height:.95; letter-spacing:-1px; margin:0; }
+.t1 { font-size:128px; }
+.t2 { font-size:96px; }
+.t3 { font-size:72px; }
+.mega { font-size:260px; line-height:.85; }
+.num { font-family:'Bagel Fat One', 'Arial Black', Arial, sans-serif; font-weight:400; font-size:128px; line-height:.9; margin:0; }
+.serif { font-family:'Instrument Serif', Georgia, serif; font-style:italic; font-size:72px; line-height:1.05; margin:0; }
+.lead { font-size:44px; line-height:1.25; margin:0; }
+.txt { font-size:28px; line-height:1.4; margin:0; }
+.rot { font-size:28px; line-height:1.3; margin:12px 0 0; font-weight:500; }
+.olho { font-size:28px; font-weight:700; letter-spacing:.16em; margin:0; }
+.pilula { align-self:flex-start; font-size:28px; font-weight:700; letter-spacing:.12em; padding:12px 28px; border-radius:999px; margin:0; }
+.c-verm { color:var(--verm); } .c-ouro { color:var(--ouro); } .c-azul { color:var(--azul); } .c-creme { color:var(--creme); } .c-suave { color:var(--suave); } .c-suave-e { color:var(--suave-escuro); }
+.f-verm { background:var(--verm); color:var(--creme); } .f-azul { background:var(--azul); color:var(--creme); } .f-ouro { background:var(--ouro); color:var(--tinta); } .f-creme { background:var(--creme); color:var(--tinta); }
+
+/* blocos */
+.coluna { display:flex; flex-direction:column; }
+.linha { display:flex; flex-direction:row; }
+.cartao { background:var(--papel); border-radius:32px; padding:36px 40px; }
+.foto { object-fit:cover; border-radius:40px; }
+.ecra { object-fit:contain; border-radius:24px; background:var(--papel); }
+.moldura { background:var(--papel); border-radius:28px; padding:16px; }
+
+/* movimento: o título sobe, o resto chega em cascata */
+@keyframes sobe { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
+@keyframes entra { from { opacity:0; transform:scale(.92); } to { opacity:1; transform:none; } }
+@keyframes gira { from { opacity:0; transform:rotate(-200deg) scale(.4); } to { opacity:1; transform:none; } }
+@keyframes salta { 0% { opacity:0; transform:scale(.3); } 60% { opacity:1; transform:scale(1.12); } 100% { opacity:1; transform:none; } }
+@keyframes desliza { from { opacity:0; transform:translateX(360px); } to { opacity:1; transform:none; } }
+@keyframes aparece { from { opacity:0; } to { opacity:1; } }
+@keyframes kb { from { transform:scale(1.04); } to { transform:none; } }
+@keyframes enche { from { transform:translateX(-100%); } to { transform:none; } }
+@keyframes cola { 0% { opacity:0; transform:rotate(30deg) scale(1.8); } 70% { opacity:1; transform:rotate(8deg) scale(.95); } 100% { opacity:1; transform:rotate(12deg); } }
+@keyframes flutua { 0%, 100% { transform:translateY(0) rotate(-6deg); } 50% { transform:translateY(-14px) rotate(-3deg); } }
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+@keyframes count { from { --n: 0 } }
+.n { animation: count 1.2s ease-out both }
+.gira { animation:entra 1000ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms + 200ms); }
+.salta { animation:entra 800ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 140ms + 200ms); }
+.fundo { animation:aparece 1600ms ease-out both; }
+.kb { animation:aparece 1000ms ease-out both, kb 2400ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms); }
+.barra { animation:enche 1100ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 160ms + 300ms); }
+.autocolante { width:220px; height:220px; border-radius:110px; display:flex; align-items:center; justify-content:center; transform:rotate(12deg); animation:cola 900ms cubic-bezier(.3,1.2,.5,1) both; animation-delay:900ms; }
+.autocolante p { font-family:'Bagel Fat One', 'Arial Black', Arial, sans-serif; font-size:34px; line-height:1; text-align:center; margin:0; }
+.nota-mao { font-family:'Instrument Serif', Georgia, serif; font-style:italic; font-size:44px; line-height:1.05; margin:0; }
+.desliza { animation:desliza 1300ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms + 300ms); }
+.r { animation:sobe 700ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms); }
+.z { animation:entra 800ms cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(var(--i, 0) * 110ms); }
+
+@keyframes balanca { 0%, 100% { translate:0 0; rotate:-1.2deg; } 50% { translate:0 -26px; rotate:1.2deg; } }
+.balanca { animation:aparece 1000ms ease-out both, balanca 5200ms ease-in-out 1000ms infinite; }
+
+</style>
+</head>
+<body>
+<div id="palco">
+<section id="capa" class="azul sem-num" lang="pt-PT" data-transition="fade">
+<img src="img/grinch.webp" alt="Mão verde e peluda com manga vermelha de Pai Natal a segurar uma bolacha Vieira" class="desliza" style="position:absolute;width:1200px;height:800px;object-fit:contain;--i:2;right:0;bottom:128px">
+<div class="coluna" style="width:840px; height:824px; justify-content:space-between;">
+<div class="coluna" style="gap:28px;">
+<div class="linha r" style="align-items:center; gap:28px; --i:0;"><img src="img/logo.webp" alt="Logótipo Vieira" style="object-fit:contain;width:141px;height:141px;box-sizing:border-box;flex:0 0 auto"><p class="olho c-ouro">PLANO DE MARKETING</p></div>
+<h1 class="d c-creme r" style="font-size:150px; --i:1;">BOLACHA<br>MARIA<br>VIEIRA</h1>
+</div>
+<div class="coluna r" style="gap:20px; --i:3;">
+<p class="txt c-suave-e" style="width:699px;transform:translate(0, 57px);box-sizing:border-box">ISAG – European Business School · Tópicos Avançados de Marketing · Docente: Jorge Lopes</p>
+<p class="txt c-creme" style="font-weight:600;width:558px;min-height:79px;font-size:24px;transform:translate(0, 111px);box-sizing:border-box;flex:0 0 auto" data-fit="grow">Alexandre Rocha, Ana Silva, Francisco Rodrigues, Leandra Alves e Pedro Marçal</p>
+</div>
+</div>
+</section>
+<section id="prova" lang="pt-PT" data-transition="fade">
+<div class="coluna" style="width:960px; height:792px; justify-content:space-between;">
+<div class="coluna" style="gap:28px;">
+<p class="olho c-verm r" style="--i:0;translate:704px 0">PROVA CEGA</p>
+<h1 class="d t1 c-azul r" style="--i:1;text-align:center;translate:352px -4px">QUAL É A<br>VIEIRA?</h1>
+<p class="serif c-verm r" style="--i:2;translate:502px 25px">Uma bolacha por pessoa</p>
+</div>
+<div class="linha" style="gap:48px; align-items:center;">
+<div class="salta" style="width:240px;height:240px;border-radius:120px;background:var(--verm);display:flex;align-items:center;justify-content:center;--i:3;translate:127px 32px"><p class="d c-creme" style="font-size:150px;">A</p></div>
+<div class="salta" style="width:240px;height:240px;border-radius:120px;background:var(--azul);display:flex;align-items:center;justify-content:center;--i:4;translate:977px 32px"><p class="d c-creme" style="font-size:150px;">B</p></div>
+<p class="d t3 c-azul r" style="--i:5;translate:158px 25px">Prova<br>e vota</p>
+</div>
+</div>
+</section>
+<section id="famalicao" lang="pt-PT" data-transition="fade" style="background:linear-gradient(90deg, #203E8C 39.6%, #F6EFE1 39.6%);">
+<div class="linha" style="height:792px; gap:160px;">
+<div class="coluna" style="width:536px; justify-content:space-between; padding-top:56px;">
+<h2 class="d c-creme r" style="font-size:62px; margin:0; --i:0;">DE &nbsp;FAMALICÃO<br>PARA &nbsp;O &nbsp;MUNDO</h2>
+<div class="z" style="width:536px; height:300px; border-radius:28px; overflow:hidden; --i:1;"><img src="img/fabrica.webp" alt="Fotografia antiga a preto e branco da fábrica da Vieira, com padeiros junto ao forno" class="kb" style="width:536px; height:300px; object-fit:cover;"></div>
+<div class="coluna r" style="--i:2;"><p class="d n c-ouro" style="font-size:170px; line-height:.85;">1943</p><p class="rot c-suave-e">Fundação</p></div>
+</div>
+<div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:96px 64px; align-content:center; align-items:start;">
+<div class="coluna r" style="--i:3;"><p class="num n c-azul" style="transform:translate(0, 108px)">248</p><p class="rot c-suave" style="transform:translate(0, 108px)">Trabalhadores</p></div>
+<div class="coluna r" style="--i:4;"><p class="num n c-azul" style="transform:translate(0, 108px)">41 M€</p><p class="rot c-suave" style="transform:translate(0, 108px)">Volume de negócios em 2025</p></div>
+<div class="coluna r" style="--i:5;"><p class="num n c-azul" style="transform:translate(0, 108px)">&gt;50</p><p class="rot c-suave" style="transform:translate(0, 108px)">Mercados</p></div>
+<div class="coluna r" style="--i:6;"><p class="num n c-azul" style="transform:translate(0, 108px)">24 M€</p><p class="rot c-suave" style="transform:translate(0, 108px)">Nova fábrica</p></div>
+</div>
+</div>
+</section>
+<section id="prateleira" lang="pt-PT" data-transition="fade" style="padding:0">
+<h2 class="d t2 c-azul r" style="--i:0;position:absolute;top:128px;left:128px;width:1664px;box-sizing:border-box" id="29bbd0be">NA &nbsp;PRATELEIRA, O &nbsp;PREÇO<br>VÊ-SE &nbsp;PRIMEIRO</h2>
+<p class="d n c-verm" style="font-size:220px;line-height:.85;position:absolute;top:420px;left:128px;width:620px;box-sizing:border-box" id="d7b64bc1">47,7%</p>
+<p class="lead" style="margin:0;position:absolute;top:814px;left:128px;width:620px;box-sizing:border-box" id="9439c10f">Marcas próprias no retalho alimentar</p>
+<p class="txt" id="9e32ffa5" style="font-weight:700;position:absolute;left:844px;width:948px;box-sizing:border-box;top:467px">Maria Vieira</p>
+<div class="barra" id="5c70e3dc" style="width:860px;height:96px;background:var(--verm);display:flex;align-items:center;padding:0 40px;box-sizing:border-box;--i:1;position:absolute;left:844px;top:519px"><p class="d c-creme" style="font-size:52px;">4,95 €/kg</p></div>
+<p class="txt" id="1aa5b2cb" style="font-weight:700;position:absolute;left:844px;width:948px;box-sizing:border-box;top:651px">Maria Continente</p>
+<div class="barra" id="e1cf8e03" style="width:346px;height:96px;background:var(--azul);display:flex;align-items:center;padding:0 40px;box-sizing:border-box;--i:3;position:absolute;left:844px;top:702px"><p class="d c-creme" style="font-size:52px;">1,99 €/kg</p></div>
+<p class="txt c-suave r" id="48022bf4" style="font-size:24px;--i:4;position:absolute;left:844px;width:948px;box-sizing:border-box;top:834px">Preços observados a 08/12/2026</p>
+</section>
+<section id="mais-leve" class="azul" lang="pt-PT" data-transition="fade">
+<img src="img/marias.webp" alt="Bolachas Maria empilhadas, vistas de perto" class="kb" style="position:absolute; left:1120px; top:0; width:800px; height:1080px; object-fit:cover; --i:1;">
+<div class="coluna" style="width:840px; height:792px; justify-content:center; gap:48px;">
+<h2 class="d c-creme r" style="font-size:112px; margin:0; --i:0;">A MARIA<br>DE SEMPRE,<br>AGORA<br>MAIS LEVE</h2>
+<p class="serif c-ouro r" style="--i:2;">Feita em Famalicão,<br>para as famílias de hoje</p>
+</div>
+</section>
+<section id="metas" lang="pt-PT" data-transition="fade">
+<div class="linha" style="justify-content:space-between; align-items:flex-end;">
+<h2 class="d t2 c-azul r" style="--i:0;">MAIS &nbsp;VALOR &nbsp;AO<br>MESMO &nbsp;PREÇO</h2>
+<p class="olho c-verm r" style="align-self:flex-end; --i:1;">AS NOSSAS METAS PARA 2027</p>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:72px 64px; margin-top:96px;">
+<div class="coluna r" style="--i:2; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">10 mil</p><p class="rot c-suave">Calendários</p></div>
+<div class="coluna r" style="--i:3; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">300</p><p class="rot c-suave">Vídeos</p></div>
+<div class="coluna r" style="--i:4; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">4</p><p class="rot c-suave">Quiosques</p></div>
+<div class="coluna r" style="--i:5; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">500</p><p class="rot c-suave">Candidaturas</p></div>
+<div class="coluna r" style="--i:6; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">1%</p><p class="rot c-suave">Faturação de novembro</p></div>
+<div class="coluna r" style="--i:7; gap:8px; border-top:2px solid rgba(32,62,140,.18); padding-top:32px;"><p class="num n c-azul" style="font-size:112px;">Loja</p><p class="rot c-suave">Presença no momento do lanche</p></div>
+</div>
+</section>
+<section id="valor" lang="pt-PT" data-transition="fade">
+<h2 class="d t2 c-azul r" style="width:1280px; --i:0;">COMO MOSTRAMOS<br>O VALOR DA MARIA?</h2>
+<div class="coluna" style="margin-top:56px;">
+<div class="linha r" style="--i:1;align-items:center;padding:30px 0;border-top:2px solid rgba(32,62,140,.18);translate:0 79px"><p class="d c-azul" style="font-size:56px; width:600px; margin:0;">PRODUTO</p><p class="lead" style="flex:1;">Destacar a reformulação</p></div>
+<div class="linha r" style="--i:2;align-items:center;padding:30px 0;border-top:2px solid rgba(32,62,140,.18);translate:0 79px"><p class="d c-azul" style="font-size:56px; width:600px; margin:0;">PREÇO</p><p class="lead" style="flex:1;">Packs e formatos família</p></div>
+<div class="linha r" style="--i:3;align-items:center;padding:30px 0;border-top:2px solid rgba(32,62,140,.18);translate:0 79px"><p class="d c-azul" style="font-size:56px; width:600px; margin:0;">DISTRIBUIÇÃO</p><p class="lead" style="flex:1;">Proximidade e cafetarias</p></div>
+<div class="linha r" style="--i:4;align-items:center;padding:30px 0;border-top:2px solid rgba(32,62,140,.18);translate:0 79px"><p class="d c-azul" style="font-size:56px; width:600px; margin:0;">COMUNICAÇÃO</p><p class="lead" style="flex:1;">Campanha e degustação</p></div>
+</div>
+</section>
+<section id="natal-mesa" lang="pt-PT" data-transition="fade">
+<img src="img/tote-mesa.webp" alt="Tote bag da Bolacha Maria Versão Natal numa mesa, com chávena de café e bolachas, junto à árvore de Natal" class="kb" style="position:absolute; left:880px; top:96px; width:944px; height:888px; object-fit:cover; border-radius:40px; --i:1;">
+<div class="coluna" style="width:700px; height:792px; justify-content:space-between;">
+<p class="olho c-verm r" style="--i:0;">A CAMPANHA</p>
+<h2 class="d c-azul r" style="font-size:120px; margin:0; --i:1;">O NATAL<br>COMEÇA<br>À MESA</h2>
+<div class="coluna r" style="gap:28px; --i:2;">
+<p class="serif c-verm" style="font-size:56px;">Seis ideias para pôr<br>a campanha em prática</p>
+</div>
+</div>
+</section>
+<section id="advento" class="azul" lang="pt-PT" data-transition="fade">
+<div class="moldura z" id="e2-j5diig" style="position:absolute;--i:4;top:1284px;left:1920px;width:228px;height:24px;box-sizing:border-box"><img src="img/qr-advento.webp" alt="QR Code para o calendário do Advento no site" style="object-fit:contain;width:440px;height:440px;flex:0 0 auto;transform:translate(-562px, -1002px);box-sizing:border-box"></div>
+<h2 class="d c-creme r" style="font-size:84px; --i:0;">CALENDÁRIO<br>DO ADVENTO</h2>
+<p class="d c-ouro r" style="font-size:52px; margin-top:20px; --i:1;">24 dias, 24 surpresas</p>
+<div class="coluna" style="margin-top:56px; gap:32px; width:520px;">
+<div class="coluna r" style="--i:2;"><p class="num n c-creme" style="font-size:104px;transform:translate(0, 65px)">10 mil</p><p class="rot c-ouro" style="transform:translate(0, 65px)">Calendários</p></div>
+<div class="coluna r" style="--i:3;"><p class="num n c-creme" style="font-size:104px;transform:translate(0, 65px)">100 mil</p><p class="rot c-ouro" style="transform:translate(0, 65px)">Leituras de QR</p></div>
+<p class="olho c-ouro r" style="--i:4;margin-top:8px;translate:0 65px">AS NOSSAS METAS</p>
+</div>
+<img src="img/pai-natal.webp" alt="Imagem 33 gerada" id="df7faf4e" style="position:absolute;transform:translate(-50%, -50%);top:calc(50% + 132.4px);left:calc(50% + 114.66px);width:636px;height:695px;box-sizing:border-box">
+<p class="pilula f-ouro z" style="position:absolute; left:1374px; top:770px; width:440px; box-sizing:border-box; text-align:center; white-space:nowrap; font-size:32px; letter-spacing:.02em; padding:22px 24px; --i:5;"><a target="_blank" rel="noopener" href="calendario-3d.html" style="color:#1A2B5B; text-decoration:none;">Abrir em 3D →</a></p>
+</section>
+<section id="quiosque" lang="pt-PT" data-transition="fade">
+<div class="linha" style="height:792px; gap:64px;">
+<div class="coluna" style="width:700px; justify-content:space-between;">
+<div class="coluna" style="gap:28px;">
+<p class="olho c-verm r" style="--i:0;">NOS CENTROS COMERCIAIS</p>
+<h2 class="d c-azul r" style="font-size:104px; --i:1;">O QUIOSQUE</h2>
+<p class="pilula f-azul z" style="font-size:36px;letter-spacing:.02em;padding:22px 48px;margin-top:36px;--i:3;translate:0 128px"><a target="_blank" rel="noopener" href="quiosque-3d.html" style="color:#F6EFE1; text-decoration:none;">Entrar no modelo 3D →</a></p>
+</div>
+<div class="coluna r" style="gap:8px; --i:3;">
+<p class="txt c-suave" style="font-weight:700;transform:translate(0, 32px)">4 centros</p>
+<p class="lead" style="font-size:36px;transform:translate(0, 32px)">NorteShopping · Braga Parque<br>Colombo · Fórum Algarve</p>
+<p class="txt c-suave" style="margin-top:16px;transform:translate(0, 32px)">6 meses de teste, avaliados de 2 em 2 meses</p>
+</div>
+</div>
+<div style="flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr 1fr; gap:0 56px; align-content:space-between;">
+<div class="linha r" style="--i:2;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">1</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">ONLINE</p><p class="txt c-suave" style="font-size:28px;">Vídeo curto de divulgação</p></div></div><div class="linha r" style="--i:3;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">2</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">FÍSICO</p><p class="txt c-suave" style="font-size:28px;">Compra e desenha à mão, com coberturas comestíveis</p></div></div><div class="linha r" style="--i:4;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">3</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">SENSORIAL</p><p class="txt c-suave" style="font-size:28px;">Aroma a bolacha acabada de fazer</p></div></div><div class="linha r" style="--i:5;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">4</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">GALERIA</p><p class="txt c-suave" style="font-size:28px;">Fotos públicas, um voto por pessoa por dia</p></div></div><div class="linha r" style="--i:6;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">5</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">PRÉMIO</p><p class="txt c-suave" style="font-size:28px;">Viagem a Paris para os 4 vencedores</p></div></div><div class="linha r" style="--i:7;gap:28px;align-items:flex-start;border-top:2px solid rgba(32,62,140,.18);padding-top:28px;translate:0 32px"><p class="num c-verm" style="font-size:72px; width:64px; flex:none;">6</p><div class="coluna" style="gap:8px;"><p class="d c-azul" style="font-size:44px;">COMUNIDADE</p><p class="txt c-suave" style="font-size:28px;">Foto da criação e QR Code para a submeter</p></div></div>
+</div>
+</div>
+</section>
+<section id="ideias" lang="pt-PT" data-transition="fade">
+<h2 class="d t1 c-azul r" style="--i:0;">MARIA IDEIAS</h2>
+<div class="linha" style="margin-top:72px; gap:64px; align-items:center;">
+<div class="coluna" style="width:620px; gap:44px;">
+<div class="linha r" style="--i:1; align-items:baseline; gap:28px;"><p class="num n c-verm" style="width:250px;">500</p><p class="lead" style="white-space:nowrap;transform:translate(3px, -20px)">Candidaturas</p></div>
+<div class="linha r" style="--i:2; align-items:baseline; gap:28px;"><p class="num n c-azul" style="width:250px;">20</p><p class="lead" style="white-space:nowrap;transform:translate(6px, -35px)">Cocriadores</p></div>
+<div class="linha r" style="--i:3; align-items:baseline; gap:28px;"><p class="num n c-azul" style="width:250px;">1</p><p class="lead" style="white-space:nowrap;transform:translate(-11px, -30px)">Edição limitada</p></div>
+</div>
+<div class="coluna z" style="flex:1; gap:16px; --i:4;">
+<img src="img/ideias.webp" alt="Do papel à bolacha: a foto da folha desenhada e o mesmo desenho gravado na massa e em cobertura de açúcar" class="foto" style="width:980px; height:418px; object-fit:contain; border-radius:32px; background:var(--verm);">
+</div>
+</div>
+</section>
+<section id="solidario" class="azul" lang="pt-PT" data-transition="fade">
+<div class="linha" style="height:792px; gap:80px; align-items:center;">
+<div class="coluna" style="width:720px; gap:24px;">
+<p class="olho c-ouro r" style="--i:0;">NATAL SOLIDÁRIO</p>
+<div class="r" style="--i:1;"><p class="d n c-ouro" style="font-size:300px; line-height:.85;">1%</p></div>
+<p class="serif c-creme r" style="font-size:64px; --i:2;">Da faturação de novembro<br>para refeições de Natal</p>
+</div>
+<div class="moldura z" style="--i:3;min-width:0;width:1041px;flex:0 0 auto;min-height:432px;box-sizing:border-box;translate:81px 16px"><img src="img/site-solidario.webp" alt="Secção Natal Solidário do site: 1% da faturação de novembro em refeições de Natal, em parceria com o Banco Alimentar" class="ecra" style="width:1022px;height:382px;transform:translate(-9px, 9px);box-sizing:border-box;flex:0 0 auto"></div>
+</div>
+</section>
+<section id="lanche" lang="pt-PT" data-transition="fade">
+<h2 class="d t2 c-azul r" style="--i:0;">A MARIA NO LANCHE</h2>
+<div class="coluna" style="margin-top:56px; width:900px;">
+<div class="linha r" style="--i:1;align-items:center;gap:28px;padding:28px 0;border-bottom:2px solid rgba(32,62,140,.18);translate:0 104px"><p class="d c-azul" style="font-size:52px; width:420px; margin:0;">EM LOJA</p><p class="lead" style="flex:1; font-size:36px; white-space:nowrap;">Expositor Vieira</p></div>
+<div class="linha r" style="--i:2;align-items:center;gap:28px;padding:28px 0;border-bottom:2px solid rgba(32,62,140,.18);translate:0 104px"><p class="d c-azul" style="font-size:52px; width:420px; margin:0;">EM CASA</p><p class="lead" style="flex:1; font-size:36px; white-space:nowrap;">Ideias para o lanche</p></div>
+<div class="linha r" style="--i:3;align-items:center;gap:28px;padding:28px 0;border-bottom:2px solid rgba(32,62,140,.18);translate:0 104px"><p class="d c-azul" style="font-size:52px; width:420px; margin:0;">EM MOVIMENTO</p><p class="lead" style="flex:1; font-size:36px; white-space:nowrap;">Saquetas individuais</p></div>
+<div class="linha r" style="--i:4;align-items:center;gap:28px;padding:28px 0;border-bottom:2px solid rgba(32,62,140,.18);translate:0 104px"><p class="d c-azul" style="font-size:52px; width:420px; margin:0;">AVALIAÇÃO</p><p class="lead" style="flex:1; font-size:36px; white-space:nowrap;">Presença em loja e vendas</p></div>
+</div>
+<img src="img/lanche-mimosa.webp" id="50a11f2b" style="position:absolute;right:0;top:0;width:843px;height:829px;box-sizing:border-box">
+</section>
+<section id="filme" class="azul sem-num" lang="pt-PT" data-transition="fade" style="padding:0;">
+<video class="filme" src="../img/filme-natal.mp4" poster="img/filme-capa.webp" playsinline preload="metadata" aria-label="Filme de Natal Vieira: um neto e a avó partilham Bolacha Maria junto à árvore de Natal" style="width:1920px;height:1080px;object-fit:cover;display:block;background:#000"></video>
+</section>
+<section id="levem" class="azul sem-num" lang="pt-PT">
+<svg style="position:absolute; left:0; top:0;" width="1920" height="1080" viewBox="0 0 1920 1080" fill="#F6EFE1"><circle cx="703" cy="-20" r="5" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="13.6s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="cx" values="703;663;703" dur="13.6s" begin="-1.0s" repeatCount="indefinite"/></circle><circle cx="788" cy="-20" r="10" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="15.4s" begin="-3.3s" repeatCount="indefinite"/><animate attributeName="cx" values="788;748;788" dur="15.4s" begin="-3.3s" repeatCount="indefinite"/></circle><circle cx="928" cy="-20" r="8" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="10.7s" begin="-5.9s" repeatCount="indefinite"/><animate attributeName="cx" values="928;888;928" dur="10.7s" begin="-5.9s" repeatCount="indefinite"/></circle><circle cx="1733" cy="-20" r="10" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="15.6s" begin="-9.9s" repeatCount="indefinite"/><animate attributeName="cx" values="1733;1693;1733" dur="15.6s" begin="-9.9s" repeatCount="indefinite"/></circle><circle cx="1221" cy="-20" r="10" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="9.3s" begin="-2.1s" repeatCount="indefinite"/><animate attributeName="cx" values="1221;1261;1221" dur="9.3s" begin="-2.1s" repeatCount="indefinite"/></circle><circle cx="633" cy="-20" r="8" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="12.8s" begin="-7.3s" repeatCount="indefinite"/><animate attributeName="cx" values="633;673;633" dur="12.8s" begin="-7.3s" repeatCount="indefinite"/></circle><circle cx="251" cy="-20" r="10" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="13.5s" begin="-5.0s" repeatCount="indefinite"/><animate attributeName="cx" values="251;211;251" dur="13.5s" begin="-5.0s" repeatCount="indefinite"/></circle><circle cx="1195" cy="-20" r="4" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="10.4s" begin="-7.1s" repeatCount="indefinite"/><animate attributeName="cx" values="1195;1265;1195" dur="10.4s" begin="-7.1s" repeatCount="indefinite"/></circle><circle cx="1631" cy="-20" r="6" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="13.1s" begin="-5.9s" repeatCount="indefinite"/><animate attributeName="cx" values="1631;1561;1631" dur="13.1s" begin="-5.9s" repeatCount="indefinite"/></circle><circle cx="548" cy="-20" r="5" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="14.5s" begin="-1.2s" repeatCount="indefinite"/><animate attributeName="cx" values="548;478;548" dur="14.5s" begin="-1.2s" repeatCount="indefinite"/></circle><circle cx="1115" cy="-20" r="8" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="14.1s" begin="-4.1s" repeatCount="indefinite"/><animate attributeName="cx" values="1115;1075;1115" dur="14.1s" begin="-4.1s" repeatCount="indefinite"/></circle><circle cx="281" cy="-20" r="10" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="10.2s" begin="-3.5s" repeatCount="indefinite"/><animate attributeName="cx" values="281;351;281" dur="10.2s" begin="-3.5s" repeatCount="indefinite"/></circle><circle cx="903" cy="-20" r="4" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="9.5s" begin="-5.3s" repeatCount="indefinite"/><animate attributeName="cx" values="903;833;903" dur="9.5s" begin="-5.3s" repeatCount="indefinite"/></circle><circle cx="736" cy="-20" r="6" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="12.5s" begin="-9.9s" repeatCount="indefinite"/><animate attributeName="cx" values="736;696;736" dur="12.5s" begin="-9.9s" repeatCount="indefinite"/></circle><circle cx="1760" cy="-20" r="4" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="12.3s" begin="-8.2s" repeatCount="indefinite"/><animate attributeName="cx" values="1760;1720;1760" dur="12.3s" begin="-8.2s" repeatCount="indefinite"/></circle><circle cx="1537" cy="-20" r="6" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="13.0s" begin="-8.9s" repeatCount="indefinite"/><animate attributeName="cx" values="1537;1607;1537" dur="13.0s" begin="-8.9s" repeatCount="indefinite"/></circle><circle cx="622" cy="-20" r="8" opacity="0.5"><animate attributeName="cy" values="-20;1100" dur="11.4s" begin="-10.8s" repeatCount="indefinite"/><animate attributeName="cx" values="622;552;622" dur="11.4s" begin="-10.8s" repeatCount="indefinite"/></circle><circle cx="384" cy="-20" r="10" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="12.5s" begin="-2.7s" repeatCount="indefinite"/><animate attributeName="cx" values="384;314;384" dur="12.5s" begin="-2.7s" repeatCount="indefinite"/></circle><circle cx="304" cy="-20" r="5" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="11.7s" begin="-10.2s" repeatCount="indefinite"/><animate attributeName="cx" values="304;264;304" dur="11.7s" begin="-10.2s" repeatCount="indefinite"/></circle><circle cx="380" cy="-20" r="8" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="12.8s" begin="-11.3s" repeatCount="indefinite"/><animate attributeName="cx" values="380;450;380" dur="12.8s" begin="-11.3s" repeatCount="indefinite"/></circle><circle cx="1809" cy="-20" r="10" opacity="0.35"><animate attributeName="cy" values="-20;1100" dur="13.9s" begin="-13.8s" repeatCount="indefinite"/><animate attributeName="cx" values="1809;1879;1809" dur="13.9s" begin="-13.8s" repeatCount="indefinite"/></circle><circle cx="512" cy="-20" r="5" opacity="0.25"><animate attributeName="cy" values="-20;1100" dur="10.2s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="cx" values="512;552;512" dur="10.2s" begin="-2.4s" repeatCount="indefinite"/></circle></svg>
+<div class="coluna" style="width:840px; height:824px; justify-content:space-between;">
+<div class="coluna" style="gap:32px;">
+<h2 class="d c-creme r" style="font-size:136px;margin:0;--i:1;translate:0 218px">LEVEM A<br>VIEIRA<br>PARA CASA</h2>
+</div>
+<div class="coluna r" style="gap:24px; --i:3;">
+<p class="lead c-creme" style="font-weight:600;">O que vos faria escolher a Vieira?</p>
+</div>
+</div>
+<img src="img/sacos.webp" class="balanca" alt="Imagem 2 gerada" id="40496b98" style="position:absolute; top:50%; right:0; width:952.02px; height:635.18px; transform:translateY(-50%)">
+</section>
+</div>
+<nav class="nav" aria-label="Navegação da apresentação">
+<button type="button" id="ant" aria-label="Diapositivo anterior">←</button><span id="pos"></span><button type="button" id="seg" aria-label="Diapositivo seguinte">→</button><button type="button" id="ecra" aria-label="Ecrã inteiro">⛶</button>
+</nav>
+<script>
+(() => {
+  const palco = document.getElementById('palco');
+  let s = [...palco.children], i = 0;
+  const lerHash = () => { const n = parseInt((location.hash.match(/\d+/) || [1])[0], 10); return Math.min(s.length, Math.max(1, n)) - 1; };
+  const escala = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); palco.style.transform = `scale(${k}) translate(-50%, -50%)`; };
+  addEventListener('resize', escala); escala();
+  /* números que contam até ao valor */
+  const conta = (el) => {
+    if (!el.dataset.fim) el.dataset.fim = el.textContent;
+    const fim = el.dataset.fim, m = fim.match(/\d+(?:[.,]\d+)?/);
+    if (!m) return;
+    const alvo = parseFloat(m[0].replace(',', '.')), dec = (m[0].split(/[.,]/)[1] || '').length, t0 = performance.now();
+    const passo = (t) => { const p = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fim.replace(m[0], (alvo * e).toFixed(dec).replace('.', ','));
+      if (p < 1) requestAnimationFrame(passo); else el.textContent = fim; };
+    requestAnimationFrame(passo);
+  };
+  const mostra = (n) => {
+    const velho = s[i];
+    velho.classList.remove('ativo');
+    velho.querySelectorAll('video').forEach((v) => v.pause());
+    i = (n + s.length) % s.length;
+    /* recomeçar as animações: troca o diapositivo por uma cópia nova */
+    const novo = s[i].cloneNode(true); s[i].replaceWith(novo); s[i] = novo;
+    void novo.offsetWidth; novo.classList.add('ativo');
+    novo.querySelectorAll('.n').forEach(conta);
+    novo.querySelectorAll('video').forEach((v) => { v.currentTime = 0; v.play().catch(() => { v.controls = true; }); });
+    document.getElementById('pos').textContent = `${i + 1} / ${s.length}`;
+    history.replaceState(null, '', '#' + (i + 1));
+  };
+  i = lerHash(); s[i].classList.add('ativo'); mostra(i);
+  document.getElementById('ant').onclick = () => mostra(i - 1);
+  document.getElementById('seg').onclick = () => mostra(i + 1);
+  document.getElementById('ecra').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); };
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); mostra(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); mostra(i - 1); }
+    else if (e.key === 'Home') mostra(0); else if (e.key === 'End') mostra(s.length - 1);
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('ecra').click();
+  });
+  /* telemóvel: deslizar o dedo; toque nas laterais */
+  let x0 = null;
+  addEventListener('touchstart', (e) => { document.body.classList.add('toque'); x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mostra(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  palco.addEventListener('click', (e) => { if (e.target.closest('a, video, button')) return; mostra(i + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+  addEventListener('hashchange', () => { const n = lerHash(); if (n !== i) mostra(n); });
+})();
+</script>
+</body>
+</html>
