@@ -549,3 +549,26 @@ main::after { content: ""; display: block; max-width: var(--max); height: 28px; 
 .cabecalho.is-sobre-vermelho .menu-btn { background: var(--cacau); color: #fff; }
 .nsol__parceiro { display: inline-block; margin: 0 0 16px; padding: 8px 14px; border: 1.5px solid #2550A8; color: #2550A8; font-size: 15px; background: linear-gradient(rgba(251, 247, 239, .9), rgba(251, 247, 239, .9)), url(../img/azulejo.svg) 0 0 / 20px 20px; }
 .nsol__parceiro strong { color: var(--cacau); }
+
+/* ---------- Menu minimalista ---------- */
+.cabecalho, .cabecalho.is-sobre-vermelho {
+  background: rgba(251, 248, 242, .985); backdrop-filter: saturate(1.3) blur(12px); -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  border-bottom: 0; box-shadow: 0 1px 0 rgba(46, 33, 27, .08), 0 8px 24px rgba(46, 33, 27, .06); padding-block: 10px;
+}
+.cabecalho__logo img, .cabecalho.is-sobre-vermelho .cabecalho__logo img { width: 48px; }
+.cabecalho__nav { gap: clamp(6px, 1.4vw, 22px); }
+.cabecalho__nav a, .cabecalho.is-sobre-vermelho .cabecalho__nav a {
+  position: relative; min-height: 40px; padding: 0 6px; border: 0; border-radius: 0; background: none;
+  color: var(--canela); font-weight: 600; font-size: 15px; letter-spacing: .01em; transition: color .2s;
+}
+.cabecalho__nav a:hover { background: none; color: var(--cacau); }
+.cabecalho__nav a::after { display: block; content: ""; position: absolute; left: 6px; right: 6px; bottom: 4px; height: 2px; border-radius: 2px; background: #2550A8; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.cabecalho__nav a:hover::after { transform: scaleX(.5); }
+.cabecalho__nav a[aria-current="page"], .cabecalho.is-sobre-vermelho .cabecalho__nav a[aria-current="page"] { background: none; color: #2550A8; border: 0; }
+.cabecalho__nav a[aria-current="page"]::after { transform: scaleX(1); }
+.cabecalho__nav .nav-ic { display: none; }
+@media (max-width: 1020px) {
+  .menu-btn, .cabecalho.is-sobre-vermelho .menu-btn { border: 1px solid rgba(46, 33, 27, .12); background: #fff; }
+  .menu-btn__aqui { background: none; }
+  .menu-btn__aqui small { color: var(--canela); }
+}
