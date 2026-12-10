@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400..700&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/vieira.css?v=202612100011">
+<link rel="stylesheet" href="css/vieira.css?v=202612100045">
 </head>
 <body>
 <a class="sr-only" href="#conteudo">Saltar para o conteúdo</a>
@@ -65,6 +65,18 @@
 .n-hero__adv { width: 30%; left: 35%; bottom: -22%; rotate: 2deg; z-index: 2; }
 .n-hero__box { width: 36%; left: 2%; bottom: -10%; rotate: -5deg; }
 .n-hero__maria { width: 34%; right: 2%; bottom: -4%; rotate: 6deg; }
+.n-hero > .grinch-zona { position: absolute; inset: 0; z-index: 3 !important; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.grinch { position: absolute; right: -2%; top: 46%; width: min(500px, 38vw); padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transform-origin: 100% 40%;
+  animation: grinch-entra 2.6s 1.2s cubic-bezier(.3,1.2,.5,1) both, grinch-mexe 4s 4s ease-in-out infinite; transition: transform .45s cubic-bezier(.5,-.4,.6,1); }
+.grinch img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+.grinch__balao { position: absolute; left: 4%; top: -14%; padding: 10px 14px; background: #fff; color: #2E211B; font: 700 clamp(12px, 1.1vw, 15px)/1.3 var(--sans); border-radius: 14px; box-shadow: 0 8px 20px rgba(0,0,0,.25); white-space: nowrap; opacity: 0; transform: scale(.6); transform-origin: 20% 100%; transition: opacity .3s, transform .35s cubic-bezier(.3,1.5,.5,1); }
+.grinch__balao::after { content: ""; position: absolute; left: 28px; bottom: -8px; border: 9px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.grinch.fala .grinch__balao { opacity: 1; transform: none; }
+.grinch.foge { animation: none; transform: translateX(105%) rotate(-8deg); }
+@keyframes grinch-entra { 0% { transform: translateX(110%); } 60% { transform: translateX(-4%) rotate(3deg); } 100% { transform: none; } }
+@keyframes grinch-mexe { 0%, 100% { transform: none; } 30% { transform: translateX(-3%) rotate(-3deg); } 55% { transform: translateX(1%) rotate(2deg); } 75% { transform: translateX(-1%) rotate(-1deg); } }
+@media (max-width: 700px) { .grinch { width: 50vw; top: auto; bottom: 3%; right: -6%; z-index: 4; } .grinch__balao { font-size: 11.5px; top: -22%; white-space: normal; width: 62%; } }
+@media (prefers-reduced-motion: reduce) { .grinch { animation: none; } }
 .neve { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit; }
 .neve i { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); animation: cai linear infinite; }
 @keyframes cai { to { translate: 0 110vh; } }
@@ -198,7 +210,7 @@
   <span class="sobretitulo">Natal Vieira 2026</span>
   <h1 id="titulo-pagina"><span class="n-hero__l1">Neste Natal, a Vieira</span><span class="n-hero__l2 script">aproxima</span></h1>
   <p class="lead">Há sabores que encurtam distâncias. Este ano, a mesa de Natal começa muito antes da consoada — em cada gesto que nos junta.</p>
-  <a class="btn btn--natal" href="#box-natal">Descobrir as Box Natal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <div class="grinch-zona"><button type="button" class="grinch" aria-label="O Grinch está a tentar roubar uma Bolacha Maria. Toca para o afugentar."><img src="img/grinch-mao.webp" alt="" width="1100" height="733" draggable="false"><span class="grinch__balao">Ninguém vai dar pela falta de uma Maria…</span></button></div>
   <div class="n-hero__cena" aria-hidden="true">
     <img class="n-hero__box" src="img/produtos/box-magia.webp" alt="" width="640" height="504">
     <img class="n-hero__maria" src="img/maria-natal-edicao.webp" alt="" width="900" height="520">
@@ -364,7 +376,7 @@
   </div>
 </footer>
 
-<script src="js/vieira.js?v=202612100011"></script>
-<link rel="stylesheet" href="css/advento.css?v=202612100011"><script src="js/advento-dados.js?v=202612100011"></script><script src="js/advento.js?v=202612100011"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
+<script src="js/vieira.js?v=202612100045"></script>
+<script>{const g=document.querySelector(".grinch");if(g){const F=["Ninguém vai dar pela falta de uma Maria…","Só uma. Para o leite. Prometo.","Shhh… é para a consoada.","O Natal até que tem coisas boas."],A=["Apanhado! Lá se foi a bolacha.","Eu volto… com fome.","Está bem, está bem. Fica com ela."];let i=0;const b=g.querySelector(".grinch__balao");setTimeout(()=>g.classList.add("fala"),3600);setInterval(()=>{if(!g.classList.contains("foge")){i=(i+1)%F.length;b.textContent=F[i];}},5200);g.addEventListener("click",()=>{if(g.classList.contains("foge"))return;b.textContent=A[Math.floor(Math.random()*A.length)];g.classList.add("fala");setTimeout(()=>g.classList.add("foge"),900);setTimeout(()=>{g.classList.remove("foge");b.textContent=F[0];},4200);if(window.migalhas){const r=g.getBoundingClientRect();window.migalhas(r.left+r.width*.3,r.top+r.height*.7,14);}});}}</script><link rel="stylesheet" href="css/advento.css?v=202612100045"><script src="js/advento-dados.js?v=202612100045"></script><script src="js/advento.js?v=202612100045"></script><script>{const f=document.getElementById("filme");if(f){const v=f.querySelector("video"),b=f.querySelector(".filme__play");b.onclick=()=>{f.classList.add("a-ver");v.play();};v.addEventListener("play",()=>f.classList.add("a-ver"));}}</script>
 </body>
 </html>

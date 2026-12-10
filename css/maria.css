@@ -102,3 +102,10 @@
 @media (max-width: 640px) {
   .maria-botao { width: 58px; height: 58px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 3px; }
 }
+/* Bolachudo */
+.maria-avatar.bolachudo { object-fit: contain; filter: drop-shadow(0 4px 6px rgba(80, 40, 0, .25)); }
+.maria-botao { background: #FFF7EA; padding: 6px; }
+.maria-botao .bolachudo { transform-origin: 50% 90%; animation: bolachudo-acena 2.6s ease-in-out infinite; }
+@keyframes bolachudo-acena { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-8deg); } 80% { transform: rotate(6deg); } 90% { transform: rotate(-4deg); } }
+.maria-msg__av .bolachudo, .maria-topo__av .bolachudo { padding: 2px; }
+@media (prefers-reduced-motion: reduce) { .maria-botao .bolachudo { animation: none; } }

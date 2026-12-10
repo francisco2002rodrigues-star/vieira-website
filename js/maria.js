@@ -1,4 +1,4 @@
-/* Maria — a Mãe Natal da Vieira, em forma de Bolacha Maria.
+/* Bolachudo — o boneco de bolacha que responde no site.
    Assistente do site: percebe perguntas em português (com ou sem acentos)
    e responde com a informação real do site. Corre no navegador, sem servidor. */
 {
@@ -6,34 +6,7 @@
   if (!D) throw new Error('MARIA_DADOS em falta');
 
   /* ---------- Avatar (ilustração original) ---------- */
-  const avatar = (id) => `
-<svg class="maria-avatar" viewBox="0 0 120 120" aria-hidden="true">
-  <defs>
-    <radialGradient id="mb${id}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#F3E4B4"/><stop offset=".75" stop-color="#E7D198"/><stop offset="1" stop-color="#D3B675"/></radialGradient>
-  </defs>
-  <circle cx="60" cy="66" r="45" fill="url(#mb${id})" stroke="#CDAE6A" stroke-width="1.5"/>
-  <circle cx="60" cy="66" r="39.5" fill="none" stroke="#C3A25E" stroke-width="7" stroke-dasharray="2.2 1.6 4.4 1.6" opacity=".75"/>
-  <circle cx="60" cy="66" r="39.5" fill="none" stroke="#F6EAC4" stroke-width="2" stroke-dasharray="2.2 6" opacity=".9"/>
-  <circle cx="60" cy="66" r="35" fill="none" stroke="#C9AB6A" stroke-width="1" opacity=".7"/>
-  <circle cx="60" cy="52" r="1.3" fill="#9C7A3A"/><circle cx="51" cy="56" r="1.3" fill="#9C7A3A"/><circle cx="69" cy="56" r="1.3" fill="#9C7A3A"/>
-  <path d="M22 70c-6-2-8 10-1 13 4 2 7-1 7-4M98 70c6-2 8 10 1 13-4 2-7-1-7-4" fill="#FFFFFF" stroke="#E6E0D8" stroke-width="1"/>
-  <circle cx="45" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
-  <circle cx="75" cy="64" r="8.5" fill="none" stroke="#7A5420" stroke-width="2.2"/>
-  <path d="M53.5 63.5q6.5-3 13 0" fill="none" stroke="#7A5420" stroke-width="2.2"/>
-  <g class="maria-olhar"><circle class="maria-olho" cx="45" cy="64.5" r="3.2" fill="#2E211B"/>
-  <circle class="maria-olho" cx="75" cy="64.5" r="3.2" fill="#2E211B"/>
-  <circle cx="46.2" cy="63.3" r="1" fill="#FFF"/><circle cx="76.2" cy="63.3" r="1" fill="#FFF"/></g>
-  <ellipse class="maria-bochecha" cx="37" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
-  <ellipse class="maria-bochecha" cx="83" cy="78" rx="6" ry="3.8" fill="#E8584E" opacity=".55"/>
-  <path d="M50 80q10 9 20 0" fill="none" stroke="#2E211B" stroke-width="2.6" stroke-linecap="round"/>
-  <text x="60" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#B18A45">MARIA</text>
-  <g class="maria-gorro"><path d="M24 40c8-26 52-36 74-14 4 4 9 3 12 9-10-1-14 2-15 6" fill="#E11D24"/>
-  <path d="M24 40c8-26 52-36 74-14" fill="none" stroke="#A3121A" stroke-width="2" opacity=".5"/>
-  <circle class="maria-pompom" cx="108" cy="40" r="7" fill="#FFFFFF"/></g>
-  <path d="M18 44c10-12 70-14 84-2 3 3 2 9-3 9-16-6-56-6-78 0-5 1-7-4-3-7z" fill="#FFFFFF"/>
-  <path d="M26 45c4-1 6 2 10 0M44 42c4-1 6 2 10 0M62 42c4-1 6 2 10 0M80 43c4-1 6 2 10 1" fill="none" stroke="#E6E0D8" stroke-width="1.4" stroke-linecap="round"/>
-  <ellipse cx="93" cy="52" rx="6" ry="2.8" transform="rotate(-30 93 52)" fill="#1D5A3D"/><ellipse cx="104" cy="52" rx="6" ry="2.8" transform="rotate(30 104 52)" fill="#2F7A55"/><circle cx="97" cy="55" r="2.4" fill="#E11D24"/><circle cx="101" cy="56" r="2.2" fill="#C8161D"/>
-</svg>`;
+  const avatar = () => `<img class="maria-avatar bolachudo" src="img/bolachudo.webp" alt="" draggable="false">`;
 
   /* ---------- Utilitários ---------- */
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -65,10 +38,10 @@
   /* ---------- Conhecimento ---------- */
   const T = {
     ola: () => escolhe([
-      'Olá, olá! Sou a Maria, a Mãe Natal da Vieira — redonda e estaladiça como a bolacha que me deu o nome. Em que posso ajudar?',
-      'Boas festas! Sou a Maria. Pergunta-me sobre a história da Vieira, os produtos, as receitas ou o Natal.',
+      'Olá, olá! Sou o Bolachudo: estaladiço por fora, simpático por dentro. Em que posso ajudar?',
+      'Boas festas! Sou o Bolachudo. Pergunta-me sobre a história da Vieira, os produtos, as receitas ou o Natal (só não me mergulhes no leite).',
     ]),
-    quem: () => 'Sou a <strong>Maria</strong>, a assistente deste site. Tenho a forma da Bolacha Maria — a favorita de todas as idades — e neste Natal visto o fato de Mãe Natal. Sei responder sobre a Vieira, os produtos, as marcas, as receitas Vieira Chef, as Box Natal e os contactos. Não sou uma pessoa: respondo com a informação que está no site.',
+    quem: () => 'Sou o <strong>Bolachudo</strong>, o assistente deste site: um boneco de bolacha com botões de rebuçado e muita conversa. Fujo de copos de leite e de dentadas. Sei responder sobre a Vieira, os produtos, as marcas, as receitas Vieira Chef, as Box Natal e os contactos. Não sou uma pessoa: respondo com a informação que está no site.',
     historia: () => `A Vieira nasceu em <strong>1943</strong>, em Vila Nova de Famalicão, com a abertura da confeitaria e salão de chá «A Vieira de Castro», famosa pelo bolo-rei e pelo pão-de-ló. A visão do fundador, <strong>António Vieira de Castro</strong>, transformou a confeitaria numa fábrica — e de lá saíram criações icónicas como a Bolacha de Água e Sal, as Amêndoas Cláudias e os Rebuçados Flocos de Neve. Vê a linha do tempo em ${lig('a-vieira.html#historia', 'A Vieira')}.`,
     fundador: () => `O fundador foi <strong>António Vieira de Castro</strong>, que em 1943 abriu a confeitaria e salão de chá «A Vieira de Castro» em Vila Nova de Famalicão. Há fotografias dele na ${lig('a-vieira.html#memorias', 'Galeria de Memórias')}.`,
     hoje: () => `Hoje a Vieira é o <strong>maior fabricante português de bolachas, amêndoas e rebuçados</strong> e está presente em <strong>mais de 50 mercados</strong>. Continua a ser uma empresa de família, com sede em Vila Nova de Famalicão.`,
@@ -254,19 +227,19 @@
   const raiz = document.createElement('div');
   raiz.className = 'maria';
   raiz.innerHTML = `
-    <div class="maria-convite" id="maria-convite" hidden><span>Olá! Sou a <strong>Maria</strong>. Posso ajudar?</span><button type="button" aria-label="Fechar convite" id="maria-convite-x">×</button></div>
-    <button class="maria-botao" type="button" id="maria-abrir" aria-expanded="false" aria-controls="maria-janela" aria-label="Falar com a Maria, a assistente do site">${avatar('b')}</button>
+    <div class="maria-convite" id="maria-convite" hidden><span>Olá! Sou o <strong>Bolachudo</strong>. Posso ajudar?</span><button type="button" aria-label="Fechar convite" id="maria-convite-x">×</button></div>
+    <button class="maria-botao" type="button" id="maria-abrir" aria-expanded="false" aria-controls="maria-janela" aria-label="Falar com o Bolachudo, o assistente do site">${avatar('b')}</button>
     <section class="maria-janela" id="maria-janela" role="dialog" aria-modal="false" aria-labelledby="maria-nome" hidden>
       <header class="maria-topo">
         <div class="maria-topo__av">${avatar('h')}</div>
-        <div><h2 id="maria-nome">Maria</h2><p>A Mãe Natal da Vieira · responde num instante</p></div>
+        <div><h2 id="maria-nome">Bolachudo</h2><p>O boneco de bolacha da Vieira · responde num instante</p></div>
         <button type="button" class="maria-fechar" id="maria-fechar" aria-label="Fechar conversa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </header>
       <div class="maria-log" id="maria-log" role="log" aria-live="polite"></div>
       <div class="maria-chips" id="maria-chips"></div>
       <form class="maria-form" id="maria-form" autocomplete="off">
         <label class="sr-only" for="maria-input">Escreve a tua pergunta</label>
-        <input id="maria-input" type="text" maxlength="300" placeholder="Pergunta à Maria…">
+        <input id="maria-input" type="text" maxlength="300" placeholder="Pergunta ao Bolachudo…">
         <button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <p class="maria-nota">Respostas automáticas com a informação deste site.</p>
@@ -306,7 +279,7 @@
   const pensa = () => {
     const t = document.createElement('div');
     t.className = 'maria-msg maria-msg--ela maria-pensa';
-    t.innerHTML = `<span class="maria-msg__av">${avatar('t')}</span><div class="maria-bolha" aria-label="A Maria está a escrever"><i></i><i></i><i></i></div>`;
+    t.innerHTML = `<span class="maria-msg__av">${avatar('t')}</span><div class="maria-bolha" aria-label="O Bolachudo está a escrever"><i></i><i></i><i></i></div>`;
     log.appendChild(t); rola(); return t;
   };
   let ocupada = false;
@@ -330,7 +303,7 @@
     convite.hidden = true;
     if (aberta && !iniciada) {
       iniciada = true;
-      msgMaria('Olá! Sou a <strong>Maria</strong>, a Mãe Natal da Vieira — tenho a forma da bolacha mais querida de Portugal. Pergunta-me o que quiseres sobre a Vieira, os produtos, as receitas ou o Natal.');
+      msgMaria('Olá! Sou o <strong>Bolachudo</strong>, o boneco de bolacha da Vieira. Corri do forno para aqui só para te ajudar. Pergunta-me o que quiseres sobre a Vieira, os produtos, as receitas ou o Natal.');
       mostraChips(['Criar a minha bolacha', 'A história da Vieira', 'Box Natal', 'Conta uma piada']);
     }
     if (aberta) setTimeout(() => input.focus(), 50); else abrir.focus();
